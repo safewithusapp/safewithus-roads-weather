@@ -4,7 +4,7 @@
 // Data © OpenStreetMap contributors, ODbL — https://www.openstreetmap.org/copyright
 import type { LatLon } from '../../../geo';
 
-// 📸 Speed cameras [lat, lon, km/h limit or 0] — 502
+// 📸 Speed cameras [lat, lon, km/h limit or 0] — 508
 export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [45.9352, 18.3633, 50],
   [45.9455, 18.2377, 50],
@@ -42,6 +42,8 @@ export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [46.2852, 20.2535, 130],
   [46.2966, 18.539, 50],
   [46.3118, 18.6947, 70],
+  [46.3273, 17.7891, 60],
+  [46.3411, 17.7634, 50],
   [46.3622, 17.8168, 50],
   [46.3684, 17.7826, 50],
   [46.3788, 18.1309, 50],
@@ -50,6 +52,7 @@ export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [46.3852, 17.8257, 60],
   [46.4053, 17.7795, 50],
   [46.414, 17.7781, 50],
+  [46.4179, 17.7769, 50],
   [46.4239, 19.4959, 50],
   [46.4286, 20.3262, 0],
   [46.4346, 20.3184, 50],
@@ -132,7 +135,7 @@ export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [46.9268, 19.6671, 50],
   [46.9287, 17.5596, 40],
   [46.9301, 16.8564, 50],
-  [46.9316, 17.2443, 50],
+  [46.9316, 17.2442, 50],
   [46.9375, 17.187, 40],
   [46.9381, 17.248, 50],
   [46.9388, 17.69, 40],
@@ -272,7 +275,7 @@ export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [47.4525, 19.0165, 50],
   [47.4537, 19.0333, 50],
   [47.4537, 19.1706, 50],
-  [47.4582, 18.9395, 0],
+  [47.4582, 18.9395, 50],
   [47.4605, 18.9985, 100],
   [47.4614, 16.8121, 50],
   [47.4627, 19.1512, 50],
@@ -500,6 +503,7 @@ export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [48.0666, 20.7922, 50],
   [48.0819, 19.5086, 50],
   [48.0946, 19.8006, 50],
+  [48.0977, 20.8564, 40],
   [48.1007, 20.7505, 50],
   [48.1009, 20.7528, 50],
   [48.1065, 20.7897, 50],
@@ -507,7 +511,9 @@ export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [48.1834, 20.7574, 60],
   [48.2044, 20.2634, 50],
   [48.2388, 21.2197, 30],
+  [48.2706, 20.5874, 50],
   [48.2997, 20.7452, 50],
+  [48.3989, 20.735, 50],
 ];
 
 // ⚠️ Signed hazards (OSM hazard=*: falling rocks, slippery, ice, flooding, curves …) [lat, lon, kind] — 460
@@ -6495,8 +6501,8 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [47.5105, 18.7347],
   [47.5105, 19.5234],
   [47.5105, 21.63],
+  [47.5108, 19.192],
   [47.5108, 21.6304],
-  [47.5109, 19.192],
   [47.5113, 18.222],
   [47.5113, 18.7376],
   [47.512, 19.0359],
