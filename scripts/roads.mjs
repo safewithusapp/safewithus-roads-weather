@@ -36,7 +36,7 @@ const sh = (cmd, args) => execFileSync(cmd, args, { stdio: ["ignore", "inherit",
 /** push without spreading (a spread of 200 000 points overflows the call stack) */
 const append = (to, items) => { for (const x of items) to.push(x); };
 const LAYERS = [
-  ["travelRoads.ts", "TRAVEL_ROADS", `🛣️ Travel roads (motorway + trunk) in ${WHERE}`],
+  ["travelRoads.ts", "TRAVEL_ROADS", `🛣️ Travel roads (motorway + trunk; + primary where those are sparse) in ${WHERE}`],
   ["sharpCurves.ts", "SHARP_CURVES", `↪️ Sharp curves (≥ 45° over ~300 m) on travel roads in ${WHERE}`],
   ["fastJunctions.ts", "FAST_JUNCTIONS", `🚦 At-grade junctions on motorway / trunk roads in ${WHERE}`],
   ["speedBumps.ts", "SPEED_BUMPS", `⚠️ Speed bumps (OSM traffic_calming) in ${WHERE}`],
@@ -175,7 +175,7 @@ const centre = (o) => {
 
 /** Reads one part's OPL (two passes) into the same shapes Overpass gave. */
 export async function readPart(opl) {
-  const r = { schools: [], camels: [], bumps: [], rails: [], fords: [], travel: [], limitWays: [], junctions: [], wadis: [], ...emptyExtras() };
+  const r = { schools: [], camels: [], bumps: [], rails: [], fords: [], travel: [], primary: [], limitWays: [], junctions: [], wadis: [], ...emptyExtras() };
   const crossingNodes = new Map(); // highway=crossing nodes → found on a fast road later
   const fastNodes = new Map(); // id → {lat, lon}
   const sideNodes = new Set();
@@ -202,7 +202,10 @@ export async function readPart(opl) {
       for (const n of o.nodes) fastNodes.set(n.id, n);
     }
     if (SIDE.has(hw)) for (const n of o.nodes) sideNodes.add(n.id);
-    if (hw === "primary") for (const n of o.nodes) busyNodes.add(n.id);
+    if (hw === "primary") {
+      for (const n of o.nodes) busyNodes.add(n.id);
+      r.primary.push({ geometry, tags: t });
+    }
     if (LIMIT_ROADS.has(hw) && t.maxspeed) r.limitWays.push({ geometry, tags: { maxspeed: t.maxspeed } });
     if (!t.bridge) for (const n of o.nodes) groundRoadNodes.add(n.id);
   }
@@ -500,7 +503,7 @@ console.log(`📦 ${CC}: ${files.map((f) => `${f.id} (${Math.round(f.size / 1e6)
 
 
 const all = { schools: [], camels: [], bumps: [], rails: [], fords: [], travel: [], limitWays: [], junctions: [], wadis: [] };
-const results = { travelRoads: [], curves: [], limits: [] };
+const results = { travelRoads: [], curves: [], limits: [], primaryRoads: [], primaryCurves: [] };
 const extras = { ...emptyExtras(), darkRoads: [], unpavedRoads: [] };
 for (let i = 0; i < files.length; i++) {
   const f = files[i];
@@ -522,6 +525,8 @@ for (let i = 0; i < files.length; i++) {
   // Roads are turned into points per part, so a huge country never holds every way at once.
   append(results.travelRoads, roadPoints(r.travel));
   append(results.curves, sharpCurves(r.travel));
+  append(results.primaryRoads, roadPoints(r.primary));
+  append(results.primaryCurves, sharpCurves(r.primary));
   append(results.limits, speedLimitPoints(r.limitWays));
   for (const k of ["schools", "camels", "bumps", "rails", "fords", "junctions", "wadis"]) append(all[k], r[k]);
   for (const k of ["cameras", "hazards", "crossings", "tunnels", "passes", "tolls", "lowClearance", "hospitals", "fuel", "restAreas"]) append(extras[k], r[k]);
@@ -531,7 +536,20 @@ for (let i = 0; i < files.length; i++) {
 }
 
 const asLL = (pts) => pts.map(([lat, lon]) => ({ lat, lon }));
-const travelRoads = thinToGrid(toPoints(asLL(results.travelRoads)));
+// 🛣️ Some countries tag their main intercity roads «primary» and have few motorways / trunks
+// (e.g. Montenegro, Malta, Luxembourg). There, primary roads join the travel roads (and their
+// sharp curves) so long-road, dark-road and curve reminders still have roads to work on.
+// Saudi (STRICT) keeps motorway + trunk only, exactly as before.
+const fastOnly = thinToGrid(toPoints(asLL(results.travelRoads)));
+const primaryOnly = thinToGrid(toPoints(asLL(results.primaryRoads)));
+const PRIMARY_FALLBACK = !STRICT && fastOnly.length < 0.35 * primaryOnly.length;
+if (PRIMARY_FALLBACK) {
+  console.log(`🛣️ ${CC}: only ${fastOnly.length} motorway/trunk points vs ${primaryOnly.length} primary — primary roads join the travel roads.`);
+  append(results.travelRoads, results.primaryRoads);
+  append(results.curves, results.primaryCurves);
+}
+results.primaryRoads = results.primaryCurves = null;
+const travelRoads = PRIMARY_FALLBACK ? thinToGrid(toPoints(asLL(results.travelRoads))) : fastOnly;
 const curves = thinFine(toPoints(asLL(results.curves)));
 const limits = (() => { // dedupe across parts
   const seen = new Set();
