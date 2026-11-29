@@ -5350,7 +5350,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [-1.1262, 30.4262],
 ];
 
-// ⛽ Fuel stations — 161
+// ⛽ Fuel stations — 162
 export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [-2.6998, 29.0057],
   [-2.6197, 29.7423],
@@ -5493,6 +5493,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [-1.8539, 29.9696],
   [-1.7961, 29.9285],
   [-1.7434, 29.5426],
+  [-1.7033, 29.262],
   [-1.6978, 29.3464],
   [-1.6636, 29.8876],
   [-1.6633, 29.8869],
@@ -5545,4 +5546,78 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [-1.663, 29.8874],
   [-1.5566, 29.4189],
   [-1.5353, 30.7362],
+];
+
+// 🔋 Electric-vehicle charging stations — 0
+export const EV_CHARGERS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🛂 Border crossings and control posts — 0
+export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 0
+export const SAND_AREAS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🌉 Bridge entrances on main roads — 0
+export const BRIDGES: ReadonlyArray<LatLon> = [
+
+];
+
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 0
+export const ROADWORKS: ReadonlyArray<LatLon> = [
+
+];
+
+// 📶 Remote road stretches where the phone may lose coverage — away from towns and fuel/rest stops (masts not mapped well enough here: 0) — 45
+export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
+  [-2.8665, 29.6496],
+  [-2.8599, 29.6537],
+  [-2.85, 29.6558],
+  [-2.8, 29.6618],
+  [-2.75, 29.6803],
+  [-2.5685, 30.8968],
+  [-2.5473, 30.8768],
+  [-2.5, 30.8531],
+  [-2.484, 30.8499],
+  [-2.4418, 29.05],
+  [-2.3566, 30.2195],
+  [-2.349, 30.2153],
+  [-2.3, 30.2022],
+  [-2.2055, 29.2503],
+  [-2.2, 29.2483],
+  [-2.2, 29.2547],
+  [-1.7499, 30.1262],
+  [-1.7498, 30.391],
+  [-1.7302, 30.4001],
+  [-1.6999, 30.1175],
+  [-1.6987, 30.4115],
+  [-1.6782, 30.0999],
+  [-1.6532, 30.3994],
+  [-1.65, 30.3922],
+  [-1.6494, 30.1117],
+  [-1.6271, 30.0999],
+  [-1.5999, 30.0868],
+  [-1.598, 30.3851],
+  [-1.5499, 30.0597],
+  [-1.5499, 30.3947],
+  [-1.5415, 30.0498],
+  [-1.5178, 30.4042],
+  [-1.5, 30.0283],
+  [-1.4996, 30.4076],
+  [-1.4787, 30.3998],
+  [-1.45, 30.0206],
+  [-1.4491, 30.3942],
+  [-1.4, 30.3873],
+  [-1.3994, 30.0044],
+  [-1.35, 30.0195],
+  [-1.3484, 30.3655],
+  [-1.3242, 29.9997],
+  [-1.2999, 29.9991],
+  [-1.2996, 30.3999],
+  [-1.2994, 30.4001],
 ];
