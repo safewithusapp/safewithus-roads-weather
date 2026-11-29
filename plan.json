@@ -36,7 +36,8 @@
     "slopes": 730,
     "dustgrid": 365,
     "prayer": 1825,
-    "checker": 1
+    "checker": 1,
+    "guard": 1
   },
   "_jobVersion": "🔁 لو زاد رقم مهمة هنا، الروبوت يعيدها لكل الدول (مثلًا لما نضيف طبقة جديدة). الغبار ٢ = مستويات قوة الغبار (dustLevels.ts).",
   "jobVersion": {

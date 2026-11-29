@@ -21,7 +21,7 @@ state.fails ??= {};
 const today = new Date().toISOString().slice(0, 10);
 const COUNTRIES = PLAN.rings.flat();
 const COUNTRY_JOBS = ["osm", "weather", "slopes", "dust"];
-const WORLD_JOBS = ["dustgrid", "prayer", "checker"]; // 🌍 مهام تُحسب للعالم كله مرة وحدة
+const WORLD_JOBS = ["dustgrid", "prayer", "checker", "guard"]; // 🌍 مهام تُحسب للعالم كله مرة وحدة
 const LAYER_FILES = ["travelRoads", "sharpCurves", "fastJunctions", "speedBumps", "schools", "camelCrossings", "wadiCrossings", "levelCrossings", "speedLimits", "roadExtras"];
 
 const key = (cc, job) => `${cc}:${job}`;
@@ -71,6 +71,7 @@ function outputsOf(cc, job) {
   if (job === "slopes") return [`${d}/steepSlopes.ts`];
   if (job === "prayer") return COUNTRIES.map((c) => `data/${c.toLowerCase()}/prayerMethod.ts`);
   if (job === "checker") return ["cache/health.json", "cache/health.md"];
+  if (job === "guard") return ["cache/guard.json", "cache/guard.md"];
   if (job === "dustgrid") return ["cache/dust-grid.npz"];
   return [];
 }
@@ -88,6 +89,7 @@ function work(cc, job) {
   const cmd = job === "osm" ? ["node", ["scripts/roads.mjs"]]
     : job === "prayer" ? ["node", ["scripts/prayer.mjs", "all"]]
     : job === "checker" ? ["node", ["scripts/checker.mjs"]]
+    : job === "guard" ? ["node", ["scripts/guard.mjs"]]
     : job === "slopes" ? ["python3", ["scripts/slopes.py", cc]]
     : job === "dustgrid" ? ["python3", ["scripts/meteo.py", "dustgrid"]]
     : ["python3", ["scripts/meteo.py", job, cc]];

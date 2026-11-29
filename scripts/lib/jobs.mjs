@@ -14,6 +14,7 @@ export const JOBS = {
   slopes:   { icon: "📐",  name: "المنحدرات",            built: true },
   prayer:   { icon: "🕌⏰", name: "مواقيت الصلاة",        built: true, world: true },
   checker:  { icon: "🧪", name: "فاحص البيانات",        built: true, world: true },
+  guard:    { icon: "🛡️", name: "الحارس الصامت",       built: true, world: true },
 
   // ===== 🏗️ روبوتات الأماكن (مبنية — تقرأ من تحميل الخرائط نفسه، كتلة كل واحد في lib/places.mjs) =====
   restStop:  { icon: "🕌", name: "الاستراحة الجاية",   built: true, via: "osm", out: "REST_AREAS" },
@@ -34,7 +35,6 @@ export const JOBS = {
   tyreHeat:    { icon: "🛞", name: "حرارة الإطارات" },
   noSignal:    { icon: "📶", name: "مناطق بلا شبكة" },
   trafficLaws: { icon: "⚖️", name: "قوانين المرور" },
-  silentGuard: { icon: "🛡️", name: "الحارس الصامت" },
 };
 
 /** شارة المهمة: 🕌⏰ أو ⚙️ لو ما كانت مسجّلة */
