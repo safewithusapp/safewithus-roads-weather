@@ -1104,7 +1104,7 @@ export const DARK_ROADS: ReadonlyArray<LatLon> = [
   [45.1021, 17.193],
 ];
 
-// 🟫 Unpaved main roads, ~1 km apart — 1165
+// 🟫 Unpaved main roads, ~1 km apart — 1169
 export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [42.7085, 18.2829],
   [42.7096, 18.2795],
@@ -1356,7 +1356,7 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [43.64, 19.0543],
   [43.6401, 18.1842],
   [43.6416, 19.0601],
-  [43.6474, 18.0659],
+  [43.6475, 18.0658],
   [43.6477, 18.1798],
   [43.6491, 19.0786],
   [43.6497, 19.0801],
@@ -1378,15 +1378,15 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [43.6601, 19.1002],
   [43.6617, 19.1103],
   [43.6642, 18.1599],
-  [43.6647, 18.1004],
   [43.6647, 18.17],
+  [43.6648, 18.1006],
   [43.6683, 18.1804],
   [43.669, 18.1103],
   [43.67, 19.119],
   [43.6701, 18.1128],
   [43.6701, 18.1527],
   [43.6702, 18.182],
-  [43.6706, 18.1382],
+  [43.6706, 18.1379],
   [43.6707, 18.1426],
   [43.6721, 18.1202],
   [43.6768, 18.4342],
@@ -1463,16 +1463,20 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [43.7901, 18.3069],
   [43.7901, 19.1166],
   [43.7934, 18.2985],
+  [43.7945, 17.8278],
   [43.7948, 18.422],
   [43.7952, 18.4199],
   [43.7954, 18.2493],
   [43.7964, 17.7998],
   [43.7974, 18.25],
+  [43.7979, 17.8301],
   [43.7986, 18.2899],
   [43.8, 17.7979],
+  [43.8, 17.8332],
   [43.8001, 19.116],
   [43.8003, 18.2873],
   [43.8004, 18.2512],
+  [43.8018, 17.84],
   [43.8037, 17.8002],
   [43.8039, 17.7869],
   [43.8043, 18.2792],
@@ -3951,4 +3955,53 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [45.1917, 16.7718],
   [45.2189, 16.5414],
   [45.2194, 16.5632],
+];
+
+// 🔋 Electric-vehicle charging stations — 0
+export const EV_CHARGERS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🛂 Border crossings and control posts — 0
+export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 0
+export const SAND_AREAS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🌉 Bridge entrances on main roads — 0
+export const BRIDGES: ReadonlyArray<LatLon> = [
+
+];
+
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 0
+export const ROADWORKS: ReadonlyArray<LatLon> = [
+
+];
+
+// 📶 Remote road stretches where the phone may lose coverage — away from towns and fuel/rest stops (masts not mapped well enough here: 0) — 20
+export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
+  [42.7107, 18.552],
+  [42.8001, 18.1391],
+  [43.0312, 18.4503],
+  [43.2403, 18.3362],
+  [43.25, 18.3367],
+  [43.25, 18.3751],
+  [43.3002, 18.6475],
+  [43.3046, 18.6501],
+  [43.3387, 18.8523],
+  [43.3398, 18.8498],
+  [43.35, 18.8393],
+  [43.3503, 18.6909],
+  [43.6519, 17.5324],
+  [43.6545, 17.5561],
+  [43.9817, 16.6409],
+  [44.0003, 16.6094],
+  [44.0216, 16.5994],
+  [44.0501, 16.5875],
+  [44.1, 16.5527],
+  [44.1059, 16.5494],
 ];
