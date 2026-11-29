@@ -11,9 +11,9 @@ export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [32.1074, 35.0062, 0],
 ];
 
-// ⚠️ Signed hazards (OSM hazard=*: falling rocks, slippery, ice, flooding, curves …) [lat, lon, kind] — 1
+// ⚠️ Signed hazards (OSM hazard=*: falling rocks, slippery, ice, flooding, curves …) [lat, lon, kind] — 0
 export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
-  [31.3472, 34.2926, "yes"],
+
 ];
 
 // 🚶 Pedestrian crossings on motorway / trunk / primary roads — 18
@@ -1165,4 +1165,56 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [32.4853, 35.2307],
   [32.4874, 35.233],
   [32.4909, 35.2264],
+];
+
+// 🔋 Electric-vehicle charging stations — 0
+export const EV_CHARGERS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🛂 Border crossings and control posts — 0
+export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 0
+export const SAND_AREAS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🌉 Bridge entrances on main roads — 0
+export const BRIDGES: ReadonlyArray<LatLon> = [
+
+];
+
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 0
+export const ROADWORKS: ReadonlyArray<LatLon> = [
+
+];
+
+// 📶 Remote road stretches where the phone may lose coverage — away from towns and fuel/rest stops (masts not mapped well enough here: 0) — 23
+export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
+  [29.6653, 35.0295],
+  [29.7008, 35.0301],
+  [29.7506, 35.0469],
+  [29.7645, 35.0513],
+  [29.8003, 35.067],
+  [29.8274, 35.1],
+  [29.85, 35.1154],
+  [29.9001, 35.1172],
+  [29.9503, 35.1292],
+  [30.7184, 35.3067],
+  [31.4675, 35.3965],
+  [31.5005, 35.3935],
+  [31.55, 35.3966],
+  [31.5563, 35.4002],
+  [31.6016, 35.4038],
+  [31.6516, 35.4244],
+  [32.3018, 35.5431],
+  [32.3509, 35.5362],
+  [32.4966, 35.5751],
+  [33.0934, 35.1049],
+  [33.1002, 35.1078],
+  [33.2547, 35.5461],
+  [33.2562, 35.5503],
 ];
