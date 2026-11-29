@@ -11302,9 +11302,10 @@ export const TOLL_BOOTHS: ReadonlyArray<LatLon> = [
 
 ];
 
-// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 99
+// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 100
 export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [63.4445, -20.2733, 3.4],
+  [63.9364, -21.0035, 3.8],
   [64.0366, -21.4573, 4.2],
   [64.0409, -22.0373, 4.2],
   [64.041, -22.0375, 4.2],
@@ -11854,4 +11855,81 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [66.298, -15.8917],
   [66.3817, -16.508],
   [66.3858, -14.852],
+];
+
+// 🔋 Electric-vehicle charging stations — 0
+export const EV_CHARGERS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🛂 Border crossings and control posts — 0
+export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 0
+export const SAND_AREAS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🌉 Bridge entrances on main roads — 0
+export const BRIDGES: ReadonlyArray<LatLon> = [
+
+];
+
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 0
+export const ROADWORKS: ReadonlyArray<LatLon> = [
+
+];
+
+// 📶 Remote road stretches where the phone may lose coverage — away from towns and fuel/rest stops (masts not mapped well enough here: 0) — 48
+export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
+  [63.4819, -18.548],
+  [63.4886, -19.3502],
+  [63.499, -19.4022],
+  [63.5, -18.5087],
+  [63.5003, -19.4086],
+  [63.5046, -18.4996],
+  [63.5121, -19.4517],
+  [63.5197, -19.5063],
+  [63.5222, -19.5734],
+  [63.5278, -19.6018],
+  [63.5394, -19.6505],
+  [63.5432, -19.7029],
+  [63.5486, -19.7504],
+  [63.5492, -18.4491],
+  [63.5503, -19.7694],
+  [63.5608, -18.4444],
+  [63.5787, -18.4504],
+  [63.6, -18.4636],
+  [63.6207, -18.4483],
+  [63.6502, -18.4169],
+  [63.6732, -18.3989],
+  [63.6877, -18.3463],
+  [63.7037, -18.2978],
+  [63.9365, -17.2931],
+  [63.9435, -17.2475],
+  [63.9536, -17.2064],
+  [63.9868, -16.3981],
+  [64.0003, -16.3739],
+  [64.0182, -16.3495],
+  [64.2005, -15.7389],
+  [65, -21.0686],
+  [65.3722, -14.7986],
+  [65.3796, -14.7475],
+  [65.3877, -14.6982],
+  [65.4009, -14.6589],
+  [65.4022, -15.4331],
+  [65.4052, -14.6481],
+  [65.4244, -15.4505],
+  [65.4504, -15.4912],
+  [65.455, -15.5457],
+  [65.4555, -15.551],
+  [65.5003, -20.4],
+  [65.5218, -19.8599],
+  [65.5221, -19.8499],
+  [65.5359, -19.9026],
+  [65.5503, -19.932],
+  [65.558, -19.9531],
+  [65.5744, -20.0014],
 ];
