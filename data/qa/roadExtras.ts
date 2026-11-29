@@ -804,3 +804,8 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
 export const ROADWORKS: ReadonlyArray<LatLon> = [
 
 ];
+
+// 📶 Remote road stretches where the phone may lose coverage — away from towns and fuel/rest stops (masts not mapped well enough here: 0) — 0
+export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
+
+];
