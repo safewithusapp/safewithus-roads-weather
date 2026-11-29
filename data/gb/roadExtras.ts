@@ -4,7 +4,7 @@
 // Data © OpenStreetMap contributors, ODbL — https://www.openstreetmap.org/copyright
 import type { LatLon } from '../../../geo';
 
-// 📸 Speed cameras [lat, lon, km/h limit or 0] — 3181
+// 📸 Speed cameras [lat, lon, km/h limit or 0] — 3183
 export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [50.11, -5.2546, 48],
   [50.1134, -5.2461, 48],
@@ -138,8 +138,10 @@ export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [50.7977, 0.3117, 48],
   [50.7993, -1.0957, 0],
   [50.8043, -0.6996, 48],
+  [50.8065, -1.0458, 64],
   [50.8078, -0.0748, 80],
   [50.8088, -1.0873, 0],
+  [50.8093, -1.0415, 64],
   [50.8151, -0.1109, 48],
   [50.8161, -0.5446, 0],
   [50.82, -2.1243, 0],
@@ -4244,7 +4246,7 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [59.1377, -2.8056, "yes"],
 ];
 
-// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 21154
+// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 21159
 export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [32.2537, -64.8465],
   [32.2573, -64.8287],
@@ -4622,6 +4624,7 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [50.6664, -1.2321],
   [50.6681, -2.1041],
   [50.6698, -2.1081],
+  [50.6701, -1.1484],
   [50.6707, -1.2337],
   [50.6729, -2.1111],
   [50.6735, -1.145],
@@ -6053,7 +6056,7 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [51.1361, -0.0317],
   [51.1361, 0.9167],
   [51.1363, -0.8546],
-  [51.1364, 0.91],
+  [51.1364, 0.9101],
   [51.1367, -2.7353],
   [51.1368, 0.9099],
   [51.1371, 1.2954],
@@ -8590,7 +8593,7 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [51.4593, -2.587],
   [51.4593, -2.5546],
   [51.4593, -0.9191],
-  [51.4595, -0.3701],
+  [51.4595, -0.37],
   [51.4596, -0.2116],
   [51.4596, -0.1251],
   [51.4597, -2.4748],
@@ -11999,7 +12002,7 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [51.7509, -0.4751],
   [51.7511, -0.3407],
   [51.7512, -1.2672],
-  [51.7513, -3.3624],
+  [51.7513, -3.3626],
   [51.7513, -0.4354],
   [51.7513, -0.2913],
   [51.7514, -0.3236],
@@ -13912,8 +13915,8 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [52.3711, 1.119],
   [52.3714, -2.2553],
   [52.3715, -2.2544],
+  [52.372, -1.2708],
   [52.3722, -2.2481],
-  [52.3723, -1.2732],
   [52.3726, -0.6687],
   [52.3726, 1.2376],
   [52.3733, -1.8855],
@@ -14037,6 +14040,7 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [52.3963, -1.5171],
   [52.3968, -1.4366],
   [52.3969, -0.715],
+  [52.397, -2.198],
   [52.397, -1.9871],
   [52.3975, -1.9469],
   [52.398, -2.2673],
@@ -14059,6 +14063,7 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [52.4014, -0.7343],
   [52.4016, -0.7123],
   [52.4019, -1.7493],
+  [52.4023, -2.1825],
   [52.4024, -1.5586],
   [52.4024, -1.4466],
   [52.4024, -1.2466],
@@ -21291,7 +21296,7 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [53.8364, -1.7598],
   [53.8366, -1.7056],
   [53.8373, -3.0308],
-  [53.8373, -1.5938],
+  [53.8374, -1.5939],
   [53.8376, -1.6125],
   [53.8377, -1.7048],
   [53.8381, -1.6004],
@@ -22751,6 +22756,7 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [54.9363, -1.3687],
   [54.9369, -1.3929],
   [54.9383, -1.7231],
+  [54.9388, -1.9698],
   [54.9393, -1.6396],
   [54.9399, -1.5339],
   [54.9401, -1.5996],
@@ -25217,9 +25223,10 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [57.3666, -2.0481],
   [57.3671, -2.0425],
   [57.3953, -3.4194],
-  [57.4121, -6.1928],
-  [57.4126, -6.1951],
   [57.4128, -6.2009],
+  [57.4174, -6.2077],
+  [57.4191, -6.2044],
+  [57.4209, -6.1998],
   [57.425, -4.128],
   [57.4473, -4.232],
   [57.4475, -4.2231],
@@ -39539,7 +39546,7 @@ export const DARK_ROADS: ReadonlyArray<LatLon> = [
   [56.6467, -4.8408],
   [56.6468, -3.6611],
   [56.6497, -5.2699],
-  [56.6503, -4.8481],
+  [56.6503, -4.848],
   [56.6504, -3.6671],
   [56.6505, -5.2688],
   [56.6515, -4.8521],
@@ -42276,7 +42283,7 @@ export const TOLL_BOOTHS: ReadonlyArray<LatLon> = [
   [57.1996, -2.2043],
 ];
 
-// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 4891
+// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 4901
 export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [50.0828, -5.2389, 2.3],
   [50.1117, -5.1377, 2.5],
@@ -42346,8 +42353,10 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [50.6015, -3.6145, 4.8],
   [50.6109, -1.9645, 2.29],
   [50.6472, -2.4664, 2],
-  [50.6619, -1.1523, 4.3],
+  [50.65, -1.1673, 4.3],
+  [50.6501, -1.1662, 4.3],
   [50.6621, -2.1156, 4.1],
+  [50.6636, -1.1528, 4.3],
   [50.6709, -3.5866, 2.59],
   [50.6799, -1.5404, 3.5],
   [50.7034, -2.3723, 3.8],
@@ -43392,6 +43401,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [51.4508, -0.8832, 1.98],
   [51.4508, 0.2781, 4.5],
   [51.451, -2.5928, 1.8],
+  [51.4512, -2.5765, 4.04],
   [51.4513, 0.0059, 4.7],
   [51.4518, -2.58, 2.3],
   [51.4519, -0.9788, 2],
@@ -43497,6 +43507,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [51.4732, -2.7684, 2.2],
   [51.4734, -0.0576, 4.57],
   [51.474, -0.3383, 4.29],
+  [51.4741, -0.4531, 2.36],
   [51.4741, -0.453, 4.57],
   [51.4742, -0.4907, 2.2],
   [51.4742, -0.0678, 3.5],
@@ -43520,6 +43531,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [51.479, -0.0353, 3.7],
   [51.4793, -3.1735, 2.15],
   [51.4798, -0.4529, 4.57],
+  [51.4798, -0.4528, 2.36],
   [51.4803, -0.283, 4.5],
   [51.4804, -0.0304, 3.73],
   [51.4805, -0.0312, 4.34],
@@ -44418,6 +44430,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [52.1362, -0.4651, 2],
   [52.1385, 0.1484, 2.5],
   [52.1417, -2.1058, 4.19],
+  [52.148, 0.1567, 2.1],
   [52.1487, 0.14, 4.6],
   [52.1503, 1.059, 2.44],
   [52.1518, 1.5052, 2.01],
@@ -46001,6 +46014,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [53.489, -0.0143, 2.5],
   [53.4891, -1.5496, 3.7],
   [53.4895, -1.1551, 4.3],
+  [53.4904, -2.2338, 3.96],
   [53.4905, -2.5285, 2.1],
   [53.4907, -2.2426, 1.8],
   [53.4918, -2.103, 2.4],
@@ -46093,6 +46107,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [53.5554, -1.4915, 3.9],
   [53.5558, -1.4777, 4.5],
   [53.5566, -2.6406, 4.65],
+  [53.5575, -2.3945, 2.1],
   [53.5601, -2.6965, 3.6],
   [53.5617, -0.1028, 2.5],
   [53.5624, -0.0871, 2.5],
@@ -46299,6 +46314,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [53.7867, -1.4618, 1.8],
   [53.7879, -1.563, 4.5],
   [53.788, -1.4544, 1.8],
+  [53.7885, -1.5244, 2.4],
   [53.7888, -1.5571, 3.5],
   [53.7896, -1.4562, 1.8],
   [53.7901, -1.5763, 4.6],
@@ -46900,6 +46916,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [55.9467, -4.5663, 3.9],
   [55.9477, -3.3638, 2.3],
   [55.9483, -3.191, 2.1],
+  [55.9484, -4.7574, 3.5],
   [55.9485, -3.1897, 3.5],
   [55.95, -3.9789, 4.8],
   [55.95, -3.1927, 2.54],
@@ -47171,7 +47188,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [57.9617, -6.992, 3.9],
 ];
 
-// 🏥 Hospitals (with an emergency department or not stated) — 1187
+// 🏥 Hospitals (with an emergency department or not stated) — 1186
 export const HOSPITALS: ReadonlyArray<LatLon> = [
   [-51.692, -57.8683],
   [32.2929, -64.7661],
@@ -47271,7 +47288,6 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [50.8516, -0.7733],
   [50.858, -0.9784],
   [50.8583, -0.9749],
-  [50.8588, -1.4028],
   [50.8644, -3.3925],
   [50.8749, -2.9522],
   [50.8751, -0.0053],
@@ -47954,6 +47970,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [53.1825, -2.5527],
   [53.186, -3.4101],
   [53.1888, -2.4964],
+  [53.1924, -2.881],
   [53.1949, -2.9247],
   [53.2092, -4.1608],
   [53.2105, -0.1138],
@@ -47971,7 +47988,6 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [53.271, -3.4976],
   [53.282, -1.2831],
   [53.2864, -2.2667],
-  [53.2976, -3.732],
   [53.3019, -2.3786],
   [53.3043, -4.6162],
   [53.3114, -3.828],
@@ -48362,7 +48378,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [60.1536, -1.1519],
 ];
 
-// ⛽ Fuel stations — 7916
+// ⛽ Fuel stations — 7912
 export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [-51.6975, -57.8435],
   [32.2614, -64.8221],
@@ -48456,6 +48472,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [50.3828, -4.0316],
   [50.3848, -3.9703],
   [50.3855, -4.0957],
+  [50.3857, -3.9623],
   [50.3857, -3.9622],
   [50.3864, -4.1602],
   [50.3894, -3.9183],
@@ -48860,7 +48877,6 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [50.865, -0.0426],
   [50.8651, 0.5975],
   [50.8656, -0.0469],
-  [50.8657, -0.0469],
   [50.8675, -0.1266],
   [50.8678, -0.1568],
   [50.8685, -1.4047],
@@ -49279,7 +49295,6 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [51.1656, -2.9891],
   [51.1666, 0.8876],
   [51.1667, -2.1884],
-  [51.167, 0.6275],
   [51.167, 0.6276],
   [51.1671, -0.1784],
   [51.1681, -0.1761],
@@ -49761,7 +49776,6 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [51.3811, 0.5228],
   [51.3813, -2.3737],
   [51.3817, -0.063],
-  [51.3818, 0.1058],
   [51.3818, 0.1059],
   [51.3819, -0.2835],
   [51.3832, 0.2215],
@@ -50468,6 +50482,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [51.5561, -0.393],
   [51.5562, -0.3612],
   [51.5563, 0.7263],
+  [51.5565, -3.3352],
   [51.5566, 0.6006],
   [51.557, 0.1885],
   [51.5578, -0.2539],
@@ -51072,7 +51087,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [51.7575, 0.474],
   [51.7579, -0.0128],
   [51.7581, -0.4679],
-  [51.7585, -3.3617],
+  [51.7585, -3.3616],
   [51.7586, 0.115],
   [51.7587, 0.8288],
   [51.7588, -2.3365],
@@ -52230,7 +52245,6 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [52.4675, -1.893],
   [52.4684, 0.609],
   [52.4697, -0.9136],
-  [52.4698, -0.9137],
   [52.4709, -1.5494],
   [52.4709, 1.7423],
   [52.4713, -0.7209],
@@ -52883,6 +52897,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [52.775, -0.1602],
   [52.7751, -2.3796],
   [52.7759, -3.1492],
+  [52.777, -1.557],
   [52.7794, -1.2378],
   [52.7795, -1.212],
   [52.7796, 0.7878],
@@ -53293,7 +53308,6 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [53.098, -2.4652],
   [53.0996, -2.4557],
   [53.0998, -0.5319],
-  [53.0999, -0.532],
   [53.1, -2.287],
   [53.1007, -1.3442],
   [53.1009, -2.0332],
@@ -53670,7 +53684,6 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [53.356, -1.328],
   [53.3562, -2.1648],
   [53.3563, -2.9043],
-  [53.3563, -2.9041],
   [53.357, -2.2907],
   [53.3576, -2.1674],
   [53.3578, -1.4455],
@@ -53736,7 +53749,6 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [53.3829, -0.0118],
   [53.3832, -1.4198],
   [53.3841, -3.0329],
-  [53.3841, -3.0328],
   [53.3842, -3.015],
   [53.3843, -2.6488],
   [53.3846, -2.1249],
@@ -54593,7 +54605,6 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [53.7514, -2.4568],
   [53.7522, -1.6013],
   [53.753, -0.3602],
-  [53.7531, -0.3601],
   [53.7538, -0.4333],
   [53.754, -2.9949],
   [53.754, -2.4407],
@@ -55019,6 +55030,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [54.3039, -1.6261],
   [54.3039, -1.626],
   [54.3041, -2.2019],
+  [54.3062, -2.101],
   [54.3079, -1.824],
   [54.3081, -2.0351],
   [54.3106, -2.7356],
@@ -55050,8 +55062,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [54.394, -0.5686],
   [54.3946, -2.9209],
   [54.4044, -1.7416],
-  [54.4046, -1.3204],
-  [54.4047, -1.3207],
+  [54.4048, -1.3211],
   [54.4067, -1.7304],
   [54.4161, -1.3192],
   [54.4271, -1.558],
@@ -55476,6 +55487,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [55.1808, -1.7139],
   [55.1851, -1.5698],
   [55.1852, -1.5919],
+  [55.1978, -3.9188],
   [55.2185, -3.4107],
   [55.2342, -2.5889],
   [55.2408, -1.6221],
@@ -56282,7 +56294,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [60.7694, -0.8347],
 ];
 
-// 🅿️ Rest areas and motorway services — 1129
+// 🅿️ Rest areas and motorway services — 1128
 export const REST_AREAS: ReadonlyArray<LatLon> = [
   [32.3547, -64.7086],
   [32.3565, -64.7176],
@@ -57208,7 +57220,6 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [54.3325, -0.5],
   [54.3918, -1.3196],
   [54.3925, -1.3194],
-  [54.4048, -1.3211],
   [54.4073, -1.3196],
   [54.4132, -0.8679],
   [54.4157, -1.3189],
@@ -57413,4 +57424,29 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [58.282, -5.0717],
   [58.9467, -3.0711],
   [60.1729, -1.2508],
+];
+
+// 🔋 Electric-vehicle charging stations — 0
+export const EV_CHARGERS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🛂 Border crossings and control posts — 0
+export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 0
+export const SAND_AREAS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🌉 Bridge entrances on main roads — 0
+export const BRIDGES: ReadonlyArray<LatLon> = [
+
+];
+
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 0
+export const ROADWORKS: ReadonlyArray<LatLon> = [
+
 ];

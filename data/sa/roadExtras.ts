@@ -330,7 +330,7 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [30.0448, 42.1377, "hole"],
 ];
 
-// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 145
+// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 146
 export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [16.8778, 42.6291],
   [16.9623, 42.8334],
@@ -438,6 +438,7 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [24.834, 46.6793],
   [24.8994, 46.6466],
   [24.9, 46.6465],
+  [25.3122, 49.5989],
   [25.3534, 49.5935],
   [25.3541, 49.6005],
   [25.3581, 49.5467],
@@ -5965,7 +5966,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [24.8388, 46.597],
   [24.8392, 46.6775],
   [24.8397, 42.8628],
-  [24.8399, 46.7475],
+  [24.8398, 46.7475],
   [24.8406, 40.5635],
   [24.8415, 46.6073],
   [24.8416, 46.7902],
@@ -8416,4 +8417,29 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [31.652, 39.3677],
   [31.6695, 38.7193],
   [31.6778, 38.6894],
+];
+
+// 🔋 Electric-vehicle charging stations — 0
+export const EV_CHARGERS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🛂 Border crossings and control posts — 0
+export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 0
+export const SAND_AREAS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🌉 Bridge entrances on main roads — 0
+export const BRIDGES: ReadonlyArray<LatLon> = [
+
+];
+
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 0
+export const ROADWORKS: ReadonlyArray<LatLon> = [
+
 ];

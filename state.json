@@ -1,7 +1,7 @@
 {
   "done": {
-    "GB:osm": "2026-11-27",
-    "SA:osm": "2026-11-27",
+    "GB:osm": "2026-11-29",
+    "SA:osm": "2026-11-29",
     "WORLD:dustgrid": "2026-11-28",
     "AE:osm": "2026-11-27",
     "GB:slopes": "2026-11-27",
@@ -500,7 +500,10 @@
     "KM:osm": "2026-11-28",
     "KM:dust": "2026-11-28",
     "KM:slopes": "2026-11-28",
-    "KM:weather": "2026-11-28"
+    "KM:weather": "2026-11-28",
+    "WORLD:checker": "2026-11-29",
+    "WORLD:guard": "2026-11-29",
+    "WORLD:prayer": "2026-11-29"
   },
   "fails": {},
   "ver": {
@@ -629,6 +632,8 @@
     "SO:dust": 2,
     "DJ:dust": 2,
     "ER:dust": 2,
-    "KM:dust": 2
+    "KM:dust": 2,
+    "GB:osm": 2,
+    "SA:osm": 2
   }
 }
