@@ -21,6 +21,7 @@ state.fails ??= {};
 const today = new Date().toISOString().slice(0, 10);
 const COUNTRIES = PLAN.rings.flat();
 const COUNTRY_JOBS = ["osm", "weather", "slopes", "dust"];
+const LIVE = PLAN.liveCountries ?? []; // 🌦️ دول الطقس المباشر — نوسّعها على مهل
 const WORLD_JOBS = ["dustgrid", "prayer", "checker", "guard"]; // 🌍 مهام تُحسب للعالم كله مرة وحدة
 const LAYER_FILES = ["travelRoads", "sharpCurves", "fastJunctions", "speedBumps", "schools", "camelCrossings", "wadiCrossings", "levelCrossings", "speedLimits", "roadExtras"];
 
@@ -54,7 +55,8 @@ export function nextTasks(limit = PLAN.parallel ?? 6) {
     if (tasks.length >= limit) break;
     if (due(cc, "osm")) { if (osmAllowed(tasks, cc)) tasks.push({ cc, job: "osm" }); continue; } // its other jobs need the roads first
     if (!state.done[key(cc, "osm")]) continue; // osm resting after failures
-    for (const job of ["weather", "slopes", "dust"]) {
+    for (const job of ["weather", "slopes", "dust", "live"]) {
+      if (job === "live" && !LIVE.includes(cc)) continue;
       if (tasks.length >= limit) break;
       if (job === "dust" && (gridBusy || !state.done[key("WORLD", "dustgrid")])) continue;
       if (due(cc, job)) tasks.push({ cc, job });
@@ -69,6 +71,7 @@ function outputsOf(cc, job) {
   if (job === "weather") return [`${d}/weatherHistory.ts`, `${d}/weatherExtras.ts`, `cache/${cc.toLowerCase()}-weather.json`];
   if (job === "dust") return [`${d}/dustHistory.ts`, `${d}/dustLevels.ts`];
   if (job === "slopes") return [`${d}/steepSlopes.ts`];
+  if (job === "live") return [`${d}/roadLive.ts`];
   if (job === "prayer") return COUNTRIES.map((c) => `data/${c.toLowerCase()}/prayerMethod.ts`);
   if (job === "checker") return ["cache/health.json", "cache/health.md"];
   if (job === "guard") return ["cache/guard.json", "cache/guard.md"];
@@ -90,6 +93,7 @@ function work(cc, job) {
     : job === "prayer" ? ["node", ["scripts/prayer.mjs", "all"]]
     : job === "checker" ? ["node", ["scripts/checker.mjs"]]
     : job === "guard" ? ["node", ["scripts/guard.mjs"]]
+    : job === "live" ? ["node", ["scripts/live.mjs", cc]]
     : job === "slopes" ? ["python3", ["scripts/slopes.py", cc]]
     : job === "dustgrid" ? ["python3", ["scripts/meteo.py", "dustgrid"]]
     : ["python3", ["scripts/meteo.py", job, cc]];
@@ -117,7 +121,7 @@ function save() {
   for (const s of statuses) {
     const k = key(s.cc, s.job);
     if (s.status === "DONE") {
-      state.done[k] = today;
+      state.done[k] = (PLAN.refreshDays[s.job] ?? 999) < 1 ? new Date().toISOString() : today;
       delete state.fails[k];
       if ((PLAN.jobVersion?.[s.job] ?? 1) > 1) (state.ver ??= {})[k] = PLAN.jobVersion[s.job];
     }

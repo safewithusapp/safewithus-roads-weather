@@ -16,6 +16,12 @@ export const JOBS = {
   checker:  { icon: "🧪", name: "فاحص البيانات",        built: true, world: true },
   guard:    { icon: "🛡️", name: "الحارس الصامت",       built: true, world: true },
 
+  // ===== 🌦️ الطقس المباشر — ثلاثتهم من جدول roadLive.ts نفسه (lib ليس لهم: scripts/live.mjs) =====
+  live:        { icon: "🌦️", name: "الطقس المباشر",      built: true, out: "ROAD_LIVE" },
+  forecast:    { icon: "🌫️", name: "طريقك بكرة",         built: true, via: "live", out: "ROAD_LIVE" },
+  afterRain:   { icon: "🌧️", name: "بعد المطر",          built: true, via: "live", out: "ROAD_LIVE" },
+  tyreHeat:    { icon: "🛞", name: "حرارة الإطارات",     built: true, via: "live", out: "ROAD_LIVE" },
+
   // ===== 🏗️ روبوتات الأماكن (مبنية — تقرأ من تحميل الخرائط نفسه، كتلة كل واحد في lib/places.mjs) =====
   restStop:  { icon: "🕌", name: "الاستراحة الجاية",   built: true, via: "osm", out: "REST_AREAS" },
   emergency: { icon: "🏥", name: "الطوارئ",            built: true, via: "osm", out: "HOSPITALS" },
@@ -30,9 +36,6 @@ export const JOBS = {
   crashes:   { icon: "📸", name: "الحوادث",            built: true, via: "reports", out: "بلاغات السائقين" },
 
   // ===== 🧱 القادمة =====
-  forecast:    { icon: "🌫️", name: "طريقك بكرة" },
-  afterRain:   { icon: "🌧️", name: "بعد المطر" },
-  tyreHeat:    { icon: "🛞", name: "حرارة الإطارات" },
   noSignal:    { icon: "📶", name: "مناطق بلا شبكة" },
   trafficLaws: { icon: "⚖️", name: "قوانين المرور" },
 };
