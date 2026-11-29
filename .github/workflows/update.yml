@@ -9,6 +9,7 @@ name: 🗺️ تحديث البيانات
 #            🌫️ weather  ضباب + رطوبة من مخزن Open-Meteo المفتوح (ECMWF IFS)
 #            🌪️ dust     غبار (CAMS) — dustgrid يحسب العالم كله مرة وحدة
 #            ⛰️ slopes   منحدرات من خريطة ارتفاعات Copernicus
+#            🕌 prayer   طريقة حساب مواقيت الصلاة الرسمية لكل دولة (بدون إنترنت)
 # 💾 save  ← يحفظ النتائج في data/ و state.json و progress.md، ويشغّل الدورة اللي بعدها لحاله
 #
 # 🔐 ولا مفتاح ولا سر هنا — كل المصادر مفتوحة ومجانية.
@@ -56,11 +57,11 @@ jobs:
         if: matrix.task.job == 'osm'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
       - uses: actions/setup-python@v5
-        if: matrix.task.job != 'osm'
+        if: matrix.task.job != 'osm' && matrix.task.job != 'prayer'
         with:
           python-version: "3.12"
       - name: 🧰 أدوات الطقس والمنحدرات
-        if: matrix.task.job != 'osm'
+        if: matrix.task.job != 'osm' && matrix.task.job != 'prayer'
         run: pip install -q omfiles fsspec s3fs numpy rasterio
       - name: ⚙️ الشغل
         env:

@@ -20,6 +20,7 @@ state.fails ??= {};
 const today = new Date().toISOString().slice(0, 10);
 const COUNTRIES = PLAN.rings.flat();
 const COUNTRY_JOBS = ["osm", "weather", "slopes", "dust"];
+const WORLD_JOBS = ["dustgrid", "prayer"]; // 🌍 مهام تُحسب للعالم كله مرة وحدة
 const LAYER_FILES = ["travelRoads", "sharpCurves", "fastJunctions", "speedBumps", "schools", "camelCrossings", "wadiCrossings", "levelCrossings", "speedLimits", "roadExtras"];
 
 const key = (cc, job) => `${cc}:${job}`;
@@ -46,8 +47,8 @@ function osmAllowed(tasks, cc) {
 
 export function nextTasks(limit = PLAN.parallel ?? 6) {
   const tasks = [];
-  if (due("WORLD", "dustgrid")) tasks.push({ cc: "WORLD", job: "dustgrid" });
-  const gridBusy = tasks.length > 0;
+  for (const job of WORLD_JOBS) if (due("WORLD", job)) tasks.push({ cc: "WORLD", job });
+  const gridBusy = tasks.some((t) => t.job === "dustgrid");
   for (const cc of COUNTRIES) {
     if (tasks.length >= limit) break;
     if (due(cc, "osm")) { if (osmAllowed(tasks, cc)) tasks.push({ cc, job: "osm" }); continue; } // its other jobs need the roads first
@@ -67,6 +68,7 @@ function outputsOf(cc, job) {
   if (job === "weather") return [`${d}/weatherHistory.ts`, `${d}/weatherExtras.ts`, `cache/${cc.toLowerCase()}-weather.json`];
   if (job === "dust") return [`${d}/dustHistory.ts`, `${d}/dustLevels.ts`];
   if (job === "slopes") return [`${d}/steepSlopes.ts`];
+  if (job === "prayer") return COUNTRIES.map((c) => `data/${c.toLowerCase()}/prayerMethod.ts`);
   if (job === "dustgrid") return ["cache/dust-grid.npz"];
   return [];
 }
@@ -82,6 +84,7 @@ function work(cc, job) {
   const minutes = Number(process.env.WORK_MINUTES ?? 320);
   const env = { ...process.env, COUNTRY: cc, DEADLINE_MS: String(Date.now() + minutes * 60_000) };
   const cmd = job === "osm" ? ["node", ["scripts/roads.mjs"]]
+    : job === "prayer" ? ["node", ["scripts/prayer.mjs", "all"]]
     : job === "slopes" ? ["python3", ["scripts/slopes.py", cc]]
     : job === "dustgrid" ? ["python3", ["scripts/meteo.py", "dustgrid"]]
     : ["python3", ["scripts/meteo.py", job, cc]];
