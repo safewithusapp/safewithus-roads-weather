@@ -5,11 +5,12 @@ name: 🗺️ تحديث البيانات
 #
 # 🧠 plan  ← يختار شغل الحين بالترتيب المخطط (السعودية ← الخليج ← أوروبا ← الإنجليزية ← الباقي)
 # ⚙️ work  ← لين ٦ مهام مع بعض (كل مهمة جهاز لحاله):
+#            🎖️ شارة كل روبوت وإسمه في scripts/lib/jobs.mjs — تظهر باسم التشغيل تلقائيًا
 #            🗺️ osm      الطرق والطبقات من Geofabrik (OpenStreetMap)
-#            🌫️ weather  ضباب + رطوبة من مخزن Open-Meteo المفتوح (ECMWF IFS)
-#            🌪️ dust     غبار (CAMS) — dustgrid يحسب العالم كله مرة وحدة
-#            ⛰️ slopes   منحدرات من خريطة ارتفاعات Copernicus
-#            🕌 prayer   طريقة حساب مواقيت الصلاة الرسمية لكل دولة (بدون إنترنت)
+#            🌦️ weather  ضباب + رطوبة من مخزن Open-Meteo المفتوح (ECMWF IFS)
+#            🌪️ dust     غبار (CAMS) — 🌍 dustgrid يحسب العالم كله مرة وحدة
+#            📐 slopes   منحدرات من خريطة ارتفاعات Copernicus
+#            🕌⏰ prayer  طريقة حساب مواقيت الصلاة الرسمية لكل دولة (بدون إنترنت)
 # 💾 save  ← يحفظ النتائج في data/ و state.json و progress.md، ويشغّل الدورة اللي بعدها لحاله
 #
 # 🔐 ولا مفتاح ولا سر هنا — كل المصادر مفتوحة ومجانية.
@@ -42,7 +43,7 @@ jobs:
         run: node scripts/conductor.mjs plan >> "$GITHUB_OUTPUT"
 
   work:
-    name: ${{ matrix.task.cc }} · ${{ matrix.task.job }}
+    name: ${{ matrix.task.icon }} ${{ matrix.task.cc }} · ${{ matrix.task.job }}
     needs: plan
     if: needs.plan.outputs.any == 'yes'
     runs-on: ubuntu-latest

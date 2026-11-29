@@ -11,6 +11,7 @@
 
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import JOBS, { badge, icon } from "./lib/jobs.mjs";
 
 const PLAN = JSON.parse(readFileSync("plan.json", "utf8"));
 const STATE_FILE = "state.json";
@@ -74,10 +75,10 @@ function outputsOf(cc, job) {
 }
 
 function plan() {
-  const tasks = nextTasks();
+  const tasks = nextTasks().map((t) => ({ ...t, icon: icon(t.job) })); // 🎖️ الشارة تظهر باسم التشغيل
   console.log(`tasks=${JSON.stringify(tasks)}`);
   console.log(`any=${tasks.length > 0 ? "yes" : "no"}`);
-  console.error(`🧠 ${tasks.length} task(s): ${tasks.map((t) => key(t.cc, t.job)).join(", ") || "none — everything is done and fresh"}`);
+  console.error(`🧠 ${tasks.length} مهمة: ${tasks.map((t) => `${t.icon} ${t.cc}`).join(" · ") || "ما فيه شي — كل شي مكتمل وطازج"}`);
 }
 
 function work(cc, job) {
@@ -97,7 +98,7 @@ function work(cc, job) {
     : status === "PARTIAL" ? outputsOf(cc, job).filter((f) => f.startsWith("cache/")) : [];
   for (const f of files) if (existsSync(f)) cpSync(f, `out/${f}`, { recursive: true });
   writeFileSync(`out/status/${cc}-${job}.json`, JSON.stringify({ cc, job, status }));
-  console.log(`🏁 ${cc} ${job}: ${status}`);
+  console.log(`🏁 ${cc} · ${badge(job)}: ${status}`);
 }
 
 function save() {
@@ -122,7 +123,7 @@ function save() {
   writeProgress(statuses);
   const more = nextTasks().length > 0;
   console.log(`more=${more ? "yes" : "no"}`);
-  console.error(`💾 ${statuses.map((s) => `${key(s.cc, s.job)}=${s.status}`).join(", ")}`);
+  console.error(`💾 ${statuses.map((s) => `${icon(s.job)} ${s.cc}=${s.status}`).join(" · ")}`);
 }
 
 function writeProgress(last) {
@@ -137,9 +138,15 @@ function writeProgress(last) {
     lines.push(`| ${NAMES[i] ?? `حلقة ${i + 1}`} | ${countries} / ${ring.length} | ${done} / ${jobs.length} |`);
   });
   lines.push("", `**المجموع: ${doneAll} / ${total} مهمة (${Math.round((100 * doneAll) / Math.max(1, total))}٪)**`, "",
-    "## 🕐 آخر تشغيل", "", ...last.map((s) => `- ${s.status === "DONE" ? "✅" : s.status === "PARTIAL" ? "⏳" : "❌"} ${s.cc} · ${s.job}`), "");
+    "## 🎖️ الروبوتات", "", "| الروبوت | التغطية |", "|---|---|",
+    ...Object.entries(JOBS).filter(([, v]) => v.built).map(([j, v]) => {
+      if (v.world) return `| ${badge(j)} | ${state.done[key("WORLD", j)] ? "✅ العالم كله" : "⏳ ينتظر"} |`;
+      const n = COUNTRIES.filter((cc) => state.done[key(cc, j)]).length;
+      return `| ${badge(j)} | ${n} / ${COUNTRIES.length} دولة |`;
+    }), "",
+    "## 🕐 آخر تشغيل", "", ...last.map((s) => `- ${s.status === "DONE" ? "✅" : s.status === "PARTIAL" ? "⏳" : "❌"} ${s.cc} · ${badge(s.job)}`), "");
   const resting = Object.entries(state.fails).filter(([, f]) => f.count >= 3);
-  if (resting.length) lines.push("## 😴 مهام ترتاح أسبوع بعد ٣ محاولات", "", ...resting.map(([k]) => `- ${k}`), "");
+  if (resting.length) lines.push("## 😴 مهام ترتاح أسبوع بعد ٣ محاولات", "", ...resting.map(([k]) => { const [cc, j] = k.split(":"); return `- ${cc} · ${badge(j)}`; }), "");
   writeFileSync("progress.md", lines.join("\n"));
 }
 
