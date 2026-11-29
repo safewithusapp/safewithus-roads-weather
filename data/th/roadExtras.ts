@@ -31,7 +31,7 @@ export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [19.8345, 99.7846, 0],
 ];
 
-// ⚠️ Signed hazards (OSM hazard=*: falling rocks, slippery, ice, flooding, curves …) [lat, lon, kind] — 109
+// ⚠️ Signed hazards (OSM hazard=*: falling rocks, slippery, ice, flooding, curves …) [lat, lon, kind] — 101
 export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [6.7668, 100.4526, "flood"],
   [6.8284, 100.443, "flood"],
@@ -44,11 +44,6 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [7.8996, 98.3249, "falling_rocks"],
   [8.0182, 98.8402, "electricity"],
   [8.0584, 98.4095, "school_zone"],
-  [8.3221, 99.2838, "yes"],
-  [8.5871, 99.5357, "yes"],
-  [8.5883, 99.5108, "yes"],
-  [8.5951, 99.7576, "yes"],
-  [8.639, 99.7449, "yes"],
   [9.5844, 100.076, "bump"],
   [9.5855, 100.0765, "bump"],
   [9.5867, 100.0775, "ditch"],
@@ -137,10 +132,7 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [13.9265, 100.5885, "school_zone"],
   [14.0061, 100.7051, "curve"],
   [14.0069, 100.7044, "curve"],
-  [14.2049, 100.6091, "yes"],
-  [14.2065, 100.6086, "yes"],
   [14.6733, 101.8751, "dip"],
-  [18.8029, 98.8956, "yes"],
   [19.4382, 99.3114, "landslide"],
 ];
 
@@ -15116,7 +15108,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [20.4417, 99.9285],
 ];
 
-// 🅿️ Rest areas and motorway services — 1640
+// 🅿️ Rest areas and motorway services — 1641
 export const REST_AREAS: ReadonlyArray<LatLon> = [
   [5.878, 101.1501],
   [5.8801, 101.1487],
@@ -16448,6 +16440,7 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [17.4205, 102.5743],
   [17.4208, 102.8129],
   [17.4208, 102.8131],
+  [17.4316, 103.2557],
   [17.4345, 102.7998],
   [17.439, 104.7528],
   [17.4397, 103.5775],
@@ -16758,4 +16751,82 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [20.3336, 99.8127],
   [20.3506, 100.3665],
   [20.4184, 99.8851],
+];
+
+// 🔋 Electric-vehicle charging stations — 0
+export const EV_CHARGERS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🛂 Border crossings and control posts — 0
+export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 0
+export const SAND_AREAS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🌉 Bridge entrances on main roads — 0
+export const BRIDGES: ReadonlyArray<LatLon> = [
+
+];
+
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 0
+export const ROADWORKS: ReadonlyArray<LatLon> = [
+
+];
+
+// 📶 Remote road stretches where the phone may lose coverage — away from towns and fuel/rest stops (masts not mapped well enough here: 0) — 49
+export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
+  [6.4667, 100.7107],
+  [6.4839, 100.6997],
+  [6.5001, 100.6939],
+  [6.5501, 100.696],
+  [6.5766, 100.7001],
+  [6.601, 100.699],
+  [6.6504, 101.6272],
+  [6.6781, 101.5998],
+  [8.5, 98.8847],
+  [8.7001, 99.1409],
+  [8.7142, 99.1534],
+  [8.7523, 99.1623],
+  [11.814, 99.5998],
+  [11.8282, 99.5495],
+  [11.8474, 99.4999],
+  [11.8502, 99.4932],
+  [13.8843, 99.0771],
+  [13.8876, 99.0474],
+  [13.9003, 99.0282],
+  [13.9402, 98.9998],
+  [13.9501, 98.9868],
+  [13.9959, 98.9497],
+  [14, 98.9456],
+  [14.0456, 98.899],
+  [14.0505, 98.8886],
+  [14.0672, 98.8497],
+  [14.1001, 98.8046],
+  [14.1029, 98.7995],
+  [14.1502, 98.756],
+  [14.1542, 98.746],
+  [14.1636, 98.6998],
+  [14.1661, 98.5353],
+  [14.1754, 98.6388],
+  [14.1898, 98.5507],
+  [14.2001, 98.5739],
+  [15.1393, 105.6239],
+  [15.3022, 98.3868],
+  [15.8221, 104.3519],
+  [15.8355, 104.402],
+  [15.836, 104.4591],
+  [16.05, 102.9463],
+  [16.0504, 102.9537],
+  [16.4107, 103.7085],
+  [16.4111, 103.6991],
+  [17.3234, 104.3014],
+  [19.2179, 97.8169],
+  [19.5976, 101.089],
+  [19.6001, 101.0938],
+  [19.6069, 101.1009],
 ];
