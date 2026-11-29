@@ -23,18 +23,26 @@ export const PLACES = [
     onObject: (t) => t.barrier === "border_control" || t.amenity === "border_control",
   },
   {
+    id: "sands", icon: "🏜️", name: "الرمال الزاحفة",
+    constName: "SAND_AREAS", title: "🏜️ Sandy areas where dunes creep onto roads (~5 km cells)",
+    filters: ["nwr/natural=sand", "nwr/natural=dune", "nwr/surface=sand"],
+    // نأخذ كل شكل رملي كاملًا ثم نلخّصه لمربعات ~٥ كم — الخادم يشوف هل سائقه داخل مربع رملي
+    onShape: (t) => (t.natural === "sand" || t.natural === "dune" || t.surface === "sand" ? "all" : null),
+    thin: "coarse",
+  },
+  {
     id: "bridges", icon: "🌉", name: "الجسور",
     constName: "BRIDGES", title: "🌉 Bridge entrances on main roads",
     filters: [], // يقرأ من طبقة الطرق نفسها — ما يحتاج فلتر زيادة
     thin: "fine", // الجسور كثيرة — نقطة كل ~٥٥٠ م
-    onWay: (t) => (MAIN.has(t.highway) && t.bridge && t.bridge !== "no" ? "start" : null),
+    onShape: (t) => (MAIN.has(t.highway) && t.bridge && t.bridge !== "no" ? "start" : null),
   },
   {
     id: "roadworks", icon: "🚧", name: "أعمال الطرق",
     constName: "ROADWORKS", title: "🚧 Roads under construction (OSM base — drivers' reports are the live source)",
     filters: ["w/highway=construction", "w/construction"],
     thin: "fine",
-    onWay: (t) => (t.highway === "construction" || (t.construction && MAIN.has(t.highway)) ? "start" : null),
+    onShape: (t) => (t.highway === "construction" || (t.construction && MAIN.has(t.highway)) ? "start" : null),
   },
 ];
 
@@ -47,11 +55,17 @@ export const emptyPlaces = () => Object.fromEntries(PLACES.map((p) => [p.id, []]
 /**
  * يعرض الكائن على كل روبوت؛ اللي يناسبه ياخذه.
  * @param o الكائن  @param t وسومه  @param bag صناديق الروبوتات
- * @param centre دالة ترجع مركز الكائن  @param geometry نقاط الطريق (للطرق فقط)
+ * @param centre دالة ترجع مركز الكائن  @param geom دالة كسولة ترجع نقاط الشكل
  */
-export function collectPlaces(o, t, bag, centre, geometry) {
+export function collectPlaces(o, t, bag, centre, geom) {
   for (const p of PLACES) {
     if (p.onObject?.(t, o)) { const c = centre(); if (c) bag[p.id].push(c); continue; }
-    if (p.onWay && geometry?.length) { const how = p.onWay(t, o); if (how === "start") bag[p.id].push(geometry[0]); }
+    if (!p.onShape) continue;
+    const how = p.onShape(t, o);
+    if (!how) continue;
+    const g = geom?.(); // 🪶 الهندسة تُحسب فقط لمن يطلبها
+    if (!g?.length) continue;
+    if (how === "start") bag[p.id].push(g[0]);
+    else for (const pt of g) bag[p.id].push(pt);
   }
 }

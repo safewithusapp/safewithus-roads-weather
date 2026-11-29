@@ -242,7 +242,7 @@ export function parseHeight(v) {
 }
 function collectExtras(o, t, r, crossingNodes) {
   const c = () => centre(o);
-  collectPlaces(o, t, r.places, c, null); // 🤖 روبوتات الأماكن: العقد والمساحات
+  collectPlaces(o, t, r.places, c, () => o.nodes?.map((n) => ({ lat: n.lat, lon: n.lon }))); // 🤖 روبوتات الأماكن
   if (t.hazard && t.hazard !== "animal_crossing") { const p = c(); if (p) r.hazards.push({ ...p, kind: t.hazard }); }
   if (t.amenity === "hospital" && t.emergency !== "no") { const p = c(); if (p) r.hospitals.push(p); }
   if (t.amenity === "fuel") { const p = c(); if (p) r.fuel.push(p); }
@@ -259,7 +259,6 @@ function collectExtras(o, t, r, crossingNodes) {
   const hw = t.highway;
   if (!hw || !o.nodes?.length) return;
   const geometry = o.nodes.map((n) => ({ lat: n.lat, lon: n.lon }));
-  collectPlaces(o, t, r.places, c, geometry); // 🤖 روبوتات الأماكن: الطرق
   if (MAIN.has(hw) && t.tunnel && t.tunnel !== "no") r.tunnels.push(geometry[0]);
   if (FAST.has(hw) && t.lit === "no") r.darkWays.push({ geometry });
   if ((MAIN.has(hw) || hw === "tertiary") && UNPAVED.has(t.surface)) r.unpavedWays.push({ geometry });
@@ -295,6 +294,7 @@ const thin = (deg) => (points) => {
 };
 const thinToGrid = thin(0.01); // ~1 km
 const thinFine = thin(0.005); // ~550 m
+const thinCoarse = thin(0.05); // ~5 km — للمناطق الواسعة (الرمال)
 const SAMPLE_M = 800;
 export function roadPoints(ways) {
   const out = [];
@@ -437,7 +437,7 @@ export function writeExtras(x) {
     L("FUEL_STATIONS", "⛽ Fuel stations", pts(x.fuel)),
     L("REST_AREAS", "🅿️ Rest areas and motorway services", pts(x.restAreas)),
     // 🤖 مخرج كل روبوت أماكن باسمه وشارته
-    ...PLACES.map((p) => L(p.constName, p.title, pts((x.places ?? {})[p.id] ?? [], p.thin === "fine" ? thinFine : (v) => v))),
+    ...PLACES.map((p) => L(p.constName, p.title, pts((x.places ?? {})[p.id] ?? [], p.thin === "fine" ? thinFine : p.thin === "coarse" ? thinCoarse : (v) => v))),
   ].join("\n");
   writeFileSync(`${OUT}/roadExtras.ts`, `// ➕ Everything else on or beside the road in ${WHERE}.
 //

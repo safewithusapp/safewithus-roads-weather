@@ -24,12 +24,12 @@ export const JOBS = {
   borders:   { icon: "🛂", name: "المنافذ الحدودية",   built: true, via: "osm", minVer: 2, out: "BORDER_CROSSINGS" },
   bridges:   { icon: "🌉", name: "الجسور والأنفاق",    built: true, via: "osm", minVer: 2, out: "BRIDGES" },
   roadworks: { icon: "🚧", name: "أعمال الطرق",        built: true, via: "osm", minVer: 2, out: "ROADWORKS" },
+  sands:     { icon: "🏜️", name: "الرمال الزاحفة",     built: true, via: "osm", minVer: 2, out: "SAND_AREAS" },
   crashes:   { icon: "📸", name: "الحوادث",            built: true, via: "reports", out: "بلاغات السائقين" },
 
   // ===== 🧱 القادمة =====
   forecast:    { icon: "🌫️", name: "طريقك بكرة" },
   afterRain:   { icon: "🌧️", name: "بعد المطر" },
-  sands:       { icon: "🏜️", name: "الرمال الزاحفة" },
   tyreHeat:    { icon: "🛞", name: "حرارة الإطارات" },
   noSignal:    { icon: "📶", name: "مناطق بلا شبكة" },
   trafficLaws: { icon: "⚖️", name: "قوانين المرور" },
