@@ -1387,7 +1387,7 @@ export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [51.4579, 4.4641, 0],
 ];
 
-// ⚠️ Signed hazards (OSM hazard=*: falling rocks, slippery, ice, flooding, curves …) [lat, lon, kind] — 292
+// ⚠️ Signed hazards (OSM hazard=*: falling rocks, slippery, ice, flooding, curves …) [lat, lon, kind] — 286
 export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [49.5743, 5.8728, "slippery"],
   [49.6188, 5.6389, "hole"],
@@ -1469,8 +1469,6 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [50.7692, 4.0861, "cow"],
   [50.7703, 5.6787, "contamination"],
   [50.7729, 4.1017, "frogs"],
-  [50.7748, 3.1643, "undefined"],
-  [50.775, 3.1642, "undefined"],
   [50.7767, 4.0572, "cow"],
   [50.7784, 4.1051, "curve"],
   [50.7941, 3.1248, "school_zone"],
@@ -1494,7 +1492,6 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [50.8534, 4.4156, "icy_road"],
   [50.8555, 4.8755, "cyclists"],
   [50.8566, 4.4423, "curve"],
-  [50.8596, 4.5387, "undefined"],
   [50.8597, 4.8833, "cyclists"],
   [50.86, 4.7308, "dip"],
   [50.8607, 4.4741, "curve"],
@@ -1506,9 +1503,7 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [50.8659, 4.4701, "curve"],
   [50.8667, 4.4459, "school_zone"],
   [50.867, 4.4673, "curve"],
-  [50.8678, 4.481, "undefined"],
   [50.8702, 5.5101, "school_zone"],
-  [50.8733, 4.7909, "undefined"],
   [50.8739, 3.4255, "school_zone"],
   [50.8754, 3.4256, "school_zone"],
   [50.8792, 4.7499, "steep_incline"],
@@ -1560,7 +1555,6 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [50.9124, 4.0783, "school_zone"],
   [50.9126, 4.4788, "school_zone"],
   [50.9129, 4.5098, "school_zone"],
-  [50.9156, 4.478, "undefined"],
   [50.9157, 4.6857, "school_zone"],
   [50.9185, 4.0656, "school_zone"],
   [50.9191, 4.6261, "deer"],
@@ -1569,26 +1563,29 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [50.9203, 4.0579, "children"],
   [50.9221, 4.0627, "school_zone"],
   [50.9224, 4.0551, "school_zone"],
-  [50.9239, 4.6767, "undefined"],
-  [50.9293, 4.6781, "undefined"],
   [50.9294, 4.4981, "curve"],
-  [50.9295, 4.5318, "undefined"],
   [50.9301, 4.0706, "school_zone"],
   [50.9303, 4.5357, "school_zone"],
-  [50.9311, 4.537, "undefined"],
   [50.9312, 3.1658, "slippery"],
+  [50.9312, 4.0257, "curve"],
+  [50.9314, 4.0236, "school_zone"],
   [50.9325, 4.5022, "slippery"],
   [50.9337, 4.4515, "cyclists"],
   [50.9343, 4.0644, "school_zone"],
   [50.9356, 4.5463, "curve"],
+  [50.937, 4.0417, "school_zone"],
   [50.9388, 4.5555, "school_zone"],
   [50.9391, 3.1643, "slippery"],
   [50.9394, 4.5119, "curve"],
+  [50.9405, 4.035, "school_zone"],
+  [50.9408, 4.0281, "school_zone"],
   [50.941, 4.3283, "curve"],
   [50.941, 4.4582, "curve"],
+  [50.9413, 4.0116, "school_zone"],
   [50.9421, 4.5333, "curve"],
+  [50.9423, 4.0223, "school_zone"],
+  [50.9445, 3.9971, "school_zonez"],
   [50.9451, 4.5856, "school_zone"],
-  [50.9455, 4.5738, "undefined"],
   [50.9458, 4.7558, "cyclists"],
   [50.9459, 3.1513, "cyclists"],
   [50.9462, 4.6338, "cattle"],
@@ -1600,15 +1597,12 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [50.9574, 3.1604, "rut"],
   [50.9578, 3.1435, "cyclists"],
   [50.9584, 4.4586, "curve"],
-  [50.9586, 3.057, "undefined"],
   [50.9587, 3.1665, "rut"],
   [50.9599, 4.4643, "curve"],
   [50.9651, 4.4868, "curve"],
   [50.9672, 4.5601, "curve"],
   [50.9745, 4.4834, "icy_road"],
-  [50.9792, 4.3355, "undefined"],
   [50.9801, 4.5293, "school_zone"],
-  [50.9813, 3.7732, "undefined"],
   [50.9889, 3.8082, "cow"],
   [51.0123, 4.7098, "school_zone"],
   [51.013, 4.71, "school_zone"],
@@ -1683,7 +1677,7 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [51.4917, 4.7656, "curve"],
 ];
 
-// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 3632
+// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 3634
 export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [49.5209, 5.452],
   [49.5254, 5.457],
@@ -2971,6 +2965,7 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [50.6769, 5.9316],
   [50.678, 5.0828],
   [50.6783, 5.0794],
+  [50.6784, 4.1905],
   [50.6786, 5.5442],
   [50.6798, 5.4714],
   [50.6805, 5.0822],
@@ -3012,6 +3007,7 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [50.703, 5.0818],
   [50.7042, 3.2465],
   [50.7056, 4.6159],
+  [50.7057, 4.2104],
   [50.7058, 2.8843],
   [50.7058, 5.406],
   [50.7061, 4.1581],
@@ -5258,7 +5254,7 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [51.3371, 3.2194],
   [51.3378, 3.221],
   [51.3378, 3.2871],
-  [51.3393, 4.9701],
+  [51.3394, 4.9702],
   [51.3395, 3.2324],
   [51.3396, 4.2852],
   [51.3397, 3.2522],
@@ -5982,7 +5978,7 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [51.2957, 5.1888],
 ];
 
-// ⛰️ Mountain passes — 59
+// ⛰️ Mountain passes — 62
 export const MOUNTAIN_PASSES: ReadonlyArray<LatLon> = [
   [49.7586, 5.1454],
   [49.7674, 5.1374],
@@ -6007,6 +6003,7 @@ export const MOUNTAIN_PASSES: ReadonlyArray<LatLon> = [
   [50.173, 5.5008],
   [50.1764, 5.5781],
   [50.2062, 5.6092],
+  [50.2688, 5.6937],
   [50.2737, 5.8241],
   [50.2786, 5.8531],
   [50.333, 5.7823],
@@ -6034,6 +6031,8 @@ export const MOUNTAIN_PASSES: ReadonlyArray<LatLon> = [
   [50.488, 5.766],
   [50.489, 5.8087],
   [50.4892, 5.6952],
+  [50.4918, 5.6206],
+  [50.508, 5.495],
   [50.5165, 5.7019],
   [50.5172, 5.66],
   [50.5309, 3.8303],
@@ -6068,7 +6067,7 @@ export const TOLL_BOOTHS: ReadonlyArray<LatLon> = [
   [51.2862, 4.2896],
 ];
 
-// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 828
+// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 835
 export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [49.5596, 5.5021, 2.7],
   [49.5614, 5.5037, 2.7],
@@ -6168,6 +6167,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [50.4723, 4.4763, 4],
   [50.4755, 4.8489, 3.8],
   [50.4788, 5.6469, 3.8],
+  [50.481, 4.1693, 2.25],
   [50.4819, 4.18, 3.7],
   [50.4822, 4.5436, 2],
   [50.4875, 4.5479, 3.8],
@@ -6308,6 +6308,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [50.7081, 4.2142, 4.85],
   [50.7094, 6.0453, 5.2],
   [50.7119, 4.5992, 4.25],
+  [50.712, 4.3987, 2],
   [50.7126, 6.0111, 2],
   [50.7177, 5.9622, 4.3],
   [50.718, 5.9624, 4.3],
@@ -6752,9 +6753,11 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [51.1339, 2.8176, 4.1],
   [51.1359, 4.5632, 3.5],
   [51.1362, 4.5627, 3.5],
+  [51.1362, 5.0844, 1],
   [51.1403, 3.781, 4.5],
   [51.1436, 4.4658, 2],
   [51.1439, 4.1833, 3.4],
+  [51.1448, 3.8141, 2.3],
   [51.1464, 3.2043, 4],
   [51.1488, 4.9622, 2],
   [51.1506, 2.7198, 2.2],
@@ -6782,8 +6785,10 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [51.1906, 4.3785, 1.9],
   [51.195, 4.4175, 2],
   [51.1956, 3.2175, 2.5],
+  [51.197, 4.3461, 5.5],
   [51.1988, 4.41, 3],
   [51.1998, 4.4089, 2.3],
+  [51.2013, 3.5166, 3.1],
   [51.2015, 4.4307, 1.95],
   [51.2017, 4.3941, 2.7],
   [51.2019, 4.4229, 2.05],
@@ -6865,6 +6870,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [51.2622, 4.7041, 2],
   [51.2694, 3.0264, 1.95],
   [51.2746, 4.3323, 4.5],
+  [51.276, 4.3349, 5.3],
   [51.2805, 3.0542, 1.9],
   [51.2824, 4.2385, 4.6],
   [51.2861, 4.2891, 3],
@@ -9398,7 +9404,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [51.077, 4.4906],
   [51.0772, 4.7861],
   [51.0772, 4.9156],
-  [51.0775, 3.4491],
+  [51.0774, 3.4492],
   [51.0778, 2.6504],
   [51.0778, 3.5351],
   [51.0781, 5.1461],
@@ -9747,9 +9753,9 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [51.1803, 4.389],
   [51.1804, 5.016],
   [51.1806, 5.1045],
-  [51.1807, 3.138],
   [51.1807, 4.3891],
   [51.1808, 5.7265],
+  [51.1809, 3.1383],
   [51.1811, 3.0877],
   [51.1811, 4.4233],
   [51.1813, 3.5899],
@@ -10154,7 +10160,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [51.483, 4.7296],
 ];
 
-// 🅿️ Rest areas and motorway services — 223
+// 🅿️ Rest areas and motorway services — 224
 export const REST_AREAS: ReadonlyArray<LatLon> = [
   [49.5168, 5.4646],
   [49.631, 5.4232],
@@ -10224,7 +10230,7 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [50.3939, 4.8339],
   [50.408, 5.1711],
   [50.4098, 4.1702],
-  [50.4143, 3.783],
+  [50.4143, 3.7831],
   [50.423, 6.3022],
   [50.4236, 6.3015],
   [50.4238, 6.3001],
@@ -10331,6 +10337,7 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [50.9692, 3.8426],
   [50.9699, 3.6073],
   [50.9704, 3.8446],
+  [50.9735, 4.5679],
   [50.974, 3.6148],
   [50.974, 4.5789],
   [50.9826, 3.7787],
@@ -10379,4 +10386,34 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [51.321, 3.1861],
   [51.4195, 4.7034],
   [51.4198, 4.7077],
+];
+
+// 🔋 Electric-vehicle charging stations — 0
+export const EV_CHARGERS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🛂 Border crossings and control posts — 0
+export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 0
+export const SAND_AREAS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🌉 Bridge entrances on main roads — 0
+export const BRIDGES: ReadonlyArray<LatLon> = [
+
+];
+
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 0
+export const ROADWORKS: ReadonlyArray<LatLon> = [
+
+];
+
+// 📶 Remote road stretches where the phone may lose coverage — away from towns and fuel/rest stops (masts not mapped well enough here: 0) — 0
+export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
+
 ];

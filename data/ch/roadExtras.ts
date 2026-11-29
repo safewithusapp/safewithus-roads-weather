@@ -2009,7 +2009,7 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [47.0861, 9.4931],
   [47.0862, 8.0372],
   [47.0871, 8.35],
-  [47.0882, 8.0312],
+  [47.0882, 8.0313],
   [47.0886, 7.5853],
   [47.0895, 6.8074],
   [47.0905, 6.8091],
@@ -2895,6 +2895,7 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [47.3098, 7.9246],
   [47.3105, 8.1149],
   [47.3111, 7.7696],
+  [47.3111, 8.1896],
   [47.3111, 9.5626],
   [47.3112, 8.9132],
   [47.3113, 7.9224],
@@ -2910,7 +2911,6 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [47.3132, 7.7733],
   [47.3139, 8.9153],
   [47.3141, 9.0844],
-  [47.3145, 8.1867],
   [47.3152, 8.5551],
   [47.3152, 8.5803],
   [47.3154, 7.6939],
@@ -3854,11 +3854,11 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [47.5522, 7.8492],
   [47.5522, 8.878],
   [47.5522, 8.8816],
-  [47.5524, 8.5289],
   [47.5525, 8.8707],
   [47.5526, 7.8284],
   [47.5526, 8.8853],
   [47.5528, 7.8335],
+  [47.5529, 8.5297],
   [47.5535, 7.8425],
   [47.5535, 9.3184],
   [47.5539, 9.3709],
@@ -6810,6 +6810,7 @@ export const DARK_ROADS: ReadonlyArray<LatLon> = [
 
 // 🟫 Unpaved main roads, ~1 km apart — 17
 export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
+  [45.9977, 8.8427],
   [46.3066, 7.6624],
   [46.7208, 9.9227],
   [46.7236, 7.4391],
@@ -6822,7 +6823,6 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [46.9573, 7.3536],
   [46.9603, 7.359],
   [47.1626, 8.776],
-  [47.3083, 8.1918],
   [47.4624, 8.8227],
   [47.7421, 8.588],
   [47.7446, 8.5795],
@@ -7743,7 +7743,7 @@ export const TOLL_BOOTHS: ReadonlyArray<LatLon> = [
   [47.5662, 7.8459],
 ];
 
-// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 1392
+// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 1394
 export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [45.8298, 9.0335, 3.2],
   [45.8315, 9.0294, 3.2],
@@ -7913,6 +7913,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [46.4602, 6.8469, 2],
   [46.4602, 6.8503, 4],
   [46.4608, 6.845, 2.1],
+  [46.4626, 6.3361, 4],
   [46.4634, 6.8427, 4.2],
   [46.4638, 6.8438, 2.2],
   [46.464, 6.8405, 2],
@@ -8779,6 +8780,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [47.3942, 8.4834, 2.1],
   [47.3943, 8.4855, 1.95],
   [47.3945, 9.6388, 2.2],
+  [47.3946, 8.5053, 4],
   [47.3946, 9.6386, 1.9],
   [47.3954, 8.4793, 2.1],
   [47.3969, 8.4483, 1.95],
@@ -9391,7 +9393,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [47.7061, 8.6254],
 ];
 
-// ⛽ Fuel stations — 3782
+// ⛽ Fuel stations — 3783
 export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [45.8214, 9.0057],
   [45.8337, 9.0346],
@@ -11830,6 +11832,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [47.284, 8.4534],
   [47.2844, 7.7087],
   [47.2851, 7.7052],
+  [47.2856, 8.1498],
   [47.2859, 8.1996],
   [47.286, 7.7062],
   [47.286, 8.042],
@@ -11838,7 +11841,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [47.2865, 8.5659],
   [47.2866, 8.401],
   [47.2867, 8.5434],
-  [47.2868, 8.1492],
+  [47.2868, 8.1491],
   [47.2869, 8.6071],
   [47.288, 8.4519],
   [47.2884, 8.4516],
@@ -13436,4 +13439,34 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [47.6828, 8.7163],
   [47.7407, 8.7188],
   [47.7432, 8.7009],
+];
+
+// 🔋 Electric-vehicle charging stations — 0
+export const EV_CHARGERS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🛂 Border crossings and control posts — 0
+export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 0
+export const SAND_AREAS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🌉 Bridge entrances on main roads — 0
+export const BRIDGES: ReadonlyArray<LatLon> = [
+
+];
+
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 0
+export const ROADWORKS: ReadonlyArray<LatLon> = [
+
+];
+
+// 📶 Remote road stretches where the phone may lose coverage — away from towns and fuel/rest stops (masts not mapped well enough here: 0) — 0
+export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
+
 ];
