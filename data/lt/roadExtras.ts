@@ -651,8 +651,8 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [54.68, 25.2601],
   [54.68, 25.2778],
   [54.6812, 25.2655],
+  [54.6815, 25.4127],
   [54.6817, 25.3151],
-  [54.6819, 25.4125],
   [54.6822, 25.3132],
   [54.6847, 25.2577],
   [54.6851, 25.3088],
@@ -11671,7 +11671,7 @@ export const TOLL_BOOTHS: ReadonlyArray<LatLon> = [
   [55.688, 21.1401],
 ];
 
-// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 302
+// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 303
 export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [53.9396, 23.9598, 3.5],
   [53.9402, 23.9637, 4.7],
@@ -11738,6 +11738,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [54.6761, 25.006, 4.5],
   [54.6763, 25.2694, 2.1],
   [54.6774, 25.3171, 2],
+  [54.6777, 25.3931, 3],
   [54.6781, 25.3186, 2.1],
   [54.6804, 25.2704, 2.1],
   [54.682, 25.315, 4.3],
@@ -13011,4 +13012,34 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [56.2314, 22.5227],
   [56.2858, 24.7126],
   [56.4017, 22.3627],
+];
+
+// 🔋 Electric-vehicle charging stations — 0
+export const EV_CHARGERS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🛂 Border crossings and control posts — 0
+export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 0
+export const SAND_AREAS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🌉 Bridge entrances on main roads — 0
+export const BRIDGES: ReadonlyArray<LatLon> = [
+
+];
+
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 0
+export const ROADWORKS: ReadonlyArray<LatLon> = [
+
+];
+
+// 📶 Remote road stretches where the phone may lose coverage — away from towns and fuel/rest stops (masts not mapped well enough here: 0) — 1
+export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
+  [55.4514, 25.3212],
 ];
