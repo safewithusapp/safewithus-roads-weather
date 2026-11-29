@@ -298,7 +298,7 @@ export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [41.651, 26.4552, 0],
 ];
 
-// ⚠️ Signed hazards (OSM hazard=*: falling rocks, slippery, ice, flooding, curves …) [lat, lon, kind] — 156
+// ⚠️ Signed hazards (OSM hazard=*: falling rocks, slippery, ice, flooding, curves …) [lat, lon, kind] — 151
 export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [35.2624, 24.2847, "falling_rocks"],
   [35.3175, 24.4642, "cyclists"],
@@ -335,16 +335,11 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [35.5082, 23.725, "curve"],
   [35.5099, 23.7308, "dangerous_road"],
   [35.5146, 24.0501, "curve"],
-  [35.5203, 24.0535, "yes"],
   [35.5203, 24.0544, "curves"],
   [36.773, 27.1315, "archery_range"],
-  [36.8866, 27.1621, "yes"],
   [36.9524, 22.9905, "hole"],
-  [36.9604, 22.9697, "yes"],
   [36.9695, 22.9685, "hole"],
-  [37.1184, 22.7291, "yes"],
   [37.1558, 22.8958, "flooding"],
-  [37.1631, 22.6864, "yes"],
   [37.5408, 21.753, "landslide"],
   [37.5542, 22.0471, "falling_rocks"],
   [37.6332, 26.7788, "almost submerged"],
@@ -4879,7 +4874,7 @@ export const DARK_ROADS: ReadonlyArray<LatLon> = [
   [41.7501, 26.1664],
 ];
 
-// 🟫 Unpaved main roads, ~1 km apart — 2603
+// 🟫 Unpaved main roads, ~1 km apart — 2599
 export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [34.9382, 24.8879],
   [34.9401, 24.8871],
@@ -4957,12 +4952,8 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [35.0733, 25.8502],
   [35.0801, 25.826],
   [35.0805, 25.8581],
-  [35.0808, 25.9516],
-  [35.0816, 25.9499],
-  [35.0817, 25.9618],
   [35.0855, 25.9097],
   [35.09, 25.903],
-  [35.09, 25.9484],
   [35.0909, 25.8999],
   [35.0928, 25.8762],
   [35.0929, 25.8866],
@@ -7740,7 +7731,7 @@ export const TOLL_BOOTHS: ReadonlyArray<LatLon> = [
   [41.3642, 23.3569],
 ];
 
-// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 1257
+// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 1258
 export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [35.1217, 25.7165, 5],
   [35.1463, 25.707, 5],
@@ -7774,6 +7765,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [35.3603, 24.4543, 4],
   [35.3621, 24.4446, 5],
   [35.3624, 24.4203, 4],
+  [35.3624, 24.444, 5],
   [35.3638, 24.5094, 4],
   [35.3643, 24.5093, 4],
   [35.3648, 24.5155, 5],
@@ -16091,4 +16083,35 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [41.4238, 26.2271],
   [41.4612, 26.1712],
   [41.7067, 26.3787],
+];
+
+// 🔋 Electric-vehicle charging stations — 0
+export const EV_CHARGERS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🛂 Border crossings and control posts — 0
+export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 0
+export const SAND_AREAS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🌉 Bridge entrances on main roads — 0
+export const BRIDGES: ReadonlyArray<LatLon> = [
+
+];
+
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 0
+export const ROADWORKS: ReadonlyArray<LatLon> = [
+
+];
+
+// 📶 Remote road stretches where the phone may lose coverage — away from towns and fuel/rest stops (masts not mapped well enough here: 0) — 2
+export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
+  [40.651, 21.1],
+  [40.671, 21.1501],
 ];
