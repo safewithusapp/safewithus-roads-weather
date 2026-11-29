@@ -109,10 +109,14 @@ jobs:
           git add -A data cache state.json progress.md robots.md
           if git diff --cached --quiet; then echo "ما فيه جديد"; exit 0; fi
           git commit -q -m "🗺️ $(grep -o '✅\|⏳\|❌' progress.md | sort | uniq -c | tr '\n' ' ')"
+          # 💥 لو عدّل أحد نفس الملفات أثناء شغلنا: نحسمها لصالح نتيجتنا الطازجة
+          # (-X theirs أثناء rebase = الكوميت اللي نطبّقه، يعني تقريرنا الجديد)
           for i in 1 2 3; do
-            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null || true
+            git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && exit 0
             sleep 10
           done
+          git rebase --abort 2>/dev/null || true
           exit 1
       # 📣 الحارس الصامت: ما يتكلم إلا لو فيه إنذار — تذكرة وحدة مفتوحة، ما يكررها
       - name: 🛡️ صوت الحارس
