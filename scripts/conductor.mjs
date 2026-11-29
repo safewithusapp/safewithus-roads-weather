@@ -131,11 +131,40 @@ function save() {
   }
   writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + "\n");
   writeProgress(statuses);
+  writeRobots(statuses, nextTasks());
   const next = nextTasks();
   console.log(`more=${next.length > 0 ? "yes" : "no"}`);
   // 🎖️ شارات الجولة الجاية — تظهر باسم التشغيل في القائمة بدون ما تفتحه
   console.log(`next=${next.map((t) => `${icon(t.job)} ${t.cc}`).join(" · ")}`);
   console.error(`💾 ${statuses.map((s) => `${icon(s.job)} ${s.cc}=${s.status}`).join(" · ")}`);
+}
+
+/** 🎖️ شاشة الروبوتات — كل روبوت بشارته وحالته في صفحة وحدة */
+function writeRobots(last, next) {
+  const doing = new Set(next.map((t) => t.job));
+  const justRan = new Map(last.map((s) => [s.job, s]));
+  const rows = [];
+  for (const [j, v] of Object.entries(JOBS)) {
+    if (!v.built) continue;
+    const host = v.via ?? j;
+    let state2;
+    if (v.via === "reports") state2 = "👥 من السائقين، دائمًا";
+    else if (doing.has(host)) state2 = "🏃 يشتغل الحين";
+    else if (justRan.has(host)) state2 = justRan.get(host).status === "DONE" ? "✅ خلّص توّه" : "⚠️ ما كمّل";
+    else state2 = "😴 نايم لين دوره";
+    let cover;
+    if (v.via === "reports") cover = "—";
+    else if (JOBS[host].world) cover = state.done[key("WORLD", host)] ? "🌍 العالم" : "⏳ ينتظر";
+    else {
+      const n = COUNTRIES.filter((cc) => state.done[key(cc, host)] && (state.ver?.[key(cc, host)] ?? 1) >= (v.minVer ?? 1)).length;
+      cover = `${n} / ${COUNTRIES.length}`;
+    }
+    rows.push(`| ${v.icon} | ${v.name} | ${state2} | ${cover} |`);
+  }
+  writeFileSync("robots.md", ["# 🎖️ الروبوتات", "", `آخر تحديث: ${today}`, "",
+    `🏃 يشتغل الحين: ${next.map((t) => `${icon(t.job)} ${t.cc}`).join(" · ") || "ولا واحد — كل شي طازج"}`, "",
+    "| | الروبوت | الحالة | التغطية |", "|---|---|---|---|", ...rows, "",
+    "🚦 حالة المصنع كاملة في [progress.md](progress.md).", ""].join("\n"));
 }
 
 /** 🚦 سطر الحقيقة الواحد — يقرأ تقريري الحارس والفاحص ويلخّصهما في جملة */
