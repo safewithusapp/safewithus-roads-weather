@@ -614,14 +614,11 @@ export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [51.6042, 31.2283, 50],
 ];
 
-// ⚠️ Signed hazards (OSM hazard=*: falling rocks, slippery, ice, flooding, curves …) [lat, lon, kind] — 359
+// ⚠️ Signed hazards (OSM hazard=*: falling rocks, slippery, ice, flooding, curves …) [lat, lon, kind] — 306
 export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [44.4206, 33.8791, "falling_rocks"],
-  [44.4905, 33.6137, "yes"],
-  [44.5372, 33.91, "yes"],
   [44.5398, 34.2658, "dogs"],
   [44.5526, 34.2587, "dogs"],
-  [44.5655, 34.3337, "yes"],
   [44.6429, 33.5563, "pedestrians"],
   [44.7467, 34.3074, "falling_rocks"],
   [44.8192, 34.8345, "falling_rocks"],
@@ -752,12 +749,9 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [46.4817, 30.7274, "children"],
   [46.5693, 30.7762, "children"],
   [46.5704, 30.7767, "children"],
-  [47.8646, 25.213, "yes"],
-  [47.9523, 25.2275, "yes"],
   [48.1205, 24.9995, "turns"],
   [48.1816, 23.2616, "turns"],
   [48.1894, 26.4243, "damaged_road"],
-  [48.2061, 22.6462, "yes"],
   [48.2509, 22.541, "turns"],
   [48.2514, 22.539, "turns"],
   [48.2571, 25.0836, "landslide"],
@@ -773,19 +767,9 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [48.2778, 25.9092, "frost_heave"],
   [48.3091, 24.1549, "wild_animals"],
   [48.3278, 24.9343, "slippery"],
-  [48.3278, 24.9343, "yes"],
-  [48.3921, 23.8295, "yes"],
   [48.4039, 25.3107, "damaged_road"],
-  [48.4102, 24.8409, "yes"],
   [48.42, 22.2946, "turn"],
   [48.4201, 22.2951, "turns"],
-  [48.4218, 22.7012, "yes"],
-  [48.4218, 24.8189, "yes"],
-  [48.4265, 24.8122, "yes"],
-  [48.4325, 24.7977, "yes"],
-  [48.4329, 22.1769, "yes"],
-  [48.4595, 22.7644, "yes"],
-  [48.4903, 22.5815, "yes"],
   [48.4964, 34.6722, "contamination"],
   [48.4973, 34.7173, "contamination"],
   [48.4981, 34.6912, "contamination"],
@@ -796,43 +780,25 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [48.5056, 34.6853, "contamination"],
   [48.5063, 34.6746, "contamination"],
   [48.5095, 34.6691, "contamination"],
-  [48.5289, 23.5002, "yes"],
   [48.5447, 32.3432, "nuclear"],
   [48.5778, 39.3024, "various"],
   [48.5877, 22.555, "turns"],
   [48.6032, 35.8664, "turn"],
   [48.6046, 22.968, "turns"],
-  [48.6059, 22.5734, "yes"],
   [48.6128, 22.9633, "turns"],
-  [48.6465, 23.0991, "yes"],
   [48.6474, 22.2965, "curves"],
   [48.655, 22.903, "turns"],
-  [48.6639, 23.1031, "yes"],
-  [48.6672, 23.1048, "yes"],
-  [48.6708, 23.1047, "yes"],
-  [48.6736, 23.2728, "yes"],
-  [48.6899, 23.4651, "yes"],
-  [48.7049, 22.384, "yes"],
   [48.7121, 23.2434, "turn"],
   [48.7202, 22.6002, "turns"],
-  [48.7631, 22.7329, "yes"],
-  [48.7736, 22.7483, "yes"],
-  [48.7758, 22.7666, "yes"],
-  [48.7769, 22.7567, "yes"],
-  [48.7778, 22.7609, "yes"],
   [48.7837, 28.5441, "curve"],
   [48.7878, 22.4938, "turns"],
-  [48.8435, 23.4373, "yes"],
   [48.8707, 24.2757, "dangerous_road"],
   [48.8723, 22.4489, "turns"],
   [48.8932, 23.4756, "turns"],
   [48.8932, 29.054, "pedestrians"],
   [48.8944, 23.4737, "turns"],
   [48.8961, 26.1281, "children"],
-  [48.9013, 23.4187, "yes"],
-  [48.9058, 23.4402, "yes"],
   [48.9063, 24.2629, "dangerous_road"],
-  [48.9088, 23.4341, "yes"],
   [48.9299, 28.903, "turn_right"],
   [48.9305, 28.9011, "turn_right"],
   [48.9458, 22.6408, "road_narrows"],
@@ -842,15 +808,10 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [48.9817, 23.3921, "turn"],
   [48.9837, 22.6289, "turns"],
   [48.9869, 23.4667, "turns"],
-  [48.9878, 24.7084, "yes"],
-  [48.9914, 24.7085, "yes"],
   [48.9958, 22.6531, "turns"],
   [49.0607, 23.0246, "damaged_road"],
   [49.0707, 23.6291, "turns"],
-  [49.1094, 23.595, "yes"],
-  [49.1095, 23.5949, "yes"],
   [49.1602, 23.048, "road_narrows"],
-  [49.1615, 23.7999, "yes"],
   [49.1732, 28.5024, "curve"],
   [49.1758, 28.5053, "curve"],
   [49.1777, 28.5041, "pedestrians"],
@@ -858,7 +819,6 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [49.1881, 28.3711, "children"],
   [49.1933, 28.5086, "pedestrians"],
   [49.2066, 23.3655, "turn"],
-  [49.2086, 23.8189, "yes"],
   [49.2087, 28.5943, "crossing_minor"],
   [49.2123, 28.487, "children"],
   [49.2135, 28.5184, "children"],
@@ -914,9 +874,6 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [49.4528, 23.0308, "turn"],
   [49.4528, 32.0099, "children"],
   [49.4532, 25.6083, "children"],
-  [49.4578, 24.3081, "yes"],
-  [49.5076, 24.3028, "yes"],
-  [49.5083, 24.2749, "yes"],
   [49.5393, 24.3569, "turn"],
   [49.5424, 25.5968, "turn_right"],
   [49.5661, 25.519, "turn_right"],
@@ -939,12 +896,6 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [49.8065, 24.8215, "turn_left"],
   [49.8354, 24.019, "slippery"],
   [49.8364, 24.0207, "slippery_road"],
-  [49.8742, 23.6241, "yes"],
-  [49.8801, 23.6244, "yes"],
-  [49.9644, 23.498, "yes"],
-  [49.9838, 23.4585, "yes"],
-  [49.9871, 23.208, "yes"],
-  [49.9875, 23.2989, "yes"],
   [50.0852, 25.1464, "crossing_equal"],
   [50.3485, 30.895, "turns_first_left"],
   [50.3741, 30.6074, "turns_first_left"],
@@ -958,19 +909,15 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [50.4541, 30.5276, "slippery"],
   [50.4561, 30.5277, "slippery"],
   [50.4766, 31.8018, "contamination"],
-  [50.4777, 30.3335, "yes"],
   [50.4846, 30.4747, "bump"],
   [50.4855, 30.5331, "turns_first_left"],
   [50.544, 30.749, "contamination"],
   [50.5764, 26.2783, "toxic_plant"],
-  [50.7041, 24.0847, "yes"],
   [50.7339, 25.4926, "nature of hazard"],
   [50.8089, 24.7067, "nuclear"],
   [51.3734, 30.1237, "radiation"],
-  [51.3853, 30.0854, "yes"],
   [51.3881, 30.1057, "nuclear"],
   [51.3912, 30.0981, "radiation"],
-  [51.3999, 30.0784, "yes"],
   [51.5285, 33.4161, "turns_first_right"],
   [51.7287, 25.7303, "dip"],
   [51.7406, 25.7279, "dip"],
@@ -3623,11 +3570,11 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [48.9321, 28.8493],
   [48.9328, 38.3944],
   [48.9342, 23.912],
-  [48.9348, 24.6977],
+  [48.9348, 24.6976],
   [48.9353, 23.9142],
   [48.9353, 25.7396],
-  [48.9354, 24.7008],
   [48.9354, 24.7428],
+  [48.9355, 24.7008],
   [48.9367, 26.8639],
   [48.9369, 24.7075],
   [48.937, 30.7402],
@@ -17756,7 +17703,7 @@ export const TOLL_BOOTHS: ReadonlyArray<LatLon> = [
   [50.617, 26.2437],
 ];
 
-// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 658
+// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 662
 export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [44.5535, 33.5253, 1.5],
   [44.5781, 33.4876, 2.3],
@@ -17918,6 +17865,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [47.9511, 23.8787, 2.4],
   [47.9624, 33.4352, 1.7],
   [47.9626, 33.4343, 1.7],
+  [48.001, 23.674, 3.5],
   [48.0335, 37.9508, 5],
   [48.037, 38.7654, 4.5],
   [48.0375, 37.7806, 3.5],
@@ -18114,6 +18062,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [49.3975, 24.6001, 4.5],
   [49.4107, 24.3114, 3.5],
   [49.4327, 32.0532, 3.5],
+  [49.4413, 33.9685, 5.5],
   [49.46, 28.5507, 4.5],
   [49.4945, 23.3796, 4.5],
   [49.5211, 23.1872, 4.75],
@@ -18211,6 +18160,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [50.3785, 30.7909, 2],
   [50.3786, 30.8585, 4.5],
   [50.3792, 30.4011, 2.2],
+  [50.3845, 30.4545, 2],
   [50.3856, 30.4729, 2],
   [50.3868, 30.7883, 4.5],
   [50.3876, 30.382, 4.5],
@@ -18285,6 +18235,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [50.4577, 30.3871, 4.5],
   [50.4585, 30.4063, 4.8],
   [50.4586, 30.4203, 4.5],
+  [50.4588, 30.4051, 3.8],
   [50.4627, 30.4472, 3.5],
   [50.4631, 30.447, 3.5],
   [50.4646, 30.4305, 2.8],
@@ -18418,13 +18369,13 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [51.5474, 31.5114, 2],
 ];
 
-// 🏥 Hospitals (with an emergency department or not stated) — 3224
+// 🏥 Hospitals (with an emergency department or not stated) — 3225
 export const HOSPITALS: ReadonlyArray<LatLon> = [
   [44.413, 34.0372],
   [44.4132, 34.037],
   [44.4144, 33.9876],
   [44.4534, 33.7695],
-  [44.4703, 34.1402],
+  [44.4689, 34.1387],
   [44.4706, 34.1401],
   [44.4707, 34.1396],
   [44.4938, 34.1514],
@@ -18467,6 +18418,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [44.9065, 34.0799],
   [44.907, 34.0818],
   [44.9073, 34.0798],
+  [44.9136, 34.1079],
   [44.9389, 34.0595],
   [44.9445, 34.163],
   [44.9488, 34.0919],
@@ -19151,7 +19103,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [48.0065, 23.5671],
   [48.0066, 37.5248],
   [48.0067, 37.853],
-  [48.0072, 25.0736],
+  [48.0069, 25.074],
   [48.0072, 25.0742],
   [48.0072, 37.766],
   [48.0074, 37.8301],
@@ -20345,7 +20297,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [49.24, 28.5051],
   [49.2403, 28.4102],
   [49.2415, 30.1132],
-  [49.2425, 30.8334],
+  [49.2426, 30.8332],
   [49.2427, 30.8333],
   [49.2433, 28.4924],
   [49.2436, 28.4935],
@@ -20950,8 +20902,8 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [49.9931, 36.2345],
   [49.9939, 33.321],
   [49.9941, 36.2126],
-  [49.9948, 36.3329],
   [49.9951, 25.5469],
+  [49.9952, 36.3337],
   [49.9954, 36.2478],
   [49.9955, 36.3527],
   [49.9968, 36.2362],
@@ -21418,7 +21370,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [50.721, 25.8134],
   [50.7231, 24.1726],
   [50.7237, 25.8098],
-  [50.7247, 24.1711],
+  [50.7243, 24.1721],
   [50.7247, 24.1722],
   [50.7268, 26.0262],
   [50.7352, 26.3392],
@@ -21637,7 +21589,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [52.0421, 33.965],
   [52.0513, 33.9486],
   [52.1788, 32.5703],
-  [52.1856, 34.0278],
+  [52.1855, 34.0278],
   [52.2248, 33.3729],
   [52.2436, 33.7818],
   [52.2534, 33.5228],
@@ -21646,7 +21598,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [52.3394, 33.2896],
 ];
 
-// ⛽ Fuel stations — 7579
+// ⛽ Fuel stations — 7577
 export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [44.3969, 33.7848],
   [44.4124, 34.0135],
@@ -27622,8 +27574,6 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [50.0872, 29.9371],
   [50.0873, 29.9371],
   [50.0878, 30.236],
-  [50.0896, 30.6488],
-  [50.0897, 30.6485],
   [50.0902, 35.7064],
   [50.0904, 35.7139],
   [50.0912, 29.9421],
@@ -29229,7 +29179,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [52.0706, 30.9722],
 ];
 
-// 🅿️ Rest areas and motorway services — 822
+// 🅿️ Rest areas and motorway services — 823
 export const REST_AREAS: ReadonlyArray<LatLon> = [
   [44.3926, 33.7364],
   [44.4018, 33.9681],
@@ -29683,6 +29633,7 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [49.6046, 33.1854],
   [49.6149, 35.5484],
   [49.6155, 35.5474],
+  [49.6173, 30.0298],
   [49.6193, 33.3243],
   [49.6286, 24.0213],
   [49.6449, 34.6607],
@@ -30053,4 +30004,87 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [51.8908, 25.3314],
   [51.9381, 25.5543],
   [52.066, 32.447],
+];
+
+// 🔋 Electric-vehicle charging stations — 0
+export const EV_CHARGERS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🛂 Border crossings and control posts — 0
+export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 0
+export const SAND_AREAS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🌉 Bridge entrances on main roads — 0
+export const BRIDGES: ReadonlyArray<LatLon> = [
+
+];
+
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 0
+export const ROADWORKS: ReadonlyArray<LatLon> = [
+
+];
+
+// 📶 Remote road stretches where the phone may lose coverage — away from towns and fuel/rest stops (masts not mapped well enough here: 0) — 54
+export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
+  [45.3369, 28.5993],
+  [46.5058, 34.9889],
+  [46.5172, 35.0003],
+  [46.5531, 35.0363],
+  [46.7644, 33.9544],
+  [46.7697, 34.0007],
+  [46.7746, 34.0576],
+  [46.7921, 35.0501],
+  [46.8007, 35.0816],
+  [46.8075, 34.6079],
+  [46.8463, 29.754],
+  [46.8539, 29.7515],
+  [46.8609, 29.7493],
+  [46.9012, 29.7365],
+  [46.9192, 29.6458],
+  [46.9198, 29.6526],
+  [46.9281, 29.5871],
+  [46.9526, 29.5602],
+  [47.3552, 29.2649],
+  [47.3839, 29.3008],
+  [47.4008, 29.3259],
+  [47.4198, 29.3544],
+  [47.6228, 29.7766],
+  [47.6274, 29.7488],
+  [47.8807, 39.5467],
+  [47.8983, 39.4983],
+  [47.9003, 39.495],
+  [47.9281, 39.4493],
+  [48.3704, 31.8508],
+  [48.3979, 31.9008],
+  [48.4025, 31.9091],
+  [48.6012, 33.4045],
+  [48.603, 33.397],
+  [50.4935, 27.9996],
+  [51.1004, 28.1723],
+  [51.103, 28.0975],
+  [51.1048, 28.1495],
+  [51.1523, 28.7059],
+  [51.194, 32.2065],
+  [51.2362, 25.1024],
+  [51.2433, 25.1513],
+  [51.2498, 25.2006],
+  [51.2502, 25.2112],
+  [51.4127, 33.1031],
+  [51.4242, 33.1537],
+  [51.4348, 33.2004],
+  [51.4769, 28.9012],
+  [51.5005, 28.9544],
+  [51.6161, 33.604],
+  [51.6365, 33.652],
+  [51.6432, 34.1907],
+  [51.6537, 33.6924],
+  [51.801, 34.0831],
+  [51.8072, 34.1055],
 ];
