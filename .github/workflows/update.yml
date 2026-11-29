@@ -17,10 +17,16 @@ name: 🗺️ تحديث البيانات
 # 🛑 للإيقاف: Actions ← 🗺️ تحديث البيانات ← ⋯ ← Disable workflow
 # ============================================================================
 
+run-name: 🗺️ ${{ inputs.tasks || 'تحديث البيانات' }}
+
 on:
   schedule:
     - cron: "41 * * * *" # كل ساعة، احتياط لو انقطعت السلسلة
   workflow_dispatch:
+    inputs:
+      tasks:
+        description: 🎖️ شارات المهام — تظهر باسم التشغيل في القائمة
+        required: false
 
 permissions:
   contents: write # 💾 يحفظ البيانات
@@ -128,4 +134,4 @@ jobs:
         if: steps.s.outputs.more == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run update.yml --ref main
+        run: gh workflow run update.yml --ref main -f tasks="${{ steps.s.outputs.next }}"

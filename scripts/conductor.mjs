@@ -131,8 +131,10 @@ function save() {
   }
   writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + "\n");
   writeProgress(statuses);
-  const more = nextTasks().length > 0;
-  console.log(`more=${more ? "yes" : "no"}`);
+  const next = nextTasks();
+  console.log(`more=${next.length > 0 ? "yes" : "no"}`);
+  // 🎖️ شارات الجولة الجاية — تظهر باسم التشغيل في القائمة بدون ما تفتحه
+  console.log(`next=${next.map((t) => `${icon(t.job)} ${t.cc}`).join(" · ")}`);
   console.error(`💾 ${statuses.map((s) => `${icon(s.job)} ${s.cc}=${s.status}`).join(" · ")}`);
 }
 
