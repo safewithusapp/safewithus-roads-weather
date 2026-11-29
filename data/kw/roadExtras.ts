@@ -523,3 +523,19 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
 export const ROADWORKS: ReadonlyArray<LatLon> = [
 
 ];
+
+// 📶 Remote road stretches where the phone may lose coverage — away from towns and fuel/rest stops (masts not mapped well enough here: 0) — 12
+export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
+  [29.1816, 47.2505],
+  [29.5856, 48.1096],
+  [29.5897, 48.0995],
+  [29.6, 48.0874],
+  [29.6, 48.1486],
+  [29.7016, 48.0361],
+  [29.7522, 48.0032],
+  [29.7565, 47.999],
+  [29.8013, 47.971],
+  [29.8506, 47.9529],
+  [29.8601, 47.9499],
+  [29.9028, 47.9368],
+];
