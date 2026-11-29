@@ -3408,7 +3408,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [40.6133, 49.5642, 5],
 ];
 
-// 🏥 Hospitals (with an emergency department or not stated) — 993
+// 🏥 Hospitals (with an emergency department or not stated) — 994
 export const HOSPITALS: ReadonlyArray<LatLon> = [
   [38.4445, 48.8766],
   [38.5957, 48.7871],
@@ -3446,7 +3446,8 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [39.3152, 48.8156],
   [39.3749, 49.2443],
   [39.3753, 49.2394],
-  [39.3757, 49.2389],
+  [39.3758, 49.2391],
+  [39.3758, 49.2409],
   [39.4092, 49.2514],
   [39.4095, 49.2478],
   [39.4264, 49.0936],
@@ -4405,7 +4406,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [41.7282, 46.42],
 ];
 
-// ⛽ Fuel stations — 812
+// ⛽ Fuel stations — 814
 export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [38.4435, 48.8432],
   [38.4438, 48.8612],
@@ -4453,6 +4454,8 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [39.2248, 45.3912],
   [39.2551, 48.5063],
   [39.3225, 48.5295],
+  [39.396, 49.2464],
+  [39.3967, 49.2344],
   [39.4003, 45.562],
   [39.401, 45.5619],
   [39.4052, 45.1269],
@@ -5282,4 +5285,76 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [41.6343, 46.6007],
   [41.7423, 48.6995],
   [41.7798, 48.6661],
+];
+
+// 🔋 Electric-vehicle charging stations — 0
+export const EV_CHARGERS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🛂 Border crossings and control posts — 0
+export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 0
+export const SAND_AREAS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🌉 Bridge entrances on main roads — 0
+export const BRIDGES: ReadonlyArray<LatLon> = [
+
+];
+
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 0
+export const ROADWORKS: ReadonlyArray<LatLon> = [
+
+];
+
+// 📶 Remote road stretches where the phone may lose coverage — away from towns and fuel/rest stops (masts not mapped well enough here: 0) — 43
+export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
+  [38.4159, 48.497],
+  [38.4161, 48.5001],
+  [38.4334, 48.5507],
+  [38.8941, 46.5397],
+  [38.904, 46.5463],
+  [38.9066, 46.5512],
+  [38.9326, 46.6003],
+  [38.95, 46.5958],
+  [38.9502, 46.6093],
+  [38.961, 46.6504],
+  [39.0015, 46.6746],
+  [39.0241, 46.7001],
+  [39.2265, 46.95],
+  [39.2501, 46.9843],
+  [39.2579, 47.0062],
+  [39.272, 47.0533],
+  [39.3018, 47.1029],
+  [39.3248, 47.1507],
+  [39.3507, 47.1925],
+  [39.3562, 47.2029],
+  [39.3893, 47.2502],
+  [39.4009, 47.2632],
+  [39.4389, 47.3004],
+  [39.4501, 47.3115],
+  [39.491, 47.351],
+  [39.5001, 47.3641],
+  [39.5124, 47.4031],
+  [39.5266, 47.451],
+  [39.5362, 47.5053],
+  [39.5502, 47.4625],
+  [39.5531, 47.5521],
+  [39.5596, 47.4491],
+  [39.5791, 47.3362],
+  [39.5797, 47.3506],
+  [39.5848, 47.2995],
+  [39.5932, 47.2488],
+  [39.6, 47.2028],
+  [39.6008, 47.1971],
+  [39.8002, 44.9615],
+  [39.8099, 45.0653],
+  [39.8135, 45.0494],
+  [39.9353, 48.6989],
+  [39.944, 48.6467],
 ];
