@@ -226,6 +226,7 @@ export async function readPart(opl) {
 }
 
 // ── 3b. Everything else on or beside the road (roadExtras.ts) ─────────────
+const VAGUE_HAZARD = new Set(["animal_crossing", "undefined", "yes", "no", "none", "unknown", "fixme", "null", ""]);
 const UNPAVED = new Set(["unpaved", "gravel", "dirt", "sand", "ground", "earth", "compacted", "fine_gravel", "mud", "grass"]);
 const MAIN = new Set(["motorway", "trunk", "primary", "secondary"]);
 export function emptyExtras() {
@@ -243,7 +244,9 @@ export function parseHeight(v) {
 function collectExtras(o, t, r, crossingNodes) {
   const c = () => centre(o);
   collectPlaces(o, t, r.places, c, () => o.nodes?.map((n) => ({ lat: n.lat, lon: n.lon }))); // 🤖 روبوتات الأماكن
-  if (t.hazard && t.hazard !== "animal_crossing") { const p = c(); if (p) r.hazards.push({ ...p, kind: t.hazard }); }
+  // 🧪 الفاحص لقى hazard بقيم بلا معنى (undefined / yes) في FR و BE و MY —
+  // ما ننطق للسائق كلمة ما تفيده، فنتجاهلها.
+  if (t.hazard && !VAGUE_HAZARD.has(t.hazard)) { const p = c(); if (p) r.hazards.push({ ...p, kind: t.hazard }); }
   if (t.amenity === "hospital" && t.emergency !== "no") { const p = c(); if (p) r.hospitals.push(p); }
   if (t.amenity === "fuel") { const p = c(); if (p) r.fuel.push(p); }
   if (t.highway === "rest_area" || t.highway === "services") { const p = c(); if (p) r.restAreas.push(p); }
