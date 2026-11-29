@@ -862,7 +862,7 @@ export const TOLL_BOOTHS: ReadonlyArray<LatLon> = [
   [1.2532, 103.826],
 ];
 
-// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 997
+// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 998
 export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [1.247, 103.8424, 3.5],
   [1.2532, 103.826, 4.5],
@@ -1641,6 +1641,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [1.3695, 103.7491, 4.5],
   [1.3695, 103.8766, 4.5],
   [1.3696, 103.8951, 4.5],
+  [1.3696, 103.9705, 4.5],
   [1.3705, 103.874, 4.5],
   [1.3708, 103.8964, 4.5],
   [1.371, 103.8653, 4.5],
@@ -1863,7 +1864,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [1.4537, 103.8317, 4.5],
 ];
 
-// 🏥 Hospitals (with an emergency department or not stated) — 59
+// 🏥 Hospitals (with an emergency department or not stated) — 57
 export const HOSPITALS: ReadonlyArray<LatLon> = [
   [1.2792, 103.8338],
   [1.2813, 103.8381],
@@ -1888,14 +1889,12 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [1.3152, 103.9091],
   [1.317, 103.8587],
   [1.3196, 103.8488],
-  [1.3206, 103.8485],
   [1.3216, 103.8467],
   [1.3218, 103.881],
   [1.3219, 103.8441],
   [1.3225, 103.8451],
   [1.3226, 103.8137],
   [1.3228, 103.8459],
-  [1.3237, 103.8464],
   [1.3253, 103.8416],
   [1.3268, 103.8133],
   [1.3312, 103.723],
@@ -2143,4 +2142,34 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [1.371, 103.78],
   [1.3752, 103.9404],
   [1.4056, 103.8081],
+];
+
+// 🔋 Electric-vehicle charging stations — 0
+export const EV_CHARGERS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🛂 Border crossings and control posts — 0
+export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 0
+export const SAND_AREAS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🌉 Bridge entrances on main roads — 0
+export const BRIDGES: ReadonlyArray<LatLon> = [
+
+];
+
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 0
+export const ROADWORKS: ReadonlyArray<LatLon> = [
+
+];
+
+// 📶 Remote road stretches where the phone may lose coverage — away from towns and fuel/rest stops (masts not mapped well enough here: 0) — 0
+export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
+
 ];
