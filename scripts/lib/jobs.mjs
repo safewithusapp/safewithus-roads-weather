@@ -15,6 +15,7 @@ export const JOBS = {
   prayer:   { icon: "🕌⏰", name: "مواقيت الصلاة",        built: true, world: true },
   checker:  { icon: "🧪", name: "فاحص البيانات",        built: true, world: true },
   guard:    { icon: "🛡️", name: "الحارس الصامت",       built: true, world: true },
+  laws:     { icon: "⚖️", name: "قوانين المرور",        built: true, world: true },
 
   // ===== 🌦️ الطقس المباشر — ثلاثتهم من جدول roadLive.ts نفسه (lib ليس لهم: scripts/live.mjs) =====
   live:        { icon: "🌦️", name: "الطقس المباشر",      built: true, out: "ROAD_LIVE" },
@@ -37,7 +38,6 @@ export const JOBS = {
 
   // ===== 🧱 القادمة =====
   noSignal:    { icon: "📶", name: "مناطق بلا شبكة" },
-  trafficLaws: { icon: "⚖️", name: "قوانين المرور" },
 };
 
 /** شارة المهمة: 🕌⏰ أو ⚙️ لو ما كانت مسجّلة */
