@@ -16,7 +16,7 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [7.2504, 80.6305, "shooting_range"],
 ];
 
-// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 1965
+// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 1967
 export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [5.9282, 80.5885],
   [5.933, 80.5808],
@@ -216,10 +216,12 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [6.1641, 80.8975],
   [6.1655, 80.8998],
   [6.1659, 81.1272],
+  [6.1689, 80.18],
   [6.1701, 80.8966],
   [6.1705, 80.8917],
   [6.1707, 80.1664],
   [6.1707, 81.1274],
+  [6.1709, 80.1863],
   [6.1724, 80.1781],
   [6.1748, 80.1739],
   [6.178, 80.8876],
@@ -4676,4 +4678,59 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [8.5758, 81.2393],
   [9.5729, 80.1993],
   [9.7627, 80.0297],
+];
+
+// 🔋 Electric-vehicle charging stations — 0
+export const EV_CHARGERS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🛂 Border crossings and control posts — 0
+export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 0
+export const SAND_AREAS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🌉 Bridge entrances on main roads — 0
+export const BRIDGES: ReadonlyArray<LatLon> = [
+
+];
+
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 0
+export const ROADWORKS: ReadonlyArray<LatLon> = [
+
+];
+
+// 📶 Remote road stretches where the phone may lose coverage — away from towns and fuel/rest stops (masts not mapped well enough here: 0) — 26
+export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
+  [6.2681, 81.025],
+  [6.2998, 81.1023],
+  [6.3006, 81.1033],
+  [7.013, 81.8499],
+  [7.05, 81.5415],
+  [7.0505, 81.8353],
+  [7.0646, 81.5508],
+  [7.1011, 81.5545],
+  [7.1378, 81.6026],
+  [7.15, 81.6194],
+  [7.2, 81.238],
+  [7.25, 81.2375],
+  [7.518, 81.5013],
+  [7.5186, 81.498],
+  [7.5211, 81.59],
+  [7.5269, 81.3514],
+  [7.5312, 81.4371],
+  [7.5501, 81.3823],
+  [7.5669, 81.4003],
+  [7.5818, 81.4593],
+  [7.6009, 81.4848],
+  [7.7504, 80.1156],
+  [8.1693, 80.8502],
+  [8.2003, 80.8705],
+  [8.2364, 80.9001],
+  [8.2507, 80.9126],
 ];
