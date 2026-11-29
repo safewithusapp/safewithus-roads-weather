@@ -45,7 +45,7 @@ export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [50.0898, 5.9528, 90],
 ];
 
-// ⚠️ Signed hazards (OSM hazard=*: falling rocks, slippery, ice, flooding, curves …) [lat, lon, kind] — 65
+// ⚠️ Signed hazards (OSM hazard=*: falling rocks, slippery, ice, flooding, curves …) [lat, lon, kind] — 63
 export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [49.4572, 6.0358, "not suitable for walking due area dug away"],
   [49.4598, 5.9794, "crevice"],
@@ -84,9 +84,7 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [49.5414, 6.0683, "three thrunks placed together with hazard sign"],
   [49.5428, 5.862, "rock_slide"],
   [49.5743, 5.8728, "slippery"],
-  [49.5955, 6.2099, "yes"],
   [49.5955, 6.3768, "pedestriian warning"],
-  [49.5956, 6.21, "yes"],
   [49.5988, 6.3804, "falling_rocks"],
   [49.6077, 6.1614, "slippery"],
   [49.6079, 6.1326, "pedestrians"],
@@ -1668,4 +1666,34 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [50.1172, 6.0003],
   [50.1569, 6.0526],
   [50.1569, 6.0527],
+];
+
+// 🔋 Electric-vehicle charging stations — 0
+export const EV_CHARGERS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🛂 Border crossings and control posts — 0
+export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 0
+export const SAND_AREAS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🌉 Bridge entrances on main roads — 0
+export const BRIDGES: ReadonlyArray<LatLon> = [
+
+];
+
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 0
+export const ROADWORKS: ReadonlyArray<LatLon> = [
+
+];
+
+// 📶 Remote road stretches where the phone may lose coverage — away from towns and fuel/rest stops (masts not mapped well enough here: 0) — 0
+export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
+
 ];
