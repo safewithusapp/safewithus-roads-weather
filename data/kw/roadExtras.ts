@@ -238,12 +238,13 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [29.4533, 47.5803, 5],
 ];
 
-// 🏥 Hospitals (with an emergency department or not stated) — 63
+// 🏥 Hospitals (with an emergency department or not stated) — 64
 export const HOSPITALS: ReadonlyArray<LatLon> = [
   [28.5619, 48.0606],
   [29.0352, 48.122],
   [29.0909, 48.0558],
   [29.0986, 48.0791],
+  [29.0987, 48.0766],
   [29.1025, 48.1235],
   [29.123, 48.1326],
   [29.1356, 48.0946],
@@ -305,7 +306,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [30.026, 47.7711],
 ];
 
-// ⛽ Fuel stations — 151
+// ⛽ Fuel stations — 152
 export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [28.5527, 48.3778],
   [28.564, 48.0632],
@@ -329,6 +330,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [29.0803, 48.099],
   [29.0847, 48.0551],
   [29.0854, 48.1375],
+  [29.088, 48.0793],
   [29.088, 48.0795],
   [29.0881, 48.1221],
   [29.0951, 48.0527],
@@ -460,7 +462,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [30.0779, 47.6985],
 ];
 
-// 🅿️ Rest areas and motorway services — 32
+// 🅿️ Rest areas and motorway services — 33
 export const REST_AREAS: ReadonlyArray<LatLon> = [
   [28.5433, 48.39],
   [28.5668, 48.1534],
@@ -491,7 +493,33 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [29.3363, 47.7067],
   [29.3376, 48.0707],
   [29.3485, 48.0254],
+  [29.4527, 47.7455],
   [29.6734, 47.729],
   [29.8123, 47.7299],
   [29.8604, 47.4515],
+];
+
+// 🔋 Electric-vehicle charging stations — 0
+export const EV_CHARGERS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🛂 Border crossings and control posts — 0
+export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 0
+export const SAND_AREAS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🌉 Bridge entrances on main roads — 0
+export const BRIDGES: ReadonlyArray<LatLon> = [
+
+];
+
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 0
+export const ROADWORKS: ReadonlyArray<LatLon> = [
+
 ];
