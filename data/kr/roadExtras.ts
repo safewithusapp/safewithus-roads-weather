@@ -698,7 +698,7 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [37.9096, 127.7816, "children"],
 ];
 
-// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 1685
+// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 1686
 export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [34.5024, 127.4677],
   [34.737, 127.722],
@@ -1790,6 +1790,7 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [37.5297, 126.8638],
   [37.53, 126.7868],
   [37.53, 126.8642],
+  [37.5306, 126.7484],
   [37.5306, 126.8937],
   [37.5309, 126.8749],
   [37.5312, 127.0862],
@@ -3750,7 +3751,7 @@ export const TUNNELS: ReadonlyArray<LatLon> = [
   [35.8526, 127.481],
   [35.8541, 127.9379],
   [35.8542, 127.4306],
-  [35.8545, 128.6074],
+  [35.8546, 128.6073],
   [35.8553, 128.607],
   [35.8554, 127.4622],
   [35.8555, 128.083],
@@ -9287,7 +9288,6 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [35.1507, 129.0352],
   [35.1508, 129.0235],
   [35.1508, 129.1109],
-  [35.1512, 128.6686],
   [35.1513, 128.6597],
   [35.1514, 129.1113],
   [35.1515, 126.8952],
@@ -9295,6 +9295,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [35.1515, 128.6664],
   [35.1515, 128.7031],
   [35.1516, 126.8044],
+  [35.1516, 128.6698],
   [35.1516, 128.6709],
   [35.1518, 126.8861],
   [35.1518, 126.917],
@@ -22254,4 +22255,34 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [38.2852, 128.3606],
   [38.2912, 128.1435],
   [38.5848, 128.375],
+];
+
+// 🔋 Electric-vehicle charging stations — 0
+export const EV_CHARGERS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🛂 Border crossings and control posts — 0
+export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 0
+export const SAND_AREAS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🌉 Bridge entrances on main roads — 0
+export const BRIDGES: ReadonlyArray<LatLon> = [
+
+];
+
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 0
+export const ROADWORKS: ReadonlyArray<LatLon> = [
+
+];
+
+// 📶 Remote road stretches where the phone may lose coverage — away from towns and fuel/rest stops (masts not mapped well enough here: 0) — 0
+export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
+
 ];
