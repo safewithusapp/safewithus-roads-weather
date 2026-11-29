@@ -35,6 +35,8 @@ const WHERE = STRICT ? "Saudi Arabia" : CC;
 const sh = (cmd, args) => execFileSync(cmd, args, { stdio: ["ignore", "inherit", "inherit"] });
 /** push without spreading (a spread of 200 000 points overflows the call stack) */
 const append = (to, items) => { for (const x of items) to.push(x); };
+import { PLACES, collectPlaces, emptyPlaces, placeFilters } from "./lib/places.mjs";
+
 const LAYERS = [
   ["travelRoads.ts", "TRAVEL_ROADS", `🛣️ Travel roads (motorway + trunk; + primary where those are sparse) in ${WHERE}`],
   ["sharpCurves.ts", "SHARP_CURVES", `↪️ Sharp curves (≥ 45° over ~300 m) on travel roads in ${WHERE}`],
@@ -56,6 +58,8 @@ const FILTERS = [
   // ➕ roadExtras.ts
   "nwr/hazard", "n/highway=crossing", "n/mountain_pass=yes", "n/barrier=toll_booth", "n/maxheight",
   "nwr/amenity=hospital,fuel", "nwr/highway=rest_area,services", "n/highway=speed_camera",
+  // 🤖 فلاتر روبوتات الأماكن (scripts/lib/places.mjs)
+  ...placeFilters(),
 ];
 
 async function download(url, file) {
@@ -225,7 +229,7 @@ export async function readPart(opl) {
 const UNPAVED = new Set(["unpaved", "gravel", "dirt", "sand", "ground", "earth", "compacted", "fine_gravel", "mud", "grass"]);
 const MAIN = new Set(["motorway", "trunk", "primary", "secondary"]);
 export function emptyExtras() {
-  return { cameras: [], hazards: [], crossings: [], tunnels: [], darkWays: [], unpavedWays: [], passes: [], tolls: [], lowClearance: [], hospitals: [], fuel: [], restAreas: [] };
+  return { cameras: [], hazards: [], crossings: [], tunnels: [], darkWays: [], unpavedWays: [], passes: [], tolls: [], lowClearance: [], hospitals: [], fuel: [], restAreas: [], places: emptyPlaces() };
 }
 /** "4.5", "4.5 m", "14'6\"" → metres (null if unreadable) */
 export function parseHeight(v) {
@@ -238,6 +242,7 @@ export function parseHeight(v) {
 }
 function collectExtras(o, t, r, crossingNodes) {
   const c = () => centre(o);
+  collectPlaces(o, t, r.places, c, null); // 🤖 روبوتات الأماكن: العقد والمساحات
   if (t.hazard && t.hazard !== "animal_crossing") { const p = c(); if (p) r.hazards.push({ ...p, kind: t.hazard }); }
   if (t.amenity === "hospital" && t.emergency !== "no") { const p = c(); if (p) r.hospitals.push(p); }
   if (t.amenity === "fuel") { const p = c(); if (p) r.fuel.push(p); }
@@ -254,6 +259,7 @@ function collectExtras(o, t, r, crossingNodes) {
   const hw = t.highway;
   if (!hw || !o.nodes?.length) return;
   const geometry = o.nodes.map((n) => ({ lat: n.lat, lon: n.lon }));
+  collectPlaces(o, t, r.places, c, geometry); // 🤖 روبوتات الأماكن: الطرق
   if (MAIN.has(hw) && t.tunnel && t.tunnel !== "no") r.tunnels.push(geometry[0]);
   if (FAST.has(hw) && t.lit === "no") r.darkWays.push({ geometry });
   if ((MAIN.has(hw) || hw === "tertiary") && UNPAVED.has(t.surface)) r.unpavedWays.push({ geometry });
@@ -430,6 +436,8 @@ export function writeExtras(x) {
     L("HOSPITALS", "🏥 Hospitals (with an emergency department or not stated)", pts(x.hospitals)),
     L("FUEL_STATIONS", "⛽ Fuel stations", pts(x.fuel)),
     L("REST_AREAS", "🅿️ Rest areas and motorway services", pts(x.restAreas)),
+    // 🤖 مخرج كل روبوت أماكن باسمه وشارته
+    ...PLACES.map((p) => L(p.constName, p.title, pts((x.places ?? {})[p.id] ?? [], p.thin === "fine" ? thinFine : (v) => v))),
   ].join("\n");
   writeFileSync(`${OUT}/roadExtras.ts`, `// ➕ Everything else on or beside the road in ${WHERE}.
 //

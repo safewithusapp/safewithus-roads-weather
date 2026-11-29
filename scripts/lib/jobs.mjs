@@ -3,6 +3,7 @@
 // أي روبوت جديد: يُسجَّل هنا أولًا، فتظهر شارته تلقائيًا في:
 //   · أسماء التشغيل في GitHub Actions   · progress.md   · سجلّات القائد
 // ✅ = مبني وشغّال · 🧱 = مخطَّط له
+// via = يقرأ من تحميل روبوت ثاني · minVer = ما يُحسب إلا بعد إعادة مسح الخرائط بهذي النسخة
 
 export const JOBS = {
   // ===== 🧱 الأساس (مبني) =====
@@ -13,23 +14,25 @@ export const JOBS = {
   slopes:   { icon: "📐",  name: "المنحدرات",            built: true },
   prayer:   { icon: "🕌⏰", name: "مواقيت الصلاة",        built: true, world: true },
 
-  // ===== 🧱 القادمة (اختيار عامر — ٢٩ نوفمبر ٢٠٢٦) =====
+  // ===== 🏗️ روبوتات الأماكن (مبنية — تقرأ من تحميل الخرائط نفسه، كتلة كل واحد في lib/places.mjs) =====
+  restStop:  { icon: "🕌", name: "الاستراحة الجاية",   built: true, via: "osm", out: "REST_AREAS" },
+  emergency: { icon: "🏥", name: "الطوارئ",            built: true, via: "osm", out: "HOSPITALS" },
+  mountain:  { icon: "⛰️", name: "الطرق الجبلية",      built: true, via: "osm", out: "MOUNTAIN_PASSES" },
+  dirtRoads: { icon: "🛤️", name: "الطرق الترابية",     built: true, via: "osm", out: "UNPAVED_ROADS" },
+  saher:     { icon: "🚦", name: "ساهر",               built: true, via: "osm", out: "SPEED_CAMERAS" },
+  chargers:  { icon: "🔋", name: "الشواحن الكهربائية", built: true, via: "osm", minVer: 2, out: "EV_CHARGERS" },
+  borders:   { icon: "🛂", name: "المنافذ الحدودية",   built: true, via: "osm", minVer: 2, out: "BORDER_CROSSINGS" },
+  bridges:   { icon: "🌉", name: "الجسور والأنفاق",    built: true, via: "osm", minVer: 2, out: "BRIDGES" },
+  roadworks: { icon: "🚧", name: "أعمال الطرق",        built: true, via: "osm", minVer: 2, out: "ROADWORKS" },
+  crashes:   { icon: "📸", name: "الحوادث",            built: true, via: "reports", out: "بلاغات السائقين" },
+
+  // ===== 🧱 القادمة =====
   forecast:    { icon: "🌫️", name: "طريقك بكرة" },
   afterRain:   { icon: "🌧️", name: "بعد المطر" },
   sands:       { icon: "🏜️", name: "الرمال الزاحفة" },
   tyreHeat:    { icon: "🛞", name: "حرارة الإطارات" },
-  restStop:    { icon: "🕌", name: "الاستراحة الجاية" },
-  emergency:   { icon: "🏥", name: "الطوارئ" },
-  chargers:    { icon: "🔋", name: "الشواحن الكهربائية" },
-  borders:     { icon: "🛂", name: "المنافذ الحدودية" },
   noSignal:    { icon: "📶", name: "مناطق بلا شبكة" },
-  dirtRoads:   { icon: "🛤️", name: "الطرق الترابية" },
-  bridges:     { icon: "🌉", name: "الجسور والأنفاق" },
-  mountain:    { icon: "⛰️", name: "الطرق الجبلية" },
-  roadworks:   { icon: "🚧", name: "أعمال الطرق" },
-  saher:       { icon: "🚦", name: "ساهر" },
   trafficLaws: { icon: "⚖️", name: "قوانين المرور" },
-  crashes:     { icon: "📸", name: "الحوادث" },
   silentGuard: { icon: "🛡️", name: "الحارس الصامت" },
   dataChecker: { icon: "🧪", name: "فاحص البيانات" },
 };

@@ -140,9 +140,11 @@ function writeProgress(last) {
   lines.push("", `**المجموع: ${doneAll} / ${total} مهمة (${Math.round((100 * doneAll) / Math.max(1, total))}٪)**`, "",
     "## 🎖️ الروبوتات", "", "| الروبوت | التغطية |", "|---|---|",
     ...Object.entries(JOBS).filter(([, v]) => v.built).map(([j, v]) => {
+      if (v.via === "reports") return `| ${badge(j)} | 👥 من بلاغات السائقين |`;
       if (v.world) return `| ${badge(j)} | ${state.done[key("WORLD", j)] ? "✅ العالم كله" : "⏳ ينتظر"} |`;
-      const n = COUNTRIES.filter((cc) => state.done[key(cc, j)]).length;
-      return `| ${badge(j)} | ${n} / ${COUNTRIES.length} دولة |`;
+      const host = v.via ?? j;
+      const n = COUNTRIES.filter((cc) => state.done[key(cc, host)] && (state.ver?.[key(cc, host)] ?? 1) >= (v.minVer ?? 1)).length;
+      return `| ${badge(j)} | ${n} / ${COUNTRIES.length} دولة${v.via ? ` · مع ${badge(v.via)}` : ""} |`;
     }), "",
     "## 🕐 آخر تشغيل", "", ...last.map((s) => `- ${s.status === "DONE" ? "✅" : s.status === "PARTIAL" ? "⏳" : "❌"} ${s.cc} · ${badge(s.job)}`), "");
   const resting = Object.entries(state.fails).filter(([, f]) => f.count >= 3);
