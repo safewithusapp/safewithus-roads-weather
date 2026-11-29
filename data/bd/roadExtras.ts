@@ -9,14 +9,13 @@ export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [24.3006, 89.1016, 0],
 ];
 
-// ⚠️ Signed hazards (OSM hazard=*: falling rocks, slippery, ice, flooding, curves …) [lat, lon, kind] — 41
+// ⚠️ Signed hazards (OSM hazard=*: falling rocks, slippery, ice, flooding, curves …) [lat, lon, kind] — 40
 export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [22.3385, 91.7813, "dangerous_road"],
   [22.3425, 91.7766, "damaged_road"],
   [22.3447, 91.774, "damaged_road"],
   [22.9663, 89.8173, "slippery_road"],
   [23.7176, 90.4155, "slippery_road"],
-  [24.0245, 89.2941, "yes"],
   [24.6117, 90.7911, "slippery_road"],
   [24.6607, 90.786, "slippery_road"],
   [24.6888, 90.8652, "curve"],
@@ -5451,4 +5450,117 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [25.9293, 88.8615],
   [25.9324, 88.8539],
   [25.9325, 88.8534],
+];
+
+// 🔋 Electric-vehicle charging stations — 0
+export const EV_CHARGERS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🛂 Border crossings and control posts — 0
+export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 0
+export const SAND_AREAS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🌉 Bridge entrances on main roads — 0
+export const BRIDGES: ReadonlyArray<LatLon> = [
+
+];
+
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 0
+export const ROADWORKS: ReadonlyArray<LatLon> = [
+
+];
+
+// 📶 Remote road stretches where the phone may lose coverage — away from towns and fuel/rest stops (masts not mapped well enough here: 0) — 84
+export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
+  [21.0002, 92.2536],
+  [21.0095, 92.2498],
+  [21.0506, 92.2339],
+  [22.4736, 89.5985],
+  [22.5, 89.5925],
+  [22.5006, 90.3432],
+  [22.6791, 88.8952],
+  [22.7047, 90.5647],
+  [22.7289, 90.6344],
+  [22.7501, 90.6348],
+  [22.8006, 89.2311],
+  [22.8163, 89.2531],
+  [22.8227, 89.3322],
+  [22.8257, 91.1014],
+  [22.829, 89.7511],
+  [22.8374, 91.0999],
+  [22.8501, 89.7544],
+  [22.8501, 91.0969],
+  [22.8965, 88.8804],
+  [22.9002, 91.0992],
+  [22.9008, 89.0203],
+  [22.9084, 88.8791],
+  [22.9101, 91.1017],
+  [22.9291, 88.85],
+  [22.9351, 88.9943],
+  [22.9476, 91.1501],
+  [22.9501, 88.8541],
+  [22.9505, 88.9842],
+  [22.9513, 91.1805],
+  [22.9538, 91.2011],
+  [22.9924, 91.7245],
+  [23, 88.9849],
+  [23.0001, 88.851],
+  [23.0007, 88.8498],
+  [23.0009, 91.7229],
+  [23.0404, 88.9014],
+  [23.0505, 88.9252],
+  [23.1688, 89.5],
+  [23.2029, 88.8111],
+  [23.2113, 88.7646],
+  [23.2144, 88.7466],
+  [23.2353, 91.4721],
+  [23.2506, 88.7116],
+  [23.2867, 88.6996],
+  [23.3008, 88.6862],
+  [23.35, 89.3394],
+  [23.3594, 89.3512],
+  [23.6501, 91.1452],
+  [23.6752, 91.15],
+  [23.7003, 91.1429],
+  [23.7352, 88.541],
+  [23.7501, 88.5427],
+  [23.78, 88.5502],
+  [23.8006, 91.1502],
+  [23.8012, 88.5594],
+  [23.8506, 91.1584],
+  [23.8654, 91.1489],
+  [23.879, 88.5772],
+  [23.883, 88.6001],
+  [23.9871, 88.649],
+  [23.9893, 88.6502],
+  [24.0004, 88.6567],
+  [24.032, 89.4109],
+  [24.0518, 88.6879],
+  [24.0914, 91.623],
+  [24.1016, 88.6871],
+  [24.1021, 91.6412],
+  [24.1118, 88.6334],
+  [24.1134, 91.65],
+  [24.1221, 91.7645],
+  [24.1257, 91.7472],
+  [24.3783, 92.1261],
+  [24.4026, 92.1353],
+  [25.0374, 92.4369],
+  [25.05, 91.7972],
+  [25.05, 92.4006],
+  [25.0506, 92.3999],
+  [25.101, 91.7545],
+  [25.1334, 91.7497],
+  [25.1635, 90.4645],
+  [25.1658, 90.4493],
+  [25.1817, 90.5008],
+  [25.1967, 90.3438],
+  [25.2005, 90.3137],
 ];
