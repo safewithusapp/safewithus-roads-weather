@@ -35,9 +35,7 @@ export const JOBS = {
   roadworks: { icon: "🚧", name: "أعمال الطرق",        built: true, via: "osm", minVer: 2, out: "ROADWORKS" },
   sands:     { icon: "🏜️", name: "الرمال الزاحفة",     built: true, via: "osm", minVer: 2, out: "SAND_AREAS" },
   crashes:   { icon: "📸", name: "الحوادث",            built: true, via: "reports", out: "بلاغات السائقين" },
-
-  // ===== 🧱 القادمة =====
-  noSignal:    { icon: "📶", name: "مناطق بلا شبكة" },
+  noSignal:  { icon: "📶", name: "مناطق بلا شبكة",    built: true, via: "osm", minVer: 3, out: "NO_SIGNAL_ROADS" },
 };
 
 /** شارة المهمة: 🕌⏰ أو ⚙️ لو ما كانت مسجّلة */

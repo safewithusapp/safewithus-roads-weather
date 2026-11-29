@@ -36,6 +36,7 @@ const sh = (cmd, args) => execFileSync(cmd, args, { stdio: ["ignore", "inherit",
 /** push without spreading (a spread of 200 000 points overflows the call stack) */
 const append = (to, items) => { for (const x of items) to.push(x); };
 import { PLACES, collectPlaces, emptyPlaces, placeFilters } from "./lib/places.mjs";
+import { noSignalRoads, coverageTitle } from "./lib/coverage.mjs"; // 📶 مناطق بلا شبكة
 
 const LAYERS = [
   ["travelRoads.ts", "TRAVEL_ROADS", `🛣️ Travel roads (motorway + trunk; + primary where those are sparse) in ${WHERE}`],
@@ -230,7 +231,7 @@ const VAGUE_HAZARD = new Set(["animal_crossing", "undefined", "yes", "no", "none
 const UNPAVED = new Set(["unpaved", "gravel", "dirt", "sand", "ground", "earth", "compacted", "fine_gravel", "mud", "grass"]);
 const MAIN = new Set(["motorway", "trunk", "primary", "secondary"]);
 export function emptyExtras() {
-  return { cameras: [], hazards: [], crossings: [], tunnels: [], darkWays: [], unpavedWays: [], passes: [], tolls: [], lowClearance: [], hospitals: [], fuel: [], restAreas: [], places: emptyPlaces() };
+  return { cameras: [], hazards: [], crossings: [], tunnels: [], darkWays: [], unpavedWays: [], passes: [], tolls: [], lowClearance: [], hospitals: [], fuel: [], restAreas: [], noSignal: [], noSignalNote: null, places: emptyPlaces() };
 }
 /** "4.5", "4.5 m", "14'6\"" → metres (null if unreadable) */
 export function parseHeight(v) {
@@ -440,7 +441,9 @@ export function writeExtras(x) {
     L("FUEL_STATIONS", "⛽ Fuel stations", pts(x.fuel)),
     L("REST_AREAS", "🅿️ Rest areas and motorway services", pts(x.restAreas)),
     // 🤖 مخرج كل روبوت أماكن باسمه وشارته
-    ...PLACES.map((p) => L(p.constName, p.title, pts((x.places ?? {})[p.id] ?? [], p.thin === "fine" ? thinFine : p.thin === "coarse" ? thinCoarse : (v) => v))),
+    ...PLACES.filter((p) => !p.internal).map((p) => L(p.constName, p.title, pts((x.places ?? {})[p.id] ?? [], p.thin === "fine" ? thinFine : p.thin === "coarse" ? thinCoarse : (v) => v))),
+    // 📶 مناطق بلا شبكة — نتيجة محسوبة، مو طبقة خام
+    L("NO_SIGNAL_ROADS", x.noSignalNote ?? "📶 Remote road stretches where the phone may lose coverage", pts(x.noSignal ?? [])),
   ].join("\n");
   writeFileSync(`${OUT}/roadExtras.ts`, `// ➕ Everything else on or beside the road in ${WHERE}.
 //
@@ -571,6 +574,17 @@ const limits = (() => { // dedupe across parts
     return true;
   }).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
 })();
+// 📶 مناطق بلا شبكة — من نفس الخريطة: بلا مفتاح، بلا تحميل زيادة، بلا تكلفة.
+const coverage = noSignalRoads({
+  roads: thinCoarse(travelRoads), // نقطة كل ~٥ كم تكفي: التنبيه عن مقطع، مو عن متر
+  masts: extras.places.masts,
+  settlements: extras.places.settlements,
+  services: extras.fuel.concat(extras.restAreas),
+});
+extras.noSignal = coverage.points;
+extras.noSignalNote = coverageTitle(coverage);
+console.log(`\uD83D\uDCF6 ${CC}: ${coverage.points.length} remote points of ${coverage.checked} checked \u00b7 masts ${coverage.mastCount}${coverage.useMasts ? "" : " (too few \u2014 not used)"}`);
+
 const layers = {
   "travelRoads.ts": travelRoads,
   "sharpCurves.ts": curves,

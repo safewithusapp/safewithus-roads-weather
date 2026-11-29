@@ -37,6 +37,30 @@ export const PLACES = [
     thin: "fine", // الجسور كثيرة — نقطة كل ~٥٥٠ م
     onShape: (t) => (MAIN.has(t.highway) && t.bridge && t.bridge !== "no" ? "start" : null),
   },
+  // 📶 كتلتا «مناطق بلا شبكة» — داخليّتان (internal): تُجمع ولا تُكتب في الملف،
+  //    لأن السائق ما يحتاج أبراج ولا قرى — يحتاج النتيجة: وين ممكن تروح الشبكة.
+  //    الحساب نفسه في scripts/lib/coverage.mjs
+  {
+    id: "masts", icon: "📡", name: "أبراج الاتصالات", internal: true,
+    constName: "COMM_MASTS", title: "📡 Mobile-phone masts (internal)",
+    filters: [
+      "nwr/man_made=mast", "nwr/man_made=tower", "nwr/man_made=communications_tower",
+      "nwr/man_made=antenna",
+    ], // 🛡️ ما نستخدم فلتر فيه نقطتين (communication:mobile_phone) — لو رفضه أوزميوم تعطّل مسح كل الدول؛ والبرج يجينا أصلًا من man_made
+    onObject: (t) =>
+      t["communication:mobile_phone"] === "yes" ||
+      t.man_made === "communications_tower" ||
+      ((t.man_made === "mast" || t.man_made === "tower" || t.man_made === "antenna") &&
+        (t["tower:type"] === "communication" || t["tower:type"] === "antenna" ||
+          t.communication !== undefined || t["communication:mobile_phone"] !== undefined)),
+  },
+  {
+    id: "settlements", icon: "🏘️", name: "العمران", internal: true,
+    constName: "SETTLEMENTS", title: "🏘️ Cities, towns and villages (internal)",
+    filters: ["nwr/place=city", "nwr/place=town", "nwr/place=village", "nwr/place=hamlet"],
+    onObject: (t) =>
+      t.place === "city" || t.place === "town" || t.place === "village" || t.place === "hamlet",
+  },
   {
     id: "roadworks", icon: "🚧", name: "أعمال الطرق",
     constName: "ROADWORKS", title: "🚧 Roads under construction (OSM base — drivers' reports are the live source)",
