@@ -13,6 +13,7 @@ export const JOBS = {
   dustgrid: { icon: "🌍",  name: "شبكة غبار العالم",     built: true, world: true },
   slopes:   { icon: "📐",  name: "المنحدرات",            built: true },
   prayer:   { icon: "🕌⏰", name: "مواقيت الصلاة",        built: true, world: true },
+  checker:  { icon: "🧪", name: "فاحص البيانات",        built: true, world: true },
 
   // ===== 🏗️ روبوتات الأماكن (مبنية — تقرأ من تحميل الخرائط نفسه، كتلة كل واحد في lib/places.mjs) =====
   restStop:  { icon: "🕌", name: "الاستراحة الجاية",   built: true, via: "osm", out: "REST_AREAS" },
@@ -34,7 +35,6 @@ export const JOBS = {
   noSignal:    { icon: "📶", name: "مناطق بلا شبكة" },
   trafficLaws: { icon: "⚖️", name: "قوانين المرور" },
   silentGuard: { icon: "🛡️", name: "الحارس الصامت" },
-  dataChecker: { icon: "🧪", name: "فاحص البيانات" },
 };
 
 /** شارة المهمة: 🕌⏰ أو ⚙️ لو ما كانت مسجّلة */
