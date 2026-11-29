@@ -2576,7 +2576,7 @@ export const TOLL_BOOTHS: ReadonlyArray<LatLon> = [
   [48.9987, 19.205],
 ];
 
-// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 726
+// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 727
 export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [47.7492, 18.1204, 4.3],
   [47.7513, 18.1209, 4.3],
@@ -2944,6 +2944,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [48.2147, 17.3856, 4.5],
   [48.2185, 18.6076, 3.2],
   [48.245, 17.0143, 4.7],
+  [48.2476, 17.0791, 1],
   [48.2512, 17.0121, 4.7],
   [48.2899, 17.2667, 2.5],
   [48.2989, 18.1236, 4],
@@ -3246,7 +3247,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [49.0323, 20.3211, 2],
   [49.0347, 20.3237, 2],
   [49.0497, 20.2916, 2.4],
-  [49.0526, 19.3568, 2.5],
+  [49.0526, 19.3567, 2.5],
   [49.0528, 19.3507, 2.5],
   [49.0567, 19.6804, 4.6],
   [49.0626, 18.9148, 4.8],
@@ -4669,4 +4670,39 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [49.3791, 19.1461],
   [49.3855, 19.7911],
   [49.5035, 18.8258],
+];
+
+// 🔋 Electric-vehicle charging stations — 0
+export const EV_CHARGERS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🛂 Border crossings and control posts — 0
+export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 0
+export const SAND_AREAS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🌉 Bridge entrances on main roads — 0
+export const BRIDGES: ReadonlyArray<LatLon> = [
+
+];
+
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 0
+export const ROADWORKS: ReadonlyArray<LatLon> = [
+
+];
+
+// 📶 Remote road stretches where the phone may lose coverage — away from towns and fuel/rest stops (masts not mapped well enough here: 0) — 6
+export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
+  [47.8377, 19.0939],
+  [47.8493, 19.1008],
+  [47.8501, 19.1002],
+  [48.8804, 22.4278],
+  [48.8966, 22.3998],
+  [48.9001, 22.3884],
 ];
