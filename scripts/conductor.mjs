@@ -130,9 +130,23 @@ function save() {
   console.error(`💾 ${statuses.map((s) => `${icon(s.job)} ${s.cc}=${s.status}`).join(" · ")}`);
 }
 
+/** 🚦 سطر الحقيقة الواحد — يقرأ تقريري الحارس والفاحص ويلخّصهما في جملة */
+function verdict() {
+  const read = (f) => (existsSync(f) ? readFileSync(f, "utf8") : "");
+  const g = read("cache/guard.md"), h = read("cache/health.md");
+  const n = (t) => (t.match(/^- 🚨/gm) ?? []).length;
+  const red = n(g) + n(h);
+  if (!g && !h) return ["## 🚦 الحالة: ⏳ ما صار فحص بعد", "", "الحارس 🛡️ والفاحص 🧪 يشتغلون كل يوم — انتظر أول جولة."];
+  if (red) return [`## 🚦 الحالة: 🚨 فيه ${red} إنذار`, "", "التفاصيل في `cache/guard.md` 🛡️ و`cache/health.md` 🧪."];
+  const amber = (g.match(/^- 🟡/gm) ?? []).length + (h.match(/^- 🟡/gm) ?? []).length;
+  return amber
+    ? [`## 🚦 الحالة: 🟡 ${amber} ملاحظة، ما فيها خطر`, "", "التفاصيل في `cache/guard.md` 🛡️ و`cache/health.md` 🧪."]
+    : ["## 🚦 الحالة: ✅ كل الروبوتات والبيانات سليمة 🤲🏻", "", "فحصها الحارس 🛡️ والفاحص 🧪 بنفسيهما، مو تخمين."];
+}
+
 function writeProgress(last) {
   const NAMES = ["🇸🇦 السعودية", "🌴 الخليج", "🇪🇺 أوروبا", "🗣️ الدول الإنجليزية", "🌍 باقي العالم"];
-  const lines = ["# 📊 تقدّم تحديث البيانات", "", `آخر تحديث: ${today}`, "", "| الحلقة | دول مكتملة | مهام مكتملة |", "|---|---|---|"];
+  const lines = ["# 📊 تقدّم تحديث البيانات", "", `آخر تحديث: ${today}`, "", ...verdict(), "", "| الحلقة | دول مكتملة | مهام مكتملة |", "|---|---|---|"];
   let doneAll = 0, total = 0;
   PLAN.rings.forEach((ring, i) => {
     const jobs = ring.flatMap((cc) => COUNTRY_JOBS.map((j) => key(cc, j)));
