@@ -16,6 +16,7 @@ export const JOBS = {
   checker:  { icon: "🧪", name: "فاحص البيانات",        built: true, world: true },
   guard:    { icon: "🛡️", name: "الحارس الصامت",       built: true, world: true },
   laws:     { icon: "⚖️", name: "قوانين المرور",        built: true, world: true },
+  tiles:    { icon: "🧩", name: "المربّعات",             built: true, out: "tiles/<cc>/" },
 
   // ===== 🌦️ الطقس المباشر — ثلاثتهم من جدول roadLive.ts نفسه (lib ليس لهم: scripts/live.mjs) =====
   live:        { icon: "🌦️", name: "الطقس المباشر",      built: true, out: "ROAD_LIVE" },

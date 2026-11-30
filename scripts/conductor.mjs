@@ -55,7 +55,7 @@ export function nextTasks(limit = PLAN.parallel ?? 6) {
     if (tasks.length >= limit) break;
     if (due(cc, "osm")) { if (osmAllowed(tasks, cc)) tasks.push({ cc, job: "osm" }); continue; } // its other jobs need the roads first
     if (!state.done[key(cc, "osm")]) continue; // osm resting after failures
-    for (const job of ["weather", "slopes", "dust", "live"]) {
+    for (const job of ["weather", "slopes", "dust", "live", "tiles"]) {
       if (job === "live" && !LIVE.includes(cc)) continue;
       if (tasks.length >= limit) break;
       if (job === "dust" && (gridBusy || !state.done[key("WORLD", "dustgrid")])) continue;
@@ -71,7 +71,8 @@ function outputsOf(cc, job) {
   if (job === "weather") return [`${d}/weatherHistory.ts`, `${d}/weatherExtras.ts`, `cache/${cc.toLowerCase()}-weather.json`];
   if (job === "dust") return [`${d}/dustHistory.ts`, `${d}/dustLevels.ts`];
   if (job === "slopes") return [`${d}/steepSlopes.ts`];
-  if (job === "live") return [`${d}/roadLive.ts`];
+  if (job === "live") return [`${d}/roadLive.ts`, `${d}/roadLive.json`];
+  if (job === "tiles") return [`tiles/${cc.toLowerCase()}`];
   if (job === "prayer") return COUNTRIES.map((c) => `data/${c.toLowerCase()}/prayerMethod.ts`);
   if (job === "checker") return ["cache/health.json", "cache/health.md"];
   if (job === "guard") return ["cache/guard.json", "cache/guard.md"];
@@ -91,6 +92,7 @@ function work(cc, job) {
   const minutes = Number(process.env.WORK_MINUTES ?? 320);
   const env = { ...process.env, COUNTRY: cc, DEADLINE_MS: String(Date.now() + minutes * 60_000) };
   const cmd = job === "osm" ? ["node", ["scripts/roads.mjs"]]
+    : job === "tiles" ? ["node", ["scripts/tiles.mjs", cc]]
     : job === "prayer" ? ["node", ["scripts/prayer.mjs", "all"]]
     : job === "checker" ? ["node", ["scripts/checker.mjs"]]
     : job === "guard" ? ["node", ["scripts/guard.mjs"]]
