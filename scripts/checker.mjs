@@ -16,6 +16,8 @@ const COUNTRIES = PLAN.rings.flat();
 const HEALTH = "cache/health.json";
 const DROP = 0.5;      // 🚨 نقص أكثر من النص = إنذار أحمر
 const WOBBLE = 0.2;    // 🟡 نقص بين ٢٠٪ والنص = ملاحظة
+const SMALL = 5;       // 🟡 طبقة فيها أقل من ٥ صفوف: نقصها ملاحظة مو إنذار
+const NOT_COORDS = new Set(["COMMON_LIMITS"]); // طبقات صفوفها أرقام، مو خرائط
 const today = new Date().toISOString().slice(0, 10);
 
 /** يعدّ صفوف كل ثابت مُصدَّر في ملف TypeScript بدون تنفيذه */
@@ -29,6 +31,13 @@ function countLayers(text) {
 
 /** 🔎 فحوص لا تحتاج تاريخًا: إحداثيات مستحيلة أو أرقام تالفة */
 function sanity(cc, name, text) {
+  // 🧭 مو كل صفّ فيه رقمين يكون إحداثيات: COMMON_LIMITS مثلاً [١٢٠ كم/س، ٣٩٪].
+  // أي ملف يقدر يعلن طبقاته غير الجغرافية بسطر: // @not-coordinates: A, B
+  const declared = (text.match(/@not-coordinates:([^\n]*)/)?.[1] ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  const skip = new Set([...NOT_COORDS, ...declared]);
+  for (const m of text.matchAll(/export const ([A-Z0-9_]+)[^=]*=\s*(\[[\s\S]*?\n\];)/g))
+    if (skip.has(m[1])) text = text.replace(m[2], "[];");
+
   const bad = [];
   for (const m of text.matchAll(/\n\s*\[\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/g)) {
     const lat = Number(m[1]), lon = Number(m[2]);
@@ -60,9 +69,11 @@ function scan() {
       const was = prev.counts?.[cc]?.[k];
       if (was == null || was === 0) continue;
       const lost = 1 - n / was;
+      if (lost < WOBBLE) continue;
+      if (was < SMALL) { notes.push(`🟡 ${cc} · ${k}: ${was} ← ${n} (أرقام صغيرة)`); continue; }
       if (n === 0) alerts.push(`🚨 ${cc} · ${k}: كانت ${was} وصارت صفر`);
       else if (lost >= DROP) alerts.push(`🚨 ${cc} · ${k}: ${was} ← ${n} (نقصت ${Math.round(lost * 100)}٪)`);
-      else if (lost >= WOBBLE) notes.push(`🟡 ${cc} · ${k}: ${was} ← ${n} (نقصت ${Math.round(lost * 100)}٪)`);
+      else notes.push(`🟡 ${cc} · ${k}: ${was} ← ${n} (نقصت ${Math.round(lost * 100)}٪)`);
     }
     // طبقة اختفت تمامًا من الملفات
     for (const k of Object.keys(prev.counts?.[cc] ?? {})) if (!(k in layers)) alerts.push(`🚨 ${cc} · ${k}: الطبقة اختفت`);
