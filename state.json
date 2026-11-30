@@ -1,7 +1,7 @@
 {
   "done": {
-    "GB:osm": "2026-11-29",
-    "SA:osm": "2026-11-29",
+    "GB:osm": "2026-11-30",
+    "SA:osm": "2026-11-30",
     "WORLD:dustgrid": "2026-11-28",
     "AE:osm": "2026-11-29",
     "GB:slopes": "2026-11-27",
@@ -640,8 +640,8 @@
     "DJ:dust": 2,
     "ER:dust": 2,
     "KM:dust": 2,
-    "GB:osm": 3,
-    "SA:osm": 3,
+    "GB:osm": 4,
+    "SA:osm": 4,
     "AE:osm": 3,
     "IE:osm": 3,
     "FR:osm": 3,
