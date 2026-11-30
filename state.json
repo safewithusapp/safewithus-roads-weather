@@ -20,7 +20,7 @@
     "KW:dust": "2026-11-28",
     "KW:slopes": "2026-11-27",
     "KW:weather": "2026-11-27",
-    "QA:osm": "2026-11-29",
+    "QA:osm": "2026-11-30",
     "FR:osm": "2026-11-30",
     "IE:dust": "2026-11-28",
     "QA:dust": "2026-11-28",
@@ -32,7 +32,7 @@
     "FR:slopes": "2026-11-27",
     "FR:weather": "2026-11-27",
     "OM:osm": "2026-11-29",
-    "DE:osm": "2026-11-29",
+    "DE:osm": "2026-11-30",
     "ES:osm": "2026-11-29",
     "FR:dust": "2026-11-28",
     "OM:dust": "2026-11-28",
@@ -512,7 +512,12 @@
     "WORLD:checker": "2026-11-30",
     "WORLD:guard": "2026-11-30"
   },
-  "fails": {},
+  "fails": {
+    "KW:live": {
+      "count": 1,
+      "last": "2026-11-30"
+    }
+  },
   "ver": {
     "WORLD:dustgrid": 2,
     "AE:dust": 2,
@@ -646,8 +651,8 @@
     "IE:osm": 4,
     "FR:osm": 4,
     "KW:osm": 4,
-    "DE:osm": 3,
-    "QA:osm": 3,
+    "DE:osm": 4,
+    "QA:osm": 4,
     "BH:osm": 3,
     "ES:osm": 3,
     "OM:osm": 3,
