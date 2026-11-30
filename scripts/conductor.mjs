@@ -123,6 +123,7 @@ function save() {
   const dir = "results";
   if (existsSync(`${dir}/data`)) cpSync(`${dir}/data`, "data", { recursive: true });
   if (existsSync(`${dir}/cache`)) cpSync(`${dir}/cache`, "cache", { recursive: true });
+  if (existsSync(`${dir}/tiles`)) cpSync(`${dir}/tiles`, "tiles", { recursive: true }); // 🧩 مربّعات الخادم
   const statuses = existsSync(`${dir}/status`)
     ? readdirSync(`${dir}/status`).map((f) => JSON.parse(readFileSync(`${dir}/status/${f}`, "utf8"))) : [];
   // A task with no status at all (its runner died) counts as a failure.
