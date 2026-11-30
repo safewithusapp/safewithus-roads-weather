@@ -2536,3 +2536,84 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [19.7071, -71.4972],
   [19.7174, -71.5001],
 ];
+
+// 🔋 Electric-vehicle charging stations — 0
+export const EV_CHARGERS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🛂 Border crossings and control posts — 0
+export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 0
+export const SAND_AREAS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🌉 Bridge entrances on main roads — 0
+export const BRIDGES: ReadonlyArray<LatLon> = [
+
+];
+
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 0
+export const ROADWORKS: ReadonlyArray<LatLon> = [
+
+];
+
+// 📶 Remote road stretches where the phone may lose coverage — away from towns and fuel/rest stops (masts not mapped well enough here: 0) — 52
+export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
+  [17.7996, -71.3676],
+  [17.7997, -71.4014],
+  [17.8, -71.3948],
+  [17.8001, -71.4019],
+  [17.8366, -71.4501],
+  [17.8504, -71.4634],
+  [17.8759, -71.6444],
+  [17.8919, -71.5013],
+  [17.8992, -71.6585],
+  [17.9001, -71.6596],
+  [17.9012, -71.5015],
+  [17.9084, -71.6494],
+  [17.9314, -71.5504],
+  [17.9545, -71.5905],
+  [18.1206, -71.5718],
+  [18.1306, -71.5499],
+  [18.1504, -71.55],
+  [18.1509, -71.5501],
+  [18.2027, -71.5216],
+  [18.2032, -71.76],
+  [18.2047, -71.5504],
+  [18.2208, -71.4951],
+  [18.2269, -71.75],
+  [18.25, -71.7499],
+  [18.2917, -71.6991],
+  [18.3, -71.6998],
+  [18.3075, -71.7034],
+  [18.4155, -71.7027],
+  [18.4734, -71.0016],
+  [18.5829, -70.9507],
+  [18.6006, -68.9636],
+  [18.6008, -70.9962],
+  [18.6682, -68.9004],
+  [18.7251, -71.1018],
+  [18.9484, -68.8016],
+  [18.9506, -68.8114],
+  [18.9603, -68.8506],
+  [18.986, -69.2076],
+  [19.001, -71.6341],
+  [19.0169, -71.6502],
+  [19.0402, -71.7007],
+  [19.0501, -71.7017],
+  [19.0808, -71.6999],
+  [19.1011, -71.6969],
+  [19.1243, -71.65],
+  [19.1501, -71.6444],
+  [19.2028, -71.6248],
+  [19.2289, -71.6573],
+  [19.2507, -71.6881],
+  [19.272, -71.7002],
+  [19.3, -71.7065],
+  [19.8197, -71.6092],
+];
