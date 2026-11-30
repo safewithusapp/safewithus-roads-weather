@@ -708,3 +708,64 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [11.1457, 42.7308],
   [11.6037, 43.1442],
 ];
+
+// 🔋 Electric-vehicle charging stations — 0
+export const EV_CHARGERS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🛂 Border crossings and control posts — 0
+export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 0
+export const SAND_AREAS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🌉 Bridge entrances on main roads — 0
+export const BRIDGES: ReadonlyArray<LatLon> = [
+
+];
+
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 0
+export const ROADWORKS: ReadonlyArray<LatLon> = [
+
+];
+
+// 📶 Remote road stretches where the phone may lose coverage — away from towns and fuel/rest stops (masts not mapped well enough here: 0) — 32
+export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
+  [11.1614, 42.5013],
+  [11.167, 42.5511],
+  [11.1916, 42.6005],
+  [11.249, 42.2484],
+  [11.2501, 42.2478],
+  [11.252, 42.6451],
+  [11.2681, 42.6507],
+  [11.3018, 42.216],
+  [11.3025, 42.6719],
+  [11.3158, 42.1985],
+  [11.3488, 42.7069],
+  [11.3503, 42.1631],
+  [11.3512, 42.7237],
+  [11.3696, 42.7507],
+  [11.4001, 42.7604],
+  [11.4007, 42.1554],
+  [11.4104, 42.1466],
+  [11.4351, 42.8109],
+  [11.4503, 42.8262],
+  [11.4531, 42.1225],
+  [11.4591, 43.2597],
+  [11.4616, 43.2497],
+  [11.4957, 42.8502],
+  [11.5001, 42.1051],
+  [11.5002, 42.8558],
+  [11.5146, 42.0999],
+  [11.5236, 42.0499],
+  [11.5276, 42.9002],
+  [11.5536, 42.0185],
+  [11.5748, 41.9963],
+  [11.6031, 41.9688],
+  [11.6258, 41.9492],
+];
