@@ -53,9 +53,15 @@ export function nextTasks(limit = PLAN.parallel ?? 6) {
   const gridBusy = tasks.some((t) => t.job === "dustgrid");
   for (const cc of COUNTRIES) {
     if (tasks.length >= limit) break;
+    // 🧩 المربّعات ما تنتظر إعادة مسح الخرائط: تشتغل على البيانات الموجودة
+    // الحين، وتتجدّد لحالها بعد كل مسح (دورتها ٧ أيام).
+    if (state.done[key(cc, "osm")] && due(cc, "tiles")) {
+      tasks.push({ cc, job: "tiles" });
+      if (tasks.length >= limit) break;
+    }
     if (due(cc, "osm")) { if (osmAllowed(tasks, cc)) tasks.push({ cc, job: "osm" }); continue; } // its other jobs need the roads first
     if (!state.done[key(cc, "osm")]) continue; // osm resting after failures
-    for (const job of ["weather", "slopes", "dust", "live", "tiles"]) {
+    for (const job of ["weather", "slopes", "dust", "live"]) {
       if (job === "live" && !LIVE.includes(cc)) continue;
       if (tasks.length >= limit) break;
       if (job === "dust" && (gridBusy || !state.done[key("WORLD", "dustgrid")])) continue;
