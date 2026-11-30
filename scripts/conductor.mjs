@@ -22,7 +22,9 @@ const today = new Date().toISOString().slice(0, 10);
 const COUNTRIES = PLAN.rings.flat();
 const COUNTRY_JOBS = ["osm", "weather", "slopes", "dust"];
 const LIVE = PLAN.liveCountries ?? []; // 🌦️ دول الطقس المباشر — نوسّعها على مهل
-const WORLD_JOBS = ["dustgrid", "prayer", "checker", "guard", "laws"]; // 🌍 مهام تُحسب للعالم كله مرة وحدة
+const WORLD_JOBS = ["dustgrid", "prayer", "checker", "laws"]; // 🌍 مهام تُحسب للعالم كله مرة وحدة
+// 🛡️ الحارس مو في القائمة: يدور بعد كل حفظ (تحت في save) عشان سطر الحالة يطلع
+// بحقيقة هذي اللحظة، ومو ياخذ مكان مهمة حقيقية في الجولة.
 const LAYER_FILES = ["travelRoads", "sharpCurves", "fastJunctions", "speedBumps", "schools", "camelCrossings", "wadiCrossings", "levelCrossings", "speedLimits", "roadExtras"];
 
 const key = (cc, job) => `${cc}:${job}`;
@@ -138,6 +140,12 @@ function save() {
     }
     else if (s.status === "FAILED") state.fails[k] = { count: (state.fails[k]?.count ?? 0) + 1, last: today };
   }
+  writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + "\n");
+  // 🛡️ جولة حراسة طازجة بعد كل حفظ — بلا إنترنت وبثوانٍ — عشان سطر 🚦 في
+  // progress.md يقول حقيقة هذي اللحظة، مو تقرير أمس.
+  const g = spawnSync("node", ["scripts/guard.mjs"], { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
+  console.log(`guard=${/speak=yes/.test(g.stdout ?? "") ? "yes" : "no"}`);
+  state.done[key("WORLD", "guard")] = new Date().toISOString();
   writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + "\n");
   writeProgress(statuses);
   writeRobots(statuses, nextTasks());

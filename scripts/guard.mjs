@@ -82,14 +82,18 @@ for (const [j, v] of Object.entries(PLAN.jobVersion ?? {})) {
   else notes.push(`🟡 ${line} — الترقية ماشية`);
 }
 
-// 5️⃣ هل تقدّم المصنع أصلًا منذ آخر جولة حراسة؟
+// 5️⃣ هل تقدّم المصنع أصلًا؟
+// نقيس السكوت من آخر مرة تحرّك فيها العدّاد، مو من آخر جولة حراسة: الحارس يدور
+// كل جولة حفظ، فلو قسناها من جولته ما يوصل السكوت ٢٦ ساعة أبدًا = حارس ما ينبّه.
 const mem = existsSync(MEMORY) ? JSON.parse(readFileSync(MEMORY, "utf8")) : null;
-if (mem?.at) {
-  const quiet = (now - Date.parse(mem.at)) / 3_600_000;
+const lastMoved = Date.parse(mem?.movedAt ?? mem?.at ?? "");
+const movedAt = !mem || doneCount !== mem.done || Number.isNaN(lastMoved) ? now : lastMoved;
+if (mem) {
   if (doneCount < mem.done) alarms.push(`🚨 التقدّم تراجع: ${mem.done} ← ${doneCount} مهمة مكتملة`);
-  else if (doneCount === mem.done && quiet >= QUIET_HOURS) {
+  else {
+    const quiet = (now - movedAt) / 3_600_000;
     const left = COUNTRIES.some((cc) => COUNTRY_JOBS.some((j) => !state.done[key(cc, j)]));
-    if (left) alarms.push(`🚨 ${Math.round(quiet)} ساعة بلا أي تقدّم وفيه شغل باقي — يمكن السلسلة انقطعت`);
+    if (quiet >= QUIET_HOURS && left) alarms.push(`🚨 ${Math.round(quiet)} ساعة بلا أي تقدّم وفيه شغل باقي — يمكن السلسلة انقطعت`);
   }
 }
 
@@ -105,9 +109,18 @@ writeFileSync("cache/guard.md", [
   ...(alarms.length && notes.length ? [""] : []),
   ...notes.slice(0, 30).map((n) => `- ${n}`), "",
 ].join("\n"));
-writeFileSync(MEMORY, JSON.stringify({ at: new Date().toISOString(), done: doneCount }));
+// 🗣️ يتكلم مرة وحدة لكل إنذار: لو نفس الإنذار ما زال واقف، يسكت بدل ما يزعج كل جولة.
+const said = alarms.join("\n");
+const speak = alarms.length > 0 && said !== (mem?.said ?? "");
+writeFileSync(MEMORY, JSON.stringify({
+  at: new Date(now).toISOString(),
+  done: doneCount,
+  movedAt: new Date(movedAt).toISOString(),
+  said,
+}));
 
 console.error(`🛡️ ${doneCount} مهمة مكتملة · ${alarms.length} إنذار · ${notes.length} ملاحظة`);
 for (const a of alarms.slice(0, 12)) console.error(`   ${a}`);
 console.log(`alarms=${alarms.length}`);
+console.log(`speak=${speak ? "yes" : "no"}`);
 console.log("STATUS=DONE");
