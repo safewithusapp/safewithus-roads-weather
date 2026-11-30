@@ -6545,7 +6545,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [17.0596, -89.1526],
 ];
 
-// ⛽ Fuel stations — 1141
+// ⛽ Fuel stations — 1142
 export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [13.8519, -90.3788],
   [13.8714, -90.1002],
@@ -7259,6 +7259,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [14.8017, -89.5444],
   [14.8023, -90.2125],
   [14.8043, -91.1797],
+  [14.806, -89.5322],
   [14.807, -90.1842],
   [14.8072, -90.1823],
   [14.8078, -90.1966],
@@ -7720,4 +7721,44 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [16.7307, -89.2227],
   [16.8226, -90.8856],
   [17.029, -89.2478],
+];
+
+// 🔋 Electric-vehicle charging stations — 0
+export const EV_CHARGERS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🛂 Border crossings and control posts — 0
+export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 0
+export const SAND_AREAS: ReadonlyArray<LatLon> = [
+
+];
+
+// 🌉 Bridge entrances on main roads — 0
+export const BRIDGES: ReadonlyArray<LatLon> = [
+
+];
+
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 0
+export const ROADWORKS: ReadonlyArray<LatLon> = [
+
+];
+
+// 📶 Remote road stretches where the phone may lose coverage — away from towns and fuel/rest stops (masts not mapped well enough here: 0) — 11
+export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
+  [13.938, -89.8552],
+  [14.1016, -90.6164],
+  [14.1483, -89.657],
+  [14.15, -89.6582],
+  [14.2028, -89.6806],
+  [14.2283, -89.7024],
+  [14.2503, -89.7147],
+  [15.857, -89.2001],
+  [15.9002, -89.2297],
+  [15.9513, -89.2496],
+  [15.9522, -89.2501],
 ];
