@@ -544,6 +544,9 @@ for (let i = 0; i < files.length; i++) {
   append(results.limits, speedLimitPoints(r.limitWays));
   for (const k of ["schools", "camels", "bumps", "rails", "fords", "junctions", "wadis"]) append(all[k], r[k]);
   for (const k of ["cameras", "hazards", "crossings", "tunnels", "passes", "tolls", "lowClearance", "hospitals", "fuel", "restAreas"]) append(extras[k], r[k]);
+  // 🤖 روبوتات الأماكن — صندوق كل روبوت ينضم لصندوقه العام.
+  // (كان ناقصًا: الروبوتات تجمع في r.places وما أحد ينقلها، فتطلع أصفارًا في كل الدول)
+  for (const p of PLACES) append(extras.places[p.id], r.places[p.id] ?? []);
   append(extras.darkRoads, roadPoints(r.darkWays));
   append(extras.unpavedRoads, roadPoints(r.unpavedWays));
   console.log(`   ${f.id}: ${r.travel.length} travel ways, ${r.schools.length} schools`);
