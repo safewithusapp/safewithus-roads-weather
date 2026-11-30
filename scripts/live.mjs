@@ -110,5 +110,15 @@ export const ROAD_LIVE: ReadonlyArray<ReadonlyArray<number>> = [
 ${rows.map((r) => `  [${r.join(", ")}],`).join("\n")}
 ];
 `);
+// 📡 نسخة JSON للخادم: يقرأها وقت الطلب مباشرة من هذا المستودع (بلا مفاتيح،
+//    بلا تحميل الحزمة كلها) — الملف نفسه، بصيغة يفهمها أي خادم.
+writeFileSync(`${DIR}/roadLive.json`, JSON.stringify({
+  country: CC,
+  cellDeg: CELL,
+  madeAt,
+  daysAhead: AHEAD,
+  note: "[lat, lon, rain48h, then per day: rain mm, maxTempC, gustKmh] — Weather data by Open-Meteo.com (CC-BY 4.0)",
+  cells: rows,
+}));
 console.error(`✅ ${CC}: ${rows.length} خلية${missed ? ` · ${missed} ما وصلت` : ""}`);
 finish(missed > rows.length ? "PARTIAL" : "DONE");
