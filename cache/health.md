@@ -1,9 +1,108 @@
 # 🧪 فحص البيانات
 
-آخر فحص: 2026-11-30
+آخر فحص: 2026-12-01
 
-📦 125 دولة · 19,912,807 نقطة
+📦 125 دولة · 21,520,000 نقطة
 
-## 🟡 1 ملاحظة
+## 🚨 90 إنذار
 
-- 🟡 PY · HAZARDS: 2 ← 0 (أرقام صغيرة)
+- 🚨 SA · NO_SIGNAL_ROADS: 1065 ← 231 (نقصت 78٪)
+- 🚨 AE · NO_SIGNAL_ROADS: كانت 20 وصارت صفر
+- 🚨 KW · NO_SIGNAL_ROADS: كانت 12 وصارت صفر
+- 🚨 OM · NO_SIGNAL_ROADS: 344 ← 80 (نقصت 77٪)
+- 🚨 GB · NO_SIGNAL_ROADS: كانت 52 وصارت صفر
+- 🚨 ES · NO_SIGNAL_ROADS: كانت 8 وصارت صفر
+- 🚨 NO · NO_SIGNAL_ROADS: كانت 20 وصارت صفر
+- 🚨 SE · NO_SIGNAL_ROADS: كانت 85 وصارت صفر
+- 🚨 FI · NO_SIGNAL_ROADS: كانت 28 وصارت صفر
+- 🚨 IS · NO_SIGNAL_ROADS: 48 ← 24 (نقصت 50٪)
+- 🚨 SK · NO_SIGNAL_ROADS: 6 ← 2 (نقصت 67٪)
+- 🚨 RO · NO_SIGNAL_ROADS: كانت 9 وصارت صفر
+- 🚨 HR · NO_SIGNAL_ROADS: كانت 20 وصارت صفر
+- 🚨 BA · NO_SIGNAL_ROADS: كانت 20 وصارت صفر
+- 🚨 ME · NO_SIGNAL_ROADS: كانت 16 وصارت صفر
+- 🚨 UA · NO_SIGNAL_ROADS: كانت 54 وصارت صفر
+- 🚨 LV · NO_SIGNAL_ROADS: كانت 175 وصارت صفر
+- 🚨 US · NO_SIGNAL_ROADS: 5039 ← 209 (نقصت 96٪)
+- 🚨 CA · NO_SIGNAL_ROADS: 1515 ← 507 (نقصت 67٪)
+- 🚨 AU · NO_SIGNAL_ROADS: 1919 ← 903 (نقصت 53٪)
+- 🚨 NZ · NO_SIGNAL_ROADS: 83 ← 9 (نقصت 89٪)
+- 🚨 IN · NO_SIGNAL_ROADS: 9632 ← 15 (نقصت 100٪)
+- 🚨 PK · NO_SIGNAL_ROADS: 1362 ← 189 (نقصت 86٪)
+- 🚨 PH · NO_SIGNAL_ROADS: كانت 39 وصارت صفر
+- 🚨 NG · NO_SIGNAL_ROADS: كانت 1621 وصارت صفر
+- 🚨 KE · NO_SIGNAL_ROADS: 866 ← 44 (نقصت 95٪)
+- 🚨 GH · NO_SIGNAL_ROADS: كانت 105 وصارت صفر
+- 🚨 ZA · NO_SIGNAL_ROADS: 675 ← 184 (نقصت 73٪)
+- 🚨 UG · NO_SIGNAL_ROADS: 233 ← 5 (نقصت 98٪)
+- 🚨 TZ · NO_SIGNAL_ROADS: 931 ← 37 (نقصت 96٪)
+- 🚨 ZM · NO_SIGNAL_ROADS: 428 ← 30 (نقصت 93٪)
+- 🚨 ZW · NO_SIGNAL_ROADS: 547 ← 93 (نقصت 83٪)
+- 🚨 RW · NO_SIGNAL_ROADS: 45 ← 2 (نقصت 96٪)
+- 🚨 EG · NO_SIGNAL_ROADS: 1598 ← 735 (نقصت 54٪)
+- 🚨 JO · NO_SIGNAL_ROADS: 135 ← 14 (نقصت 90٪)
+- 🚨 IQ · NO_SIGNAL_ROADS: 211 ← 51 (نقصت 76٪)
+- 🚨 BD · NO_SIGNAL_ROADS: 84 ← 5 (نقصت 94٪)
+- 🚨 MA · NO_SIGNAL_ROADS: 899 ← 189 (نقصت 79٪)
+- 🚨 TN · NO_SIGNAL_ROADS: 330 ← 86 (نقصت 74٪)
+- 🚨 LY · NO_SIGNAL_ROADS: 849 ← 397 (نقصت 53٪)
+- 🚨 SD · NO_SIGNAL_ROADS: 1047 ← 112 (نقصت 89٪)
+- 🚨 YE · NO_SIGNAL_ROADS: 249 ← 35 (نقصت 86٪)
+- 🚨 TR · NO_SIGNAL_ROADS: كانت 122 وصارت صفر
+- 🚨 MR · NO_SIGNAL_ROADS: 451 ← 30 (نقصت 93٪)
+- 🚨 SY · NO_SIGNAL_ROADS: 181 ← 18 (نقصت 90٪)
+- 🚨 PS · NO_SIGNAL_ROADS: 23 ← 10 (نقصت 57٪)
+- 🚨 IR · NO_SIGNAL_ROADS: 499 ← 59 (نقصت 88٪)
+- 🚨 AF · NO_SIGNAL_ROADS: 395 ← 13 (نقصت 97٪)
+- 🚨 LK · NO_SIGNAL_ROADS: كانت 26 وصارت صفر
+- 🚨 NP · NO_SIGNAL_ROADS: كانت 54 وصارت صفر
+- 🚨 CN · NO_SIGNAL_ROADS: 17742 ← 1694 (نقصت 90٪)
+- 🚨 JP · NO_SIGNAL_ROADS: 143 ← 23 (نقصت 84٪)
+- 🚨 ID · NO_SIGNAL_ROADS: 3650 ← 29 (نقصت 99٪)
+- 🚨 MY · NO_SIGNAL_ROADS: 167 ← 10 (نقصت 94٪)
+- 🚨 TH · NO_SIGNAL_ROADS: 49 ← 9 (نقصت 82٪)
+- 🚨 VN · NO_SIGNAL_ROADS: 404 ← 13 (نقصت 97٪)
+- 🚨 KZ · NO_SIGNAL_ROADS: 1419 ← 123 (نقصت 91٪)
+- 🚨 UZ · NO_SIGNAL_ROADS: 175 ← 55 (نقصت 69٪)
+- 🚨 AZ · NO_SIGNAL_ROADS: كانت 43 وصارت صفر
+- 🚨 GE · NO_SIGNAL_ROADS: كانت 6 وصارت صفر
+- 🚨 MX · NO_SIGNAL_ROADS: 1168 ← 32 (نقصت 97٪)
+- 🚨 BR · NO_SIGNAL_ROADS: 2191 ← 136 (نقصت 94٪)
+- 🚨 AR · NO_SIGNAL_ROADS: 2619 ← 649 (نقصت 75٪)
+- 🚨 CL · NO_SIGNAL_ROADS: 713 ← 159 (نقصت 78٪)
+- 🚨 CO · NO_SIGNAL_ROADS: 266 ← 14 (نقصت 95٪)
+- 🚨 PE · NO_SIGNAL_ROADS: 1302 ← 14 (نقصت 99٪)
+- 🚨 VE · NO_SIGNAL_ROADS: 804 ← 41 (نقصت 95٪)
+- 🚨 EC · NO_SIGNAL_ROADS: كانت 105 وصارت صفر
+- 🚨 BO · NO_SIGNAL_ROADS: 1382 ← 19 (نقصت 99٪)
+- 🚨 PY · NO_SIGNAL_ROADS: 508 ← 111 (نقصت 78٪)
+- 🚨 UY · NO_SIGNAL_ROADS: 120 ← 1 (نقصت 99٪)
+- 🚨 CR · NO_SIGNAL_ROADS: كانت 16 وصارت صفر
+- 🚨 PA · NO_SIGNAL_ROADS: كانت 14 وصارت صفر
+- 🚨 GT · NO_SIGNAL_ROADS: كانت 11 وصارت صفر
+- 🚨 HN · NO_SIGNAL_ROADS: كانت 21 وصارت صفر
+- 🚨 NI · NO_SIGNAL_ROADS: كانت 75 وصارت صفر
+- 🚨 DO · NO_SIGNAL_ROADS: كانت 52 وصارت صفر
+- 🚨 CU · NO_SIGNAL_ROADS: كانت 18 وصارت صفر
+- 🚨 ET · NO_SIGNAL_ROADS: 841 ← 28 (نقصت 97٪)
+- 🚨 SN · NO_SIGNAL_ROADS: 155 ← 1 (نقصت 99٪)
+- 🚨 CI · NO_SIGNAL_ROADS: كانت 571 وصارت صفر
+- 🚨 CM · NO_SIGNAL_ROADS: 1067 ← 1 (نقصت 100٪)
+- 🚨 AO · NO_SIGNAL_ROADS: 1836 ← 86 (نقصت 95٪)
+- 🚨 MZ · NO_SIGNAL_ROADS: 477 ← 53 (نقصت 89٪)
+- 🚨 NE · NO_SIGNAL_ROADS: 1211 ← 196 (نقصت 84٪)
+- 🚨 ML · NO_SIGNAL_ROADS: 1542 ← 38 (نقصت 98٪)
+- 🚨 TD · NO_SIGNAL_ROADS: كانت 408 وصارت صفر
+- 🚨 SO · NO_SIGNAL_ROADS: 320 ← 25 (نقصت 92٪)
+- 🚨 ER · NO_SIGNAL_ROADS: 219 ← 64 (نقصت 71٪)
+- 🚨 DJ · NO_SIGNAL_ROADS: كانت 32 وصارت صفر
+
+- 🟡 HU · NO_SIGNAL_ROADS: 1 ← 0 (أرقام صغيرة)
+- 🟡 GR · NO_SIGNAL_ROADS: 2 ← 0 (أرقام صغيرة)
+- 🟡 MD · NO_SIGNAL_ROADS: 4 ← 0 (أرقام صغيرة)
+- 🟡 LT · NO_SIGNAL_ROADS: 1 ← 0 (أرقام صغيرة)
+- 🟡 EE · NO_SIGNAL_ROADS: 3 ← 0 (أرقام صغيرة)
+- 🟡 DZ · NO_SIGNAL_ROADS: 2802 ← 1412 (نقصت 50٪)
+- 🟡 LB · NO_SIGNAL_ROADS: 3 ← 0 (أرقام صغيرة)
+- 🟡 AM · NO_SIGNAL_ROADS: 4 ← 0 (أرقام صغيرة)
+- 🟡 SV · NO_SIGNAL_ROADS: 3 ← 0 (أرقام صغيرة)
