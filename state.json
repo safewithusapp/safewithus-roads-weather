@@ -510,7 +510,7 @@
     "BH:live": "2026-12-13T13:50:45.710Z",
     "OM:live": "2026-12-13T15:21:39.635Z",
     "WORLD:checker": "2026-12-13",
-    "WORLD:guard": "2026-12-13T18:53:55.531Z",
+    "WORLD:guard": "2026-12-13T19:05:22.697Z",
     "AE:tiles": "2026-12-07",
     "BH:tiles": "2026-12-07",
     "KW:tiles": "2026-12-07",
@@ -742,14 +742,14 @@
     "CD:slopes": "2026-12-13",
     "CD:tiles": "2026-12-13",
     "MG:tiles": "2026-12-13",
-    "MG:weather": "2026-12-13"
+    "MG:weather": "2026-12-13",
+    "CD:weather": "2026-12-13",
+    "CG:osm": "2026-12-13",
+    "GA:osm": "2026-12-13",
+    "MG:dust": "2026-12-13",
+    "MG:slopes": "2026-12-13"
   },
-  "fails": {
-    "CD:weather": {
-      "count": 1,
-      "last": "2026-12-13"
-    }
-  },
+  "fails": {},
   "ver": {
     "WORLD:dustgrid": 2,
     "AE:dust": 2,
@@ -1045,6 +1045,9 @@
     "BN:dust": 2,
     "CD:osm": 4,
     "MG:osm": 4,
-    "CD:dust": 2
+    "CD:dust": 2,
+    "CG:osm": 4,
+    "GA:osm": 4,
+    "MG:dust": 2
   }
 }
