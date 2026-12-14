@@ -25,7 +25,7 @@ const LIVE = PLAN.liveCountries ?? []; // 🌦️ دول الطقس المباش
 const WORLD_JOBS = ["dustgrid", "prayer", "checker", "laws"]; // 🌍 مهام تُحسب للعالم كله مرة وحدة
 // 🛡️ الحارس مو في القائمة: يدور بعد كل حفظ (تحت في save) عشان سطر الحالة يطلع
 // بحقيقة هذي اللحظة، ومو ياخذ مكان مهمة حقيقية في الجولة.
-const LAYER_FILES = ["travelRoads", "sharpCurves", "fastJunctions", "speedBumps", "schools", "camelCrossings", "wadiCrossings", "levelCrossings", "speedLimits", "roadExtras"];
+const LAYER_FILES = ["travelRoads", "sharpCurves", "fastJunctions", "speedBumps", "schools", "camelCrossings", "wadiCrossings", "levelCrossings", "speedLimits", "roadExtras", "sharedRoads"];
 
 const key = (cc, job) => `${cc}:${job}`;
 function due(cc, job, now = Date.now()) {
@@ -75,7 +75,7 @@ export function nextTasks(limit = PLAN.parallel ?? 6) {
 
 function outputsOf(cc, job) {
   const d = `data/${cc.toLowerCase()}`;
-  if (job === "osm") return LAYER_FILES.map((f) => `${d}/${f}.ts`);
+  if (job === "osm") return [...LAYER_FILES.map((f) => `${d}/${f}.ts`), `${d}/sharedQuality.json`];
   if (job === "weather") return [`${d}/weatherHistory.ts`, `${d}/weatherExtras.ts`, `cache/${cc.toLowerCase()}-weather.json`];
   if (job === "dust") return [`${d}/dustHistory.ts`, `${d}/dustLevels.ts`];
   if (job === "slopes") return [`${d}/steepSlopes.ts`];
