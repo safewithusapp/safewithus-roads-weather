@@ -1,0 +1,64 @@
+name: 🛣️↔️ فحص دقة الطرق المشتركة
+
+# ============================================================================
+# يشتغل على طلبات الدمج اللي تلمس فحص الطرق المشتركة (وتقدر تشغّله باليد):
+#   🧪 يشغّل اختبارات المصنع
+#   📊 يقيس دقة الخريطة لعيّنة دول ويكتب الرقم في ملخص التشغيل
+# ما يحفظ شي في المستودع — قراءة بس. 🔐 ولا مفتاح ولا سر.
+# ============================================================================
+
+on:
+  pull_request:
+    paths:
+      - "scripts/lib/sharedRoads.mjs"
+      - "scripts/sharedRoads.test.mjs"
+      - "scripts/roads.mjs"
+      - "scripts/tiles.mjs"
+      - ".github/workflows/shared-check.yml"
+  workflow_dispatch:
+    inputs:
+      countries:
+        description: 'الدول بصيغة JSON، مثال ["SA","AE","JO"]'
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: 🧪 الاختبارات
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node scripts/sharedRoads.test.mjs
+          node scripts/plan.test.mjs
+          node scripts/guard.test.mjs
+          node scripts/tiles.test.mjs
+
+  measure:
+    name: 📊 ${{ matrix.cc }}
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 2 # 🙏 Geofabrik سيرفر مجاني — تحميلين بالكثير مع بعض
+      matrix:
+        cc: ${{ fromJSON(inputs.countries || '["SA","AE","JO","EG","IE","MA"]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+      - name: 📊 القياس
+        env:
+          COUNTRY: ${{ matrix.cc }}
+          NODE_OPTIONS: --max-old-space-size=12288
+        run: |
+          node scripts/roads.mjs | grep -E "sharedRoads|STATUS|::notice|::error|📦" || true
+          f="data/$(echo "$COUNTRY" | tr A-Z a-z)/sharedQuality.json"
+          if [ -f "$f" ]; then
+            echo "### 🛣️↔️ $COUNTRY" >> "$GITHUB_STEP_SUMMARY"
+            echo '```json' >> "$GITHUB_STEP_SUMMARY"; cat "$f" >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning title=🛣️↔️ $COUNTRY::ما طلع ملف الدقة"
+          fi

@@ -20,6 +20,7 @@
 // يطبع STATUS=DONE في آخر سطر (القائد يقرأها).
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { sharedScoreOf } from "./lib/sharedRoads.mjs";
 
 const CC = (process.env.COUNTRY ?? process.argv[2] ?? "").toUpperCase();
 if (!/^[A-Z]{2}$/.test(CC)) {
@@ -57,7 +58,17 @@ const LAYERS = {
   noSignal: ["roadExtras", "NO_SIGNAL_ROADS", 2],
   darkRoads: ["roadExtras", "DARK_ROADS", 2],
   fuel: ["roadExtras", "FUEL_STATIONS", 2],
+  // 🛣️↔️ الطرق المشتركة — تدخل المربّع بس لو الدولة نجحت في فحص الدقة (أسفل)
+  shared: ["sharedRoads", "SHARED_ROADS", 4],
 };
+
+/**
+ * 📊 دقة خريطة الطرق المشتركة لهذه الدولة (من roads.mjs → sharedQuality.json).
+ * دولة ما نجحت (أقل من ٩٩٪ أو العيّنة صغيرة) = ما نرسل طرقها أصلًا، والخادم ساكت.
+ */
+const sharedScore = sharedScoreOf(
+  existsSync(`${DIR}/sharedQuality.json`) ? (() => { try { return JSON.parse(readFileSync(`${DIR}/sharedQuality.json`, "utf8")); } catch { return null; } })() : null,
+);
 
 /** خلايا لها حجمها الخاص: الصف يغطي مربّعًا كاملًا حوله. */
 const CELLS = {
@@ -127,6 +138,7 @@ const add = (key, layer, row) => {
 
 let points = 0;
 for (const [layer, [file, name, width]] of Object.entries(LAYERS)) {
+  if (layer === "shared" && !sharedScore) continue;
   for (const row of rows(file, name, width)) {
     points++;
     for (const k of keysAround(row[0], row[1], HALO_DEG)) add(k, layer, row);
@@ -166,6 +178,7 @@ for (const [key, layers] of tiles) {
     made,
     historyCellDeg: num("weatherHistory", "WEATHER_CELL_DEG", 0.5),
     dustCellDeg: num("dustHistory", "DUST_CELL_DEG", 1),
+    ...(sharedScore ? { sharedScore } : {}),
     ...layers,
   });
   if (body.length > BIG_TILE_BYTES && layers.limits) {
@@ -175,6 +188,7 @@ for (const [key, layers] of tiles) {
       v: VERSION, cc: CC, lat: la, lon: lo, deg: TILE_DEG, made,
       historyCellDeg: num("weatherHistory", "WEATHER_CELL_DEG", 0.5),
       dustCellDeg: num("dustHistory", "DUST_CELL_DEG", 1),
+      ...(sharedScore ? { sharedScore } : {}),
       ...layers,
     });
   }
