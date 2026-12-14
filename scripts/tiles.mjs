@@ -171,7 +171,7 @@ for (const [layer, [file, name, degName, degDefault]] of Object.entries(CELLS)) 
     const [la, lo] = key.split("_").map(Number);
     writeFileSync(`${doorsOut}/${key}.json`, JSON.stringify({ v: VERSION, cc: CC, lat: la, lon: lo, n: DOOR_CELLS_PER_DEG, score: doorScore, rows: list }));
   }
-  console.error(`🚪 ${CC}: ${doorScore ? `${doorTiles.size} مربّع شوارع أحياء` : "مطفأة (دقة الخريطة أقل من ٩٩٪ أو ما انمسحت بعد)"}`);
+  console.error(`🚪 ${CC}: ${doorScore ? `${doorTiles.size} مربّع شوارع أحياء` : "مطفأة (دقة الخريطة أقل من ٨٥٪ أو ما انمسحت بعد)"}`);
 }
 
 if (!tiles.size) {

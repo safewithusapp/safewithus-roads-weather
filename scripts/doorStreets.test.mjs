@@ -85,13 +85,16 @@ for (const hw of ["primary", "secondary", "tertiary", "trunk", "motorway", "prim
   assert.ok(has(doorRows(acc), 24.7105, 46.6705));
 }
 
-// ── 8. دقة الدولة: ١٪ باتجاه واحد حدّ، والعيّنة الصغيرة مطفأة ─────────────
+// ── 8. دقة الدولة: ١٥٪ باتجاه واحد حدّ، والعيّنة الصغيرة مطفأة ─────────────
 {
   const big = { street: new Map(), bad: new Set(), streetM: 0, onewayM: 0 };
   big.streetM = 995_000; big.onewayM = 5_000; // ٠٫٥٪
   let q = doorQuality(big);
   assert.equal(q.score, 0.995); assert.equal(q.enabled, true); assert.equal(doorScoreOf(q), 0.995);
-  big.streetM = 980_000; big.onewayM = 20_000; // ٢٪
+  big.streetM = 863_000; big.onewayM = 137_000; // ١٣٫٧٪ مثل السعودية = تشتغل
+  q = doorQuality(big);
+  assert.equal(q.enabled, true); assert.equal(doorScoreOf(q), 0.863);
+  big.streetM = 840_000; big.onewayM = 160_000; // ١٦٪ = مطفأة
   q = doorQuality(big);
   assert.equal(q.enabled, false); assert.equal(doorScoreOf(q), 0);
   const small = { street: new Map(), bad: new Set(), streetM: (MIN_STREET_KM - 1) * 1000, onewayM: 0 };
