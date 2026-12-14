@@ -75,12 +75,12 @@ export function nextTasks(limit = PLAN.parallel ?? 6) {
 
 function outputsOf(cc, job) {
   const d = `data/${cc.toLowerCase()}`;
-  if (job === "osm") return [...LAYER_FILES.map((f) => `${d}/${f}.ts`), `${d}/sharedQuality.json`];
+  if (job === "osm") return [...LAYER_FILES.map((f) => `${d}/${f}.ts`), `${d}/sharedQuality.json`, `${d}/doorStreets.ts`, `${d}/doorQuality.json`];
   if (job === "weather") return [`${d}/weatherHistory.ts`, `${d}/weatherExtras.ts`, `cache/${cc.toLowerCase()}-weather.json`];
   if (job === "dust") return [`${d}/dustHistory.ts`, `${d}/dustLevels.ts`];
   if (job === "slopes") return [`${d}/steepSlopes.ts`];
   if (job === "live") return [`${d}/roadLive.ts`, `${d}/roadLive.json`];
-  if (job === "tiles") return [`tiles/${cc.toLowerCase()}`];
+  if (job === "tiles") return [`tiles/${cc.toLowerCase()}`, `tiles/doors/${cc.toLowerCase()}`];
   if (job === "prayer") return COUNTRIES.map((c) => `data/${c.toLowerCase()}/prayerMethod.ts`);
   if (job === "checker") return ["cache/health.json", "cache/health.md"];
   if (job === "guard") return ["cache/guard.json", "cache/guard.md"];
