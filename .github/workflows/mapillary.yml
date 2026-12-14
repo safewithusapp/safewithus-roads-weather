@@ -1,0 +1,81 @@
+name: 📸 فحص لوحات السرعة
+
+# ============================================================================
+# رافقتكم السلامة — يقارن لوحات السرعة في صور Mapillary مع حدودنا من OpenStreetMap
+#
+# 🎯 يطلع قائمة «مشكوك فيها» بس في مجلد mapillary/ — ما يغيّر شي في التطبيق.
+# ⚖️ شروط Mapillary تمنع استخدامها في التنبيه وقت القيادة، فهي للمراجعة فقط.
+# 🔑 يحتاج سر MAPILLARY_TOKEN (Settings ← Secrets and variables ← Actions).
+#    بدون السر: يتخطى بهدوء ويطلع أخضر.
+# 💰 مجاني: المستودع عام، و~8000 طلب يوميًا أقل بكثير من حد Mapillary.
+# 🛑 للإيقاف: Actions ← 📸 فحص لوحات السرعة ← ⋯ ← Disable workflow
+# ============================================================================
+
+on:
+  schedule:
+    - cron: "23 2 * * *" # مرة باليوم
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/mapillary*.mjs
+      - .github/workflows/mapillary.yml
+
+permissions:
+  contents: write # 💾 يحفظ القائمة في mapillary/
+
+concurrency:
+  group: mapillary
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: 🧪 اختبار الروبوت
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/
+            plan.json
+            data/sa/speedLimits.ts
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+      - run: node --test scripts/mapillary.test.mjs
+
+  check:
+    name: 📸 فحص اليوم
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/
+            plan.json
+            mapillary/
+            data/*/speedLimits.ts
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+      - name: 📸 الفحص
+        env:
+          MAPILLARY_TOKEN: ${{ secrets.MAPILLARY_TOKEN }}
+          MLY_BUDGET: "8000"
+          MLY_MINUTES: "55"
+        run: node scripts/mapillary.mjs
+      - name: 💾 حفظ
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mapillary
+          if git diff --cached --quiet; then echo "ما فيه جديد"; exit 0; fi
+          git commit -q -m "📸 فحص لوحات السرعة"
+          for i in 1 2 3; do
+            git rebase --abort 2>/dev/null || true
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
