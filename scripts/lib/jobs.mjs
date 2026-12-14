@@ -37,6 +37,7 @@ export const JOBS = {
   sands:     { icon: "🏜️", name: "الرمال الزاحفة",     built: true, via: "osm", minVer: 2, out: "SAND_AREAS" },
   crashes:   { icon: "📸", name: "الحوادث",            built: true, via: "reports", out: "بلاغات السائقين" },
   noSignal:  { icon: "📶", name: "مناطق بلا شبكة",    built: true, via: "osm", minVer: 3, out: "NO_SIGNAL_ROADS" },
+  doors:     { icon: "🚪", name: "شوارع الأحياء رايح جاي", built: true, via: "osm", minVer: 6, out: "DOOR_CELLS" },
 };
 
 /** شارة المهمة: 🕌⏰ أو ⚙️ لو ما كانت مسجّلة */

@@ -1,0 +1,178 @@
+// 🚪 شوارع الأحياء «رايح جاي» — لتنبيه فتح الباب (قرار عامر ١٤ ديسمبر ٢٠٢٦).
+//
+// 👶 القصة: الراكب ينزل ويفتح الباب، وتجي سيارة من الجهة الثانية في نفس
+// الشارع. الجوال ما يشوف السيارات، بس يعرف «وقفنا الحين». فنحتاج نعرف: هل
+// مكان الوقفة **شارع حي رايح جاي**؟ هذا الملف يجهّز الجواب من الخريطة المفتوحة:
+//
+//   🧱 نقسم الأرض خلايا صغيرة (٠٫٠٠١ درجة ≈ ١١٠ م).
+//   ✅ الخلية «صالحة» بس لو فيها شارع حي (residential / living_street) باتجاهين
+//      طوله ≥ ٤٠ م، و**ما فيه** حولها (٣٠ م) أي:
+//        • شارع باتجاه واحد (oneway، دوّار…)
+//        • طريق رئيسي (motorway … tertiary ووصلاتها) — هذي مو شوارع أحياء
+//   ✋ أي شك = الخلية ما تطلع، والجوال ساكت.
+//
+// 📊 ودقة الخريطة لكل دولة (doorQuality.json):
+//   score = من كل أطوال شوارع الأحياء، كم منها **مو** باتجاه واحد.
+//   دولة فيها شوارع أحياء باتجاه واحد كثير (أوروبا مثلًا) = احتمال إن شارع
+//   باتجاه واحد مرسوم بلا وسم أكبر، فنطفّيها. الخادم يشغّل التنبيه بس لو ≥ ٠٫٩٩.
+//
+// ⚠️ هذا فحص للخريطة مع نفسها، مو مع الواقع: شارع باتجاه واحد مرسوم بلا وسم
+// oneway ما نقدر نكشفه — عشان كذا الشرط القُطري ٩٩٪.
+//
+// Data © OpenStreetMap contributors, ODbL.
+
+import { onewayOf } from "./sharedRoads.mjs";
+
+/** خلايا في الدرجة الواحدة: ١٠٠٠ = ٠٫٠٠١° ≈ ١١٠ م. */
+export const DOOR_CELLS_PER_DEG = 1000;
+/** شوارع الأحياء. */
+export const STREET_CLASSES = new Set(["residential", "living_street"]);
+/** الطرق الرئيسية ووصلاتها — قربها = مو شارع حي. */
+export const MAIN_CLASSES = new Set([
+  "motorway", "trunk", "primary", "secondary", "tertiary",
+  "motorway_link", "trunk_link", "primary_link", "secondary_link", "tertiary_link",
+]);
+/** تصنيفات دخلت الفلتر عشان هذا الملف فقط — roads.mjs يتجاهلها في باقي الطبقات. */
+export const DOOR_ONLY_CLASSES = new Set([
+  "residential", "living_street",
+  "motorway_link", "trunk_link", "primary_link", "secondary_link", "tertiary_link",
+]);
+
+export const BUFFER_M = 30; // هالة الشك حول الطريق الرئيسي / الشارع باتجاه واحد
+export const STEP_M = 10; // نقطة فحص كل ١٠ م على الخط
+export const MIN_STREET_M = 40; // أقل طول شارع حي باتجاهين في الخلية
+export const MIN_STREET_KM = 200; // أقل من كذا = العيّنة صغيرة، ما نحكم على الدولة
+export const ENABLE_SCORE = 0.99;
+
+const M_PER_DEG = 111_320;
+const LAT_OFF = 90_000;
+const LON_OFF = 200_000;
+const LON_SPAN = 400_000;
+
+/** رقم الخلية (عدد صحيح واحد) ← سريع في Map / Set. */
+export const cellKey = (latIdx, lonIdx) => (latIdx + LAT_OFF) * LON_SPAN + (lonIdx + LON_OFF);
+export const cellOf = (lat, lon) => [Math.floor(lat * DOOR_CELLS_PER_DEG), Math.floor(lon * DOOR_CELLS_PER_DEG)];
+const keyAt = (lat, lon) => {
+  const [a, b] = cellOf(lat, lon);
+  return cellKey(a, b);
+};
+export const decodeKey = (k) => [Math.floor(k / LON_SPAN) - LAT_OFF, (k % LON_SPAN) - LON_OFF];
+
+export function createDoorCells() {
+  return { street: new Map(), bad: new Set(), streetM: 0, onewayM: 0 };
+}
+
+const segLen = (a, b) => {
+  const kx = M_PER_DEG * Math.cos((((a.lat + b.lat) / 2) * Math.PI) / 180);
+  return Math.hypot((b.lat - a.lat) * M_PER_DEG, (b.lon - a.lon) * kx);
+};
+
+/** يمشي على الخط كل STEP_M ويعطي كل نقطة وطول القطعة اللي تمثّلها. */
+function walk(geometry, visit) {
+  let total = 0;
+  for (let i = 1; i < geometry.length; i++) {
+    const a = geometry[i - 1], b = geometry[i];
+    if (![a.lat, a.lon, b.lat, b.lon].every(Number.isFinite)) continue;
+    const len = segLen(a, b);
+    if (!(len > 0)) continue;
+    total += len;
+    const n = Math.max(1, Math.ceil(len / STEP_M));
+    for (let j = 0; j <= n; j++) {
+      const t = j / n;
+      visit(a.lat + (b.lat - a.lat) * t, a.lon + (b.lon - a.lon) * t, j === 0 ? 0 : len / n);
+    }
+  }
+  return total;
+}
+
+/** يعلّم الخلايا اللي حول النقطة (مربّع ±BUFFER_M) «فيها شك». */
+function markBad(bad, lat, lon) {
+  const dLat = BUFFER_M / M_PER_DEG;
+  const dLon = BUFFER_M / (M_PER_DEG * Math.max(0.01, Math.cos((lat * Math.PI) / 180)));
+  // الخلية (١١٠ م) أكبر من المربّع (٦٠ م): الزوايا الأربع تكفي تغطيه كله.
+  for (const sa of [-1, 1]) for (const so of [-1, 1]) bad.add(keyAt(lat + sa * dLat, lon + so * dLon));
+}
+
+/**
+ * طريق واحد من الخريطة. tags = وسومه، geometry = [{lat, lon}, …].
+ * طرق ما تهمنا (ممرات، طرق ترابية…) تُتجاهل.
+ */
+export function addDoorWay(acc, tags, geometry) {
+  if (!acc || !tags || !geometry || geometry.length < 2) return;
+  const hw = tags.highway;
+  if (tags.area === "yes") return;
+  if (MAIN_CLASSES.has(hw)) {
+    walk(geometry, (lat, lon) => markBad(acc.bad, lat, lon));
+    return;
+  }
+  if (!STREET_CLASSES.has(hw)) return;
+  if (onewayOf(tags) !== 0) {
+    acc.onewayM += walk(geometry, (lat, lon) => markBad(acc.bad, lat, lon));
+    return;
+  }
+  acc.streetM += walk(geometry, (lat, lon, w) => {
+    if (!w) return;
+    const k = keyAt(lat, lon);
+    acc.street.set(k, (acc.street.get(k) ?? 0) + w);
+  });
+}
+
+/** أرقام دقة الدولة. */
+export function doorQuality(acc) {
+  const totalM = acc.streetM + acc.onewayM;
+  const score = totalM > 0 ? Math.round((1 - acc.onewayM / totalM) * 10_000) / 10_000 : 0;
+  const enough = totalM >= MIN_STREET_KM * 1000;
+  return {
+    score,
+    enough,
+    enabled: enough && score >= ENABLE_SCORE,
+    streetKm: Math.round(totalM / 1000),
+    onewayKm: Math.round(acc.onewayM / 1000),
+  };
+}
+
+/** الخلايا الصالحة، صفوف مضغوطة [latIdx, lonIdxStart, count] مرتّبة. */
+export function doorRows(acc) {
+  const good = [];
+  for (const [k, m] of acc.street) if (m >= MIN_STREET_M && !acc.bad.has(k)) good.push(k);
+  good.sort((a, b) => a - b);
+  const rows = [];
+  for (const k of good) {
+    const [la, lo] = decodeKey(k);
+    const last = rows[rows.length - 1];
+    if (last && last[0] === la && last[1] + last[2] === lo) last[2]++;
+    else rows.push([la, lo, 1]);
+  }
+  return rows;
+}
+
+/** دقة الدولة من doorQuality.json — ٠ = مطفأة (أقل من ٩٩٪، أو عيّنة صغيرة، أو ملف خربان). */
+export function doorScoreOf(q) {
+  if (!q || q.enabled !== true || q.enough !== true) return 0;
+  const s = Number(q.score);
+  return Number.isFinite(s) && s >= ENABLE_SCORE && s <= 1 ? s : 0;
+}
+
+/**
+ * الصفوف ← ملف لكل مربّع درجة × درجة (نفس مفتاح المربّعات). صف يقطع حدّ
+ * المربّع ينقسم. يرجّع Map: "lat_lon" ← صفوف.
+ */
+export function splitByTile(rows) {
+  const out = new Map();
+  for (const [la, lo, n] of rows) {
+    const tLat = Math.floor(la / DOOR_CELLS_PER_DEG);
+    let start = lo;
+    let left = n;
+    while (left > 0) {
+      const tLon = Math.floor(start / DOOR_CELLS_PER_DEG);
+      const room = (tLon + 1) * DOOR_CELLS_PER_DEG - start;
+      const take = Math.min(left, room);
+      const key = `${tLat}_${tLon}`;
+      if (!out.has(key)) out.set(key, []);
+      out.get(key).push([la, start, take]);
+      start += take;
+      left -= take;
+    }
+  }
+  return out;
+}

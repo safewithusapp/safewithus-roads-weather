@@ -12,6 +12,8 @@ on:
     paths:
       - "scripts/lib/sharedRoads.mjs"
       - "scripts/sharedRoads.test.mjs"
+      - "scripts/lib/doorStreets.mjs"
+      - "scripts/doorStreets.test.mjs"
       - "scripts/roads.mjs"
       - "scripts/tiles.mjs"
       - ".github/workflows/shared-check.yml"
@@ -32,6 +34,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           node scripts/sharedRoads.test.mjs
+          node scripts/doorStreets.test.mjs
           node scripts/plan.test.mjs
           node scripts/guard.test.mjs
           node scripts/tiles.test.mjs
@@ -54,11 +57,18 @@ jobs:
           COUNTRY: ${{ matrix.cc }}
           NODE_OPTIONS: --max-old-space-size=12288
         run: |
-          node scripts/roads.mjs | grep -E "sharedRoads|STATUS|::notice|::error|📦" || true
+          node scripts/roads.mjs | grep -E "sharedRoads|doorStreets|STATUS|::notice|::error|📦" || true
           f="data/$(echo "$COUNTRY" | tr A-Z a-z)/sharedQuality.json"
           if [ -f "$f" ]; then
             echo "### 🛣️↔️ $COUNTRY" >> "$GITHUB_STEP_SUMMARY"
             echo '```json' >> "$GITHUB_STEP_SUMMARY"; cat "$f" >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
           else
             echo "::warning title=🛣️↔️ $COUNTRY::ما طلع ملف الدقة"
+          fi
+          d="data/$(echo "$COUNTRY" | tr A-Z a-z)/doorQuality.json"
+          if [ -f "$d" ]; then
+            echo "### 🚪 $COUNTRY — شوارع الأحياء رايح جاي" >> "$GITHUB_STEP_SUMMARY"
+            echo '```json' >> "$GITHUB_STEP_SUMMARY"; cat "$d" >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning title=🚪 $COUNTRY::ما طلع ملف دقة شوارع الأحياء"
           fi

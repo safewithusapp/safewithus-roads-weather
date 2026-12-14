@@ -21,6 +21,7 @@
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { sharedScoreOf } from "./lib/sharedRoads.mjs";
+import { doorScoreOf, splitByTile, DOOR_CELLS_PER_DEG } from "./lib/doorStreets.mjs";
 
 const CC = (process.env.COUNTRY ?? process.argv[2] ?? "").toUpperCase();
 if (!/^[A-Z]{2}$/.test(CC)) {
@@ -151,6 +152,26 @@ for (const [layer, [file, name, degName, degDefault]] of Object.entries(CELLS)) 
     // نصف الخلية + الهالة: الصف يلزم كل مربّع تغطيه الخلية.
     for (const k of keysAround(row[0], row[1], deg / 2 + HALO_DEG)) add(k, layer, row);
   }
+}
+
+// 🚪 شوارع الأحياء «رايح جاي» (roads.mjs → doorStreets.ts) — ملفات صغيرة لحالها في
+//    tiles/doors/<cc>/، الخادم يجيبها بس لما سيارة توقف بعد مشوار (مو مع كل سؤال).
+//    country.json دايم ينكتب: الخادم يعرف منه إن الدولة مطفأة بلا ما يدوّر.
+{
+  const q = existsSync(`${DIR}/doorQuality.json`) ? (() => { try { return JSON.parse(readFileSync(`${DIR}/doorQuality.json`, "utf8")); } catch { return null; } })() : null;
+  const doorScore = doorScoreOf(q);
+  const doorsOut = `tiles/doors/${CC.toLowerCase()}`;
+  rmSync(doorsOut, { recursive: true, force: true });
+  mkdirSync(doorsOut, { recursive: true });
+  const perDeg = num("doorStreets", "DOOR_CELLS_PER_DEG", DOOR_CELLS_PER_DEG);
+  const doorTiles = doorScore && perDeg === DOOR_CELLS_PER_DEG ? splitByTile(rows("doorStreets", "DOOR_CELLS", 3)) : new Map();
+  const madeAt = new Date().toISOString();
+  writeFileSync(`${doorsOut}/country.json`, JSON.stringify({ v: VERSION, cc: CC, n: DOOR_CELLS_PER_DEG, score: doorScore, enabled: doorScore > 0 && doorTiles.size > 0, made: madeAt }));
+  for (const [key, list] of doorTiles) {
+    const [la, lo] = key.split("_").map(Number);
+    writeFileSync(`${doorsOut}/${key}.json`, JSON.stringify({ v: VERSION, cc: CC, lat: la, lon: lo, n: DOOR_CELLS_PER_DEG, score: doorScore, rows: list }));
+  }
+  console.error(`🚪 ${CC}: ${doorScore ? `${doorTiles.size} مربّع شوارع أحياء` : "مطفأة (دقة الخريطة أقل من ٩٩٪ أو ما انمسحت بعد)"}`);
 }
 
 if (!tiles.size) {
