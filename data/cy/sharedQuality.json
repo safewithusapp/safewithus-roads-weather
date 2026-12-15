@@ -1,0 +1,15 @@
+{
+  "cc": "CY",
+  "score": 0.9746,
+  "agreement": 0.9746,
+  "pairRate": 0.9947,
+  "candidateKm": 2645,
+  "sharedKm": 1620,
+  "pairSamples": 2070,
+  "enough": true,
+  "enabled": false,
+  "candidateSamples": 26454,
+  "conflictSamples": 671,
+  "pairFound": 2059,
+  "sharedM": 1619700
+}

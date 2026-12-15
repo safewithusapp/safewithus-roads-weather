@@ -31,7 +31,7 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [35.8377, 14.4158, "dog"],
 ];
 
-// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 131
+// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 132
 export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [35.8146, 14.5239],
   [35.8181, 14.5303],
@@ -148,6 +148,7 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [36.0266, 14.2961],
   [36.0268, 14.2844],
   [36.0271, 14.2427],
+  [36.032, 14.2973],
   [36.0326, 14.268],
   [36.0362, 14.2603],
   [36.0364, 14.2425],
@@ -182,7 +183,7 @@ export const TUNNELS: ReadonlyArray<LatLon> = [
   [35.8908, 14.4822],
   [35.893, 14.4561],
   [35.8988, 14.4841],
-  [35.9006, 14.4741],
+  [35.9006, 14.474],
   [35.9009, 14.4857],
   [35.9121, 14.4864],
   [35.9888, 14.329],
@@ -190,9 +191,9 @@ export const TUNNELS: ReadonlyArray<LatLon> = [
   [36.0487, 14.2292],
 ];
 
-// 🌑 Unlit travel roads (lit=no), ~1 km apart — 1
+// 🌑 Unlit travel roads (lit=no), ~1 km apart — 0
 export const DARK_ROADS: ReadonlyArray<LatLon> = [
-  [35.8963, 14.4881],
+
 ];
 
 // 🟫 Unpaved main roads, ~1 km apart — 3
@@ -212,11 +213,14 @@ export const TOLL_BOOTHS: ReadonlyArray<LatLon> = [
 
 ];
 
-// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 23
+// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 34
 export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [35.8469, 14.488, 4.5],
   [35.8484, 14.4979, 2.3],
   [35.8494, 14.4911, 4.5],
+  [35.8525, 14.5299, 2.5],
+  [35.8532, 14.5323, 2.5],
+  [35.8579, 14.5368, 2.4],
   [35.8721, 14.5068, 3],
   [35.8725, 14.4988, 5.3],
   [35.8733, 14.4993, 5.3],
@@ -225,14 +229,22 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [35.8781, 14.4945, 5],
   [35.8795, 14.4842, 2.1],
   [35.8796, 14.4827, 2.1],
+  [35.8827, 14.4816, 4.5],
+  [35.8854, 14.4013, 2.4],
+  [35.8855, 14.4796, 5],
   [35.8863, 14.4798, 4.5],
+  [35.8898, 14.5012, 4.8],
   [35.8909, 14.4824, 4.5],
   [35.8944, 14.513, 4],
   [35.8947, 14.5122, 3],
+  [35.8996, 14.4835, 4.5],
   [35.9077, 14.5115, 5.3],
   [35.9172, 14.4889, 1.95],
+  [35.9224, 14.4863, 2.8],
   [35.9225, 14.4889, 2.2],
   [35.9234, 14.4874, 1.8],
+  [35.9247, 14.4527, 3.5],
+  [35.9485, 14.3976, 2.3],
   [35.9536, 14.4176, 2.7],
   [35.9539, 14.4185, 2.3],
   [36.0233, 14.2979, 4.6],
@@ -347,7 +359,7 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [35.9187, 14.4915],
 ];
 
-// 🔋 Electric-vehicle charging stations — 42
+// 🔋 Electric-vehicle charging stations — 43
 export const EV_CHARGERS: ReadonlyArray<LatLon> = [
   [35.8152, 14.5043],
   [35.8233, 14.529],
@@ -374,6 +386,7 @@ export const EV_CHARGERS: ReadonlyArray<LatLon> = [
   [35.8995, 14.5145],
   [35.8999, 14.5179],
   [35.903, 14.4818],
+  [35.9053, 14.4205],
   [35.9054, 14.4253],
   [35.9076, 14.499],
   [35.9077, 14.4991],
