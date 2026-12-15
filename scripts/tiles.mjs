@@ -22,6 +22,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { sharedScoreOf } from "./lib/sharedRoads.mjs";
 import { doorScoreOf, splitByTile, DOOR_CELLS_PER_DEG } from "./lib/doorStreets.mjs";
+import { decode } from "./lib/speedLines.mjs";
 
 const CC = (process.env.COUNTRY ?? process.argv[2] ?? "").toUpperCase();
 if (!/^[A-Z]{2}$/.test(CC)) {
@@ -145,6 +146,17 @@ for (const [layer, [file, name, width]] of Object.entries(LAYERS)) {
     for (const k of keysAround(row[0], row[1], HALO_DEG)) add(k, layer, row);
   }
 }
+// 🔢➖ خطوط لوحات السرعة (roads.mjs → speedLines.json): كل قطعة ≤ ٢ كم، فتروح
+//    للمربّع حسب أول نقطة فيها + الهالة (≈ ٩ كم) — والقطعة كلها داخل الهالة.
+{
+  const f = `${DIR}/speedLines.json`;
+  const list = existsSync(f) ? (() => { try { return JSON.parse(readFileSync(f, "utf8")).rows; } catch { return null; } })() : null;
+  for (const row of Array.isArray(list) ? list : []) {
+    if (!decode(row).length || !(row[0] >= 5 && row[0] <= 200)) continue;
+    points++;
+    for (const k of keysAround(row[1] / 1e5, row[2] / 1e5, HALO_DEG)) add(k, "limitLines", row);
+  }
+}
 for (const [layer, [file, name, degName, degDefault]] of Object.entries(CELLS)) {
   const deg = num(file, degName, degDefault);
   for (const row of rows(file, name, 3)) {
@@ -187,9 +199,11 @@ mkdirSync(OUT, { recursive: true });
 const made = new Date().toISOString();
 let bytes = 0;
 let thinned = 0;
+let linesDropped = 0;
 for (const [key, layers] of tiles) {
   const [la, lo] = key.split("_").map(Number);
   if (layers.limits) layers.limits = thinLimits(layers.limits, LIMIT_DEG);
+  const limitsBackup = layers.limits;
   let body = JSON.stringify({
     v: VERSION,
     cc: CC,
@@ -202,16 +216,29 @@ for (const [key, layers] of tiles) {
     ...(sharedScore ? { sharedScore } : {}),
     ...layers,
   });
+  const rebuild = () => JSON.stringify({
+    v: VERSION, cc: CC, lat: la, lon: lo, deg: TILE_DEG, made,
+    historyCellDeg: num("weatherHistory", "WEATHER_CELL_DEG", 0.5),
+    dustCellDeg: num("dustHistory", "DUST_CELL_DEG", 1),
+    ...(sharedScore ? { sharedScore } : {}),
+    ...layers,
+  });
   if (body.length > BIG_TILE_BYTES && layers.limits) {
     thinned++;
     layers.limits = thinLimits(layers.limits, LIMIT_DEG_WIDE);
-    body = JSON.stringify({
-      v: VERSION, cc: CC, lat: la, lon: lo, deg: TILE_DEG, made,
-      historyCellDeg: num("weatherHistory", "WEATHER_CELL_DEG", 0.5),
-      dustCellDeg: num("dustHistory", "DUST_CELL_DEG", 1),
-      ...(sharedScore ? { sharedScore } : {}),
-      ...layers,
-    });
+    body = rebuild();
+  }
+  // 🔢➖ لا زال ثقيل وعنده خطوط؟ الخطوط أدق من النقاط، فنشيل النقاط (الخادم يقرا الخطوط).
+  if (body.length > BIG_TILE_BYTES && layers.limitLines && layers.limits) {
+    delete layers.limits;
+    body = rebuild();
+  }
+  // وآخر حل: نشيل الخطوط ونرجع للنقاط المرقّقة — أخف شي.
+  if (body.length > BIG_TILE_BYTES && layers.limitLines) {
+    delete layers.limitLines;
+    linesDropped++;
+    if (!layers.limits && limitsBackup) layers.limits = thinLimits(limitsBackup, LIMIT_DEG_WIDE);
+    body = rebuild();
   }
   bytes += body.length;
   writeFileSync(`${OUT}/${key}.json`, body);
@@ -223,6 +250,7 @@ const biggest = readdirSync(OUT)
 console.error(
   `✅ ${CC}: ${tiles.size} مربّع · ${points.toLocaleString("en")} نقطة · ` +
   `${(bytes / 1e6).toFixed(1)} ميجا · أكبر مربّع ${(biggest / 1024).toFixed(0)} كيلو` +
-  (thinned ? ` · ${thinned} مربّع رُقّقت لوحاته أكثر` : ""),
+  (thinned ? ` · ${thinned} مربّع رُقّقت لوحاته أكثر` : "") +
+  (linesDropped ? ` · ${linesDropped} مربّع بلا خطوط سرعة (ثقيل)` : ""),
 );
 console.log("STATUS=DONE");
