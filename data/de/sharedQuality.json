@@ -2,14 +2,14 @@
   "cc": "DE",
   "score": 0.9766,
   "agreement": 0.9766,
-  "pairRate": 0.9941,
-  "candidateKm": 158708,
-  "sharedKm": 65776,
-  "pairSamples": 34034,
+  "pairRate": 0.994,
+  "candidateKm": 158725,
+  "sharedKm": 65789,
+  "pairSamples": 34036,
   "enough": true,
   "enabled": false,
-  "candidateSamples": 1587083,
-  "conflictSamples": 37156,
+  "candidateSamples": 1587253,
+  "conflictSamples": 37159,
   "pairFound": 33832,
-  "sharedM": 65775900
+  "sharedM": 65788800
 }
