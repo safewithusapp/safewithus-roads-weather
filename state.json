@@ -1,7 +1,7 @@
 {
   "done": {
     "GB:osm": "2026-12-14",
-    "SA:osm": "2026-12-14",
+    "SA:osm": "2026-12-15",
     "WORLD:dustgrid": "2026-11-28",
     "AE:osm": "2026-12-14",
     "GB:slopes": "2026-11-27",
@@ -510,7 +510,7 @@
     "BH:live": "2026-12-14T21:53:39.310Z",
     "OM:live": "2026-12-14T05:22:16.195Z",
     "WORLD:checker": "2026-12-15",
-    "WORLD:guard": "2026-12-15T05:05:01.133Z",
+    "WORLD:guard": "2026-12-15T05:15:37.435Z",
     "AE:tiles": "2026-12-14",
     "BH:tiles": "2026-12-14",
     "KW:tiles": "2026-12-14",
@@ -1037,7 +1037,12 @@
     "MP:slopes": "2026-12-14",
     "MP:weather": "2026-12-14"
   },
-  "fails": {},
+  "fails": {
+    "GB:osm": {
+      "count": 1,
+      "last": "2026-12-15"
+    }
+  },
   "ver": {
     "WORLD:dustgrid": 2,
     "AE:dust": 2,
@@ -1166,7 +1171,7 @@
     "ER:dust": 2,
     "KM:dust": 2,
     "GB:osm": 6,
-    "SA:osm": 6,
+    "SA:osm": 7,
     "AE:osm": 6,
     "IE:osm": 6,
     "FR:osm": 6,

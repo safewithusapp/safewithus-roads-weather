@@ -4,7 +4,7 @@
 // Data © OpenStreetMap contributors, ODbL — https://www.openstreetmap.org/copyright
 import type { LatLon } from '../geo';
 
-// 📸 Speed cameras [lat, lon, km/h limit or 0] — 291
+// 📸 Speed cameras [lat, lon, km/h limit or 0] — 293
 export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [17.2434, 42.9802, 0],
   [17.2991, 43.0716, 0],
@@ -131,6 +131,7 @@ export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [26.216, 50.1491, 120],
   [26.2165, 50.2518, 100],
   [26.2173, 50.1365, 0],
+  [26.219, 50.1154, 120],
   [26.2195, 50.215, 100],
   [26.2199, 50.2209, 100],
   [26.2202, 50.2369, 100],
@@ -138,6 +139,7 @@ export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [26.2499, 50.2028, 80],
   [26.25, 50.203, 80],
   [26.2634, 50.2046, 80],
+  [26.264, 50.0815, 120],
   [26.2664, 50.2132, 80],
   [26.2669, 50.08, 120],
   [26.2779, 50.0708, 120],
