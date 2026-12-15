@@ -23,6 +23,12 @@ for (const f of files) {
     }
   }
   for (const [la2, lo2, kmh] of t.limits ?? []) assert.ok(kmh > 0 && kmh <= 200, `حد غريب ${kmh}`);
+  // 🔢➖ خطوط السرعة: الرقم معقول وأول نقطة داخل المربّع أو هالته
+  for (const row of t.limitLines ?? []) {
+    assert.ok(row[0] >= 5 && row[0] <= 200, `حد غريب ${row[0]}`);
+    const [a, b] = [row[1] / 1e5, row[2] / 1e5];
+    assert.ok(a >= la - 0.0801 && a < la + 1.0801 && b >= lo - 0.0801 && b < lo + 1.0801, `خط بعيد في ${f}`);
+  }
 }
 // نقطة حقيقية من ملف المصدر لازم تكون داخل مربّعها
 const src = readFileSync("data/sa/travelRoads.ts", "utf8");

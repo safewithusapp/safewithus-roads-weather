@@ -38,6 +38,7 @@ const append = (to, items) => { for (const x of items) to.push(x); };
 import { PLACES, collectPlaces, emptyPlaces, placeFilters } from "./lib/places.mjs";
 import { noSignalRoads, coverageTitle } from "./lib/coverage.mjs"; // 📶 مناطق بلا شبكة
 import { roadWay, analyseShared, emptyStats, mergeStats, quality } from "./lib/sharedRoads.mjs"; // 🛣️↔️ الطرق المشتركة
+import { speedLineRows, coarsen, linesFile, MAX_FILE_BYTES } from "./lib/speedLines.mjs"; // 🔢➖ خطوط لوحات السرعة
 import { createDoorCells, addDoorWay, doorQuality, doorRows, DOOR_ONLY_CLASSES, DOOR_CELLS_PER_DEG } from "./lib/doorStreets.mjs"; // 🚪 شوارع الأحياء
 
 const LAYERS = [
@@ -414,6 +415,26 @@ ${rows.map((p) => `  [${p[0]}, ${p[1]}, ${p[2]}],`).join("\n")}
 `);
   console.log(`✅ speedLimits.ts: ${rows.length}`);
 }
+/** 🔢➖ خطوط لوحات السرعة (lib/speedLines.mjs) — ثقيلة؟ نبسّطها أكثر، وآخر حل نتركها (الخادم يرجع للنقاط). */
+function writeSpeedLines(rows) {
+  const seen = new Set();
+  let list = rows.filter((r) => { const k = r.join(","); if (seen.has(k)) return false; seen.add(k); return true; })
+    .sort((a, b) => a[1] - b[1] || a[2] - b[2]);
+  let body = linesFile(list, WHERE);
+  for (const tol of [20, 40]) {
+    if (body.length <= MAX_FILE_BYTES) break;
+    list = coarsen(list, tol);
+    body = linesFile(list, WHERE);
+    console.log(`🔢➖ speedLines: too big — simplified to ${tol} m`);
+  }
+  if (body.length > MAX_FILE_BYTES) {
+    rmSync(`${OUT}/speedLines.json`, { force: true });
+    console.warn(`⚠️ speedLines: still ${(body.length / 1e6).toFixed(0)} MB — skipped (server keeps the points)`);
+    return;
+  }
+  writeFileSync(`${OUT}/speedLines.json`, body);
+  console.log(`✅ speedLines.json: ${list.length} lines · ${(body.length / 1e6).toFixed(1)} MB`);
+}
 /** 🛣️↔️ الطرق المشتركة المؤكدة — [lat1, lon1, lat2, lon2] مقاطع ~٢٠٠ م + أرقام دقة الخريطة. */
 export function writeShared(segments, stats) {
   const q = quality(stats);
@@ -572,7 +593,7 @@ console.log(`📦 ${CC}: ${files.map((f) => `${f.id} (${Math.round(f.size / 1e6)
 
 
 const all = { schools: [], camels: [], bumps: [], rails: [], fords: [], travel: [], limitWays: [], junctions: [], wadis: [] };
-const results = { travelRoads: [], curves: [], limits: [], primaryRoads: [], primaryCurves: [] };
+const results = { travelRoads: [], curves: [], limits: [], limitLines: [], primaryRoads: [], primaryCurves: [] };
 const extras = { ...emptyExtras(), darkRoads: [], unpavedRoads: [] };
 const sharedOut = { segments: [], stats: emptyStats() }; // 🛣️↔️
 const door = createDoorCells(); // 🚪
@@ -599,6 +620,7 @@ for (let i = 0; i < files.length; i++) {
   append(results.primaryRoads, roadPoints(r.primary));
   append(results.primaryCurves, sharpCurves(r.primary));
   append(results.limits, speedLimitPoints(r.limitWays));
+  append(results.limitLines, speedLineRows(r.limitWays, parseMaxspeed)); // 🔢➖
   { const s = analyseShared(r.sharedWays); append(sharedOut.segments, s.segments); sharedOut.stats = mergeStats(sharedOut.stats, s.stats); }
   for (const k of ["schools", "camels", "bumps", "rails", "fords", "junctions", "wadis"]) append(all[k], r[k]);
   for (const k of ["cameras", "hazards", "crossings", "tunnels", "passes", "tolls", "lowClearance", "hospitals", "fuel", "restAreas"]) append(extras[k], r[k]);
@@ -665,6 +687,7 @@ if (STRICT && (layers["schools.ts"].length < 500 || travelRoads.length < 500)) {
 }
 for (const [f, c, t] of LAYERS) writePoints(f, c, t, layers[f]);
 writeLimits(limits);
+writeSpeedLines(results.limitLines);
 writeExtras(extras);
 writeShared(sharedOut.segments.sort((a, b) => a[0] - b[0] || a[1] - b[1]), sharedOut.stats);
 writeDoors(door);
