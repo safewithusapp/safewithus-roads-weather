@@ -59,7 +59,7 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
 
 ];
 
-// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 55
+// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 56
 export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [25.8464, 50.585],
   [25.9542, 50.5929],
@@ -76,6 +76,7 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [26.1406, 50.5808],
   [26.1435, 50.4964],
   [26.152, 50.5733],
+  [26.1574, 50.5363],
   [26.1616, 50.562],
   [26.1635, 50.4718],
   [26.1647, 50.6043],
@@ -152,7 +153,7 @@ export const TOLL_BOOTHS: ReadonlyArray<LatLon> = [
   [26.1727, 50.4608],
 ];
 
-// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 31
+// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 35
 export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [25.8828, 50.5774, 5.5],
   [26.0384, 50.5052, 5.5],
@@ -164,14 +165,17 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [26.0963, 50.6076, 2.05],
   [26.0982, 50.5114, 5.5],
   [26.1211, 50.5078, 5.5],
+  [26.1316, 50.6014, 5.5],
   [26.152, 50.5733, 5.5],
   [26.1616, 50.562, 5.5],
   [26.1628, 50.5607, 5.5],
   [26.1645, 50.5558, 5.5],
   [26.1842, 50.5011, 5.5],
   [26.1857, 50.5037, 5.5],
+  [26.1879, 50.5067, 5.5],
   [26.1988, 50.5906, 5.5],
   [26.2046, 50.5676, 5.5],
+  [26.2047, 50.5684, 5.5],
   [26.2175, 50.5212, 5.5],
   [26.2178, 50.5164, 5.5],
   [26.2189, 50.5129, 5.5],
@@ -183,6 +187,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [26.232, 50.584, 2.2],
   [26.2343, 50.5737, 2.2],
   [26.2357, 50.5724, 5.5],
+  [26.2468, 50.59, 5.5],
   [26.2685, 50.6269, 2.1],
   [26.2867, 50.6265, 2.2],
 ];
@@ -422,7 +427,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [26.266, 50.6282],
 ];
 
-// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 124
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 125
 export const ROADWORKS: ReadonlyArray<LatLon> = [
   [25.8053, 50.5631],
   [25.8053, 50.566],
@@ -544,6 +549,7 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [26.3084, 50.6479],
   [26.3102, 50.642],
   [26.3103, 50.6478],
+  [26.3114, 50.6379],
   [26.3164, 50.6341],
   [26.3187, 50.6252],
   [26.3191, 50.6466],
