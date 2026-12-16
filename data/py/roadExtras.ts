@@ -94,7 +94,7 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
 
 ];
 
-// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 359
+// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 360
 export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [-27.441, -55.8778],
   [-27.4395, -55.8801],
@@ -252,6 +252,7 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [-25.4228, -57.5633],
   [-25.4157, -57.5728],
   [-25.4131, -57.5738],
+  [-25.4105, -57.5481],
   [-25.4051, -57.5426],
   [-25.4047, -57.5427],
   [-25.4014, -57.2866],
@@ -826,7 +827,7 @@ export const DARK_ROADS: ReadonlyArray<LatLon> = [
   [-22.4669, -59.7238],
 ];
 
-// 🟫 Unpaved main roads, ~1 km apart — 12145
+// 🟫 Unpaved main roads, ~1 km apart — 12144
 export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [-27.6092, -56.6954],
   [-27.6062, -57.0167],
@@ -3947,7 +3948,6 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [-25.4076, -55.5],
   [-25.4073, -57.1202],
   [-25.4066, -55.8699],
-  [-25.4064, -57.5241],
   [-25.4057, -56.3999],
   [-25.4056, -56.4021],
   [-25.4054, -57.1501],
@@ -13029,7 +13029,7 @@ export const TOLL_BOOTHS: ReadonlyArray<LatLon> = [
   [-20.9146, -59.8336],
 ];
 
-// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 37
+// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 45
 export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [-27.4713, -55.7458, 5.1],
   [-27.4707, -55.746, 5.1],
@@ -13038,7 +13038,9 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [-27.4667, -55.7977, 5.2],
   [-27.4414, -55.851, 5.2],
   [-27.4338, -55.8867, 5.2],
+  [-27.4213, -55.8996, 5.2],
   [-27.4171, -55.8831, 5.2],
+  [-27.4127, -55.9017, 5.2],
   [-27.3874, -55.8885, 4.8],
   [-27.3867, -55.8875, 5.3],
   [-27.3857, -55.5907, 5.3],
@@ -13050,6 +13052,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [-27.3774, -55.5769, 5.3],
   [-27.3771, -55.8844, 5.2],
   [-27.3767, -55.5757, 5.1],
+  [-27.3644, -55.8584, 2],
   [-27.2609, -55.5316, 5.3],
   [-26.803, -55.0207, 4],
   [-26.4051, -54.6635, 1.5],
@@ -13061,11 +13064,16 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [-25.5093, -54.6072, 4],
   [-25.5072, -54.638, 5],
   [-25.5069, -54.6393, 5],
+  [-25.5058, -57.5633, 4],
+  [-25.5047, -57.5671, 4],
+  [-25.5031, -54.6502, 5],
   [-25.4827, -54.6185, 5],
   [-25.4794, -54.6211, 5],
   [-25.3788, -55.708, 3.7],
+  [-25.3576, -57.626, 5],
   [-25.3394, -57.585, 5.2],
   [-25.3029, -57.614, 5.4],
+  [-25.2936, -57.5502, 4.5],
   [-25.2773, -57.5456, 5],
   [-25.2747, -57.5452, 5],
 ];
@@ -15207,9 +15215,9 @@ export const SAND_AREAS: ReadonlyArray<LatLon> = [
   [-27.3466, -57.6557],
   [-27.3454, -57.7047],
   [-27.3437, -57.6395],
+  [-27.3416, -55.5895],
   [-27.3408, -55.9504],
   [-27.3406, -55.95],
-  [-27.3314, -55.5876],
   [-27.3295, -56.3319],
   [-27.2992, -57.9484],
   [-27.2991, -58.5717],
@@ -15425,7 +15433,7 @@ export const SAND_AREAS: ReadonlyArray<LatLon> = [
   [-20.4, -58.0611],
 ];
 
-// 🌉 Bridge entrances on main roads — 1106
+// 🌉 Bridge entrances on main roads — 1107
 export const BRIDGES: ReadonlyArray<LatLon> = [
   [-27.6283, -56.7573],
   [-27.5742, -56.6717],
@@ -16021,6 +16029,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [-25.3973, -57.5351],
   [-25.3959, -57.2159],
   [-25.3951, -57.2937],
+  [-25.3936, -57.5283],
   [-25.3915, -57.2754],
   [-25.3913, -56.9647],
   [-25.3908, -57.5464],
@@ -16535,7 +16544,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [-19.7981, -58.15],
 ];
 
-// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 117
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 119
 export const ROADWORKS: ReadonlyArray<LatLon> = [
   [-27.4192, -55.9323],
   [-27.4028, -55.9684],
@@ -16564,12 +16573,14 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [-26.0968, -55.9622],
   [-25.6342, -54.7034],
   [-25.6337, -54.7055],
+  [-25.622, -54.6851],
+  [-25.6212, -54.6846],
   [-25.6173, -54.7293],
   [-25.6166, -54.644],
   [-25.6162, -54.7329],
   [-25.6055, -54.6083],
   [-25.6041, -54.6071],
-  [-25.5999, -54.6039],
+  [-25.5999, -54.6038],
   [-25.5907, -54.7425],
   [-25.5866, -54.5631],
   [-25.585, -54.5645],
