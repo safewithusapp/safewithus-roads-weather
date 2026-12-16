@@ -39,7 +39,7 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [0.951, 34.2843, "flooding"],
 ];
 
-// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 105
+// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 106
 export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [-1.297, 29.9987],
   [-1.2505, 29.9859],
@@ -145,6 +145,7 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [2.5292, 34.6466],
   [2.5363, 31.887],
   [2.5371, 31.8816],
+  [2.7735, 32.2977],
   [3.4241, 32.0693],
 ];
 
@@ -5212,9 +5213,9 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [0.395, 30.6499],
   [0.3951, 31.7306],
   [0.3956, 30.836],
+  [0.3957, 32.4802],
   [0.3958, 33.9802],
   [0.3959, 31.46],
-  [0.396, 32.4817],
   [0.3964, 30.68],
   [0.3967, 30.6601],
   [0.3967, 31.2502],
@@ -6210,6 +6211,7 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [0.5901, 30.6569],
   [0.5901, 31.6485],
   [0.5901, 31.7308],
+  [0.5901, 31.8284],
   [0.5901, 32.0734],
   [0.5901, 32.5197],
   [0.5901, 32.7743],
@@ -6221,7 +6223,6 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [0.5903, 30.5285],
   [0.5903, 31.3266],
   [0.5903, 31.3938],
-  [0.5903, 31.8283],
   [0.5903, 33.1296],
   [0.5903, 33.3709],
   [0.5903, 33.8032],
@@ -7681,7 +7682,7 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [0.8118, 31.5288],
   [0.8127, 31.6201],
   [0.8128, 31.0801],
-  [0.8128, 32.4802],
+  [0.8129, 32.4802],
   [0.8129, 34.2064],
   [0.8132, 34.2425],
   [0.8133, 31.6554],
@@ -7798,10 +7799,10 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [0.8303, 30.4245],
   [0.8303, 30.5565],
   [0.8303, 31.5055],
-  [0.8303, 32.4998],
   [0.8303, 34.2002],
   [0.8303, 34.4262],
   [0.8304, 31.3323],
+  [0.8304, 32.4998],
   [0.8304, 34.2123],
   [0.8304, 34.2411],
   [0.8304, 34.2992],
@@ -7811,9 +7812,9 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [0.8311, 31.7884],
   [0.8311, 34.2594],
   [0.8311, 34.4393],
-  [0.8312, 32.5],
   [0.8313, 30.6062],
   [0.8313, 32.3503],
+  [0.8313, 32.5],
   [0.8313, 34.0135],
   [0.8317, 34.3004],
   [0.832, 31.0098],
@@ -9414,12 +9415,12 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [1.0758, 31.6713],
   [1.0759, 32.5206],
   [1.0762, 31.1784],
+  [1.0771, 34.1668],
   [1.0772, 34.0001],
   [1.078, 31.1901],
   [1.0787, 30.2901],
   [1.0787, 30.4595],
   [1.0793, 31.8998],
-  [1.0794, 34.1664],
   [1.0795, 31.1474],
   [1.08, 30.4582],
   [1.08, 30.6345],
@@ -18302,7 +18303,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [0.6149, 33.4773, 3],
 ];
 
-// 🏥 Hospitals (with an emergency department or not stated) — 2509
+// 🏥 Hospitals (with an emergency department or not stated) — 2507
 export const HOSPITALS: ReadonlyArray<LatLon> = [
   [-1.4585, 29.9323],
   [-1.4387, 29.9031],
@@ -19054,7 +19055,6 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [0.3002, 32.5952],
   [0.3009, 32.6491],
   [0.3009, 32.7785],
-  [0.3016, 32.5835],
   [0.3019, 30.0988],
   [0.3021, 31.8421],
   [0.3023, 32.6164],
@@ -20382,7 +20382,6 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [2.7673, 32.2528],
   [2.77, 32.2927],
   [2.7713, 32.3025],
-  [2.7745, 32.2991],
   [2.7746, 31.0378],
   [2.7746, 32.2149],
   [2.7755, 33.3045],
@@ -20815,7 +20814,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [3.8747, 34.0263],
 ];
 
-// ⛽ Fuel stations — 1270
+// ⛽ Fuel stations — 1268
 export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [-1.345, 29.7428],
   [-1.3376, 29.7384],
@@ -21047,8 +21046,6 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [0.0546, 32.4617],
   [0.0547, 32.4617],
   [0.0553, 32.4632],
-  [0.0555, 32.4662],
-  [0.0561, 32.4654],
   [0.0606, 32.4726],
   [0.0614, 32.1046],
   [0.0627, 32.106],
@@ -21641,7 +21638,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [0.4721, 32.6318],
   [0.4724, 34.0761],
   [0.4725, 32.7514],
-  [0.4727, 33.2551],
+  [0.4728, 33.2552],
   [0.4729, 34.0569],
   [0.473, 34.062],
   [0.4736, 32.6637],
