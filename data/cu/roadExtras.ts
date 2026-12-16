@@ -2497,23 +2497,26 @@ export const TOLL_BOOTHS: ReadonlyArray<LatLon> = [
   [23.1255, -81.342],
 ];
 
-// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 10
+// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 14
 export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [20.3534, -74.4999, 4],
   [20.9356, -76.9248, 4.5],
+  [21.7998, -80.0331, 4],
   [21.9496, -79.149, 4],
   [22.3225, -79.9689, 4.5],
   [22.3888, -80.1375, 4],
   [22.4015, -80.1615, 4],
   [23.0359, -82.5095, 4],
   [23.0417, -82.3641, 4],
+  [23.144, -82.3564, 2.5],
+  [23.1447, -82.3541, 2.5],
   [23.1452, -82.3555, 2.25],
   [23.1453, -82.2863, 4],
+  [23.1454, -82.3557, 2.5],
 ];
 
-// 🏥 Hospitals (with an emergency department or not stated) — 264
+// 🏥 Hospitals (with an emergency department or not stated) — 263
 export const HOSPITALS: ReadonlyArray<LatLon> = [
-  [19.9026, -75.0991],
   [19.9116, -77.3231],
   [19.9396, -75.1273],
   [20.0146, -75.8268],
@@ -3206,7 +3209,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [23.0221, -82.4026],
   [23.0332, -82.4731],
   [23.0336, -81.2011],
-  [23.0341, -82.3742],
+  [23.0343, -82.374],
   [23.0356, -81.5525],
   [23.0364, -81.547],
   [23.0368, -82.2384],
@@ -3469,12 +3472,13 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [23.191, -81.1758],
 ];
 
-// 🔋 Electric-vehicle charging stations — 5
+// 🔋 Electric-vehicle charging stations — 6
 export const EV_CHARGERS: ReadonlyArray<LatLon> = [
   [20.8984, -76.2573],
   [22.4047, -79.9692],
   [22.4078, -79.9698],
   [22.9897, -82.3829],
+  [23.1139, -82.4236],
   [23.128, -82.3787],
 ];
 
@@ -3486,12 +3490,13 @@ export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
   [23.0192, -82.7524],
 ];
 
-// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 151
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 152
 export const SAND_AREAS: ReadonlyArray<LatLon> = [
   [19.8754, -77.3201],
   [19.9028, -77.2623],
   [19.919, -76.8984],
   [19.9201, -76.9012],
+  [19.9325, -77.6798],
   [19.9611, -75.783],
   [19.9745, -75.8735],
   [20.0122, -75.8205],
