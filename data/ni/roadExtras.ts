@@ -3441,7 +3441,7 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [13.6537, -85.7862],
   [13.6537, -85.71],
   [13.6545, -85.694],
-  [13.6548, -85.8098],
+  [13.6548, -85.81],
   [13.6549, -85.6301],
   [13.6551, -85.6894],
   [13.6555, -86.2299],
@@ -4898,7 +4898,7 @@ export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
   [14.0763, -86.0276],
 ];
 
-// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 55
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 56
 export const SAND_AREAS: ReadonlyArray<LatLon> = [
   [11.2509, -85.8733],
   [11.4061, -86.0474],
@@ -4925,6 +4925,7 @@ export const SAND_AREAS: ReadonlyArray<LatLon> = [
   [12.4185, -83.2904],
   [12.4246, -86.8724],
   [12.4375, -83.4325],
+  [12.4639, -87.1131],
   [12.4683, -83.4281],
   [12.4698, -87.1879],
   [12.4938, -86.7311],
@@ -4957,7 +4958,7 @@ export const SAND_AREAS: ReadonlyArray<LatLon> = [
   [15.0057, -83.1257],
 ];
 
-// 🌉 Bridge entrances on main roads — 1168
+// 🌉 Bridge entrances on main roads — 1170
 export const BRIDGES: ReadonlyArray<LatLon> = [
   [11.0772, -85.2776],
   [11.087, -85.7081],
@@ -5217,8 +5218,10 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [12.0047, -85.1652],
   [12.0059, -86.5173],
   [12.01, -85.2407],
+  [12.0101, -84.6661],
   [12.0162, -83.8073],
   [12.0188, -86.2134],
+  [12.0211, -84.6444],
   [12.025, -86.5158],
   [12.0313, -85.2629],
   [12.0344, -84.9645],
@@ -5803,9 +5806,9 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [13.1672, -86.9197],
   [13.1679, -86.1728],
   [13.1682, -86.6098],
+  [13.1711, -84.9579],
   [13.1713, -86.0641],
   [13.1729, -86.17],
-  [13.173, -84.9573],
   [13.1739, -86.9238],
   [13.1752, -86.169],
   [13.1773, -86.6051],

@@ -1,0 +1,15 @@
+{
+  "cc": "NI",
+  "score": 0.986,
+  "agreement": 0.9955,
+  "pairRate": 0.986,
+  "candidateKm": 5153,
+  "sharedKm": 4660,
+  "pairSamples": 1573,
+  "enough": true,
+  "enabled": false,
+  "candidateSamples": 51532,
+  "conflictSamples": 232,
+  "pairFound": 1551,
+  "sharedM": 4659800
+}
