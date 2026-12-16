@@ -1,0 +1,15 @@
+{
+  "cc": "JP",
+  "score": 0.9942,
+  "agreement": 0.9945,
+  "pairRate": 0.9942,
+  "candidateKm": 183312,
+  "sharedKm": 128667,
+  "pairSamples": 59987,
+  "enough": true,
+  "enabled": true,
+  "candidateSamples": 1833120,
+  "conflictSamples": 10137,
+  "pairFound": 59640,
+  "sharedM": 128666500
+}
