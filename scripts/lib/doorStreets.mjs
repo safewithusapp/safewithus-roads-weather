@@ -59,8 +59,34 @@ const keyAt = (lat, lon) => {
 };
 export const decodeKey = (k) => [Math.floor(k / LON_SPAN) - LAT_OFF, (k % LON_SPAN) - LON_OFF];
 
+// 🧺 سلّة كبيرة: Map / Set في جافاسكربت تشيل ١٦٫٧ مليون عنصر بس (2^24)، والدول
+// الكبيرة (أمريكا، الهند، الصين) تعدّي هذا ← «RangeError: … maximum size exceeded»
+// والروبوت يطيح ٣ مرات (١٦ ديسمبر ٢٠٢٦). فنقسم الخلايا على ٦٤ سلّة صغيرة حسب رقمها.
+/** عدد السلال — ٦٤ × ١٦٫٧ مليون ≈ مليار خلية. */
+export const DOOR_SHARDS = 64;
+const shardOf = (k) => ((k % DOOR_SHARDS) + DOOR_SHARDS) % DOOR_SHARDS;
+
+/** نفس Map (get / set / has / size / for…of) لكن بلا سقف ١٦٫٧ مليون. */
+export class BigMap {
+  constructor() { this.parts = Array.from({ length: DOOR_SHARDS }, () => new Map()); }
+  get(k) { return this.parts[shardOf(k)].get(k); }
+  set(k, v) { this.parts[shardOf(k)].set(k, v); return this; }
+  has(k) { return this.parts[shardOf(k)].has(k); }
+  get size() { return this.parts.reduce((n, p) => n + p.size, 0); }
+  *[Symbol.iterator]() { for (const p of this.parts) yield* p; }
+}
+
+/** نفس Set (add / has / size / for…of) لكن بلا سقف ١٦٫٧ مليون. */
+export class BigSet {
+  constructor() { this.parts = Array.from({ length: DOOR_SHARDS }, () => new Set()); }
+  add(k) { this.parts[shardOf(k)].add(k); return this; }
+  has(k) { return this.parts[shardOf(k)].has(k); }
+  get size() { return this.parts.reduce((n, p) => n + p.size, 0); }
+  *[Symbol.iterator]() { for (const p of this.parts) yield* p; }
+}
+
 export function createDoorCells() {
-  return { street: new Map(), bad: new Set(), streetM: 0, onewayM: 0 };
+  return { street: new BigMap(), bad: new BigSet(), streetM: 0, onewayM: 0 };
 }
 
 const segLen = (a, b) => {
