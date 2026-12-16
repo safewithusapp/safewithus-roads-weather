@@ -829,7 +829,7 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [27.7612, 84.4743],
   [27.7651, 84.4706],
   [27.7672, 84.4697],
-  [27.986, 84.3037],
+  [27.9859, 84.3037],
   [27.9862, 84.2928],
   [28.0604, 81.6191],
   [28.0799, 81.6408],
@@ -2597,7 +2597,7 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [27.7343, 85.135],
   [27.7343, 85.1552],
   [27.7344, 85.1604],
-  [27.7353, 85.2288],
+  [27.7353, 85.2287],
   [27.7357, 83.8604],
   [27.7361, 83.8064],
   [27.7388, 85.1968],
@@ -6237,7 +6237,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [28.8927, 81.6941, 4],
 ];
 
-// 🏥 Hospitals (with an emergency department or not stated) — 1697
+// 🏥 Hospitals (with an emergency department or not stated) — 1698
 export const HOSPITALS: ReadonlyArray<LatLon> = [
   [26.4223, 87.2711],
   [26.4376, 87.2797],
@@ -6883,6 +6883,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [27.6822, 84.4363],
   [27.6825, 85.2737],
   [27.6826, 85.2737],
+  [27.6828, 85.2737],
   [27.683, 85.3116],
   [27.683, 85.3473],
   [27.6836, 84.4363],
