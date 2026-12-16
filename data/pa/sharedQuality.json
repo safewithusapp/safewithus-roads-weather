@@ -1,0 +1,15 @@
+{
+  "cc": "PA",
+  "score": 0.9938,
+  "agreement": 0.9938,
+  "pairRate": 0.9955,
+  "candidateKm": 2843,
+  "sharedKm": 2573,
+  "pairSamples": 4409,
+  "enough": true,
+  "enabled": true,
+  "candidateSamples": 28431,
+  "conflictSamples": 176,
+  "pairFound": 4389,
+  "sharedM": 2572700
+}

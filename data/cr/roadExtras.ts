@@ -681,7 +681,7 @@ export const TOLL_BOOTHS: ReadonlyArray<LatLon> = [
   [10.7402, -85.3424],
 ];
 
-// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 19
+// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 20
 export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [9.0154, -83.558, 1],
   [9.0173, -83.5552, 1],
@@ -700,11 +700,12 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [9.4982, -82.6132, 3.5],
   [9.9327, -84.0988, 5.1],
   [9.9328, -84.1013, 5.1],
+  [9.936, -84.2626, 4.5],
   [9.9383, -84.0421, 2.4],
-  [9.9417, -84.059, 5.2],
+  [9.9418, -84.0595, 5.2],
 ];
 
-// 🏥 Hospitals (with an emergency department or not stated) — 110
+// 🏥 Hospitals (with an emergency department or not stated) — 111
 export const HOSPITALS: ReadonlyArray<LatLon> = [
   [8.6317, -82.9376],
   [8.6436, -83.1703],
@@ -748,6 +749,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [9.9236, -84.0816],
   [9.9269, -84.0895],
   [9.9277, -84.0791],
+  [9.9289, -84.042],
   [9.9308, -84.0434],
   [9.9319, -84.0873],
   [9.933, -84.0863],
@@ -861,7 +863,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [9.3852, -83.7072],
   [9.4455, -84.1375],
   [9.446, -84.1658],
-  [9.4643, -84.1853],
+  [9.4643, -84.1852],
   [9.5205, -84.3278],
   [9.5209, -84.3328],
   [9.534, -84.4886],
@@ -1441,7 +1443,7 @@ export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
   [11.2078, -85.6128],
 ];
 
-// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 110
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 111
 export const SAND_AREAS: ReadonlyArray<LatLon> = [
   [8.5391, -83.2986],
   [8.5399, -83.3003],
@@ -1521,6 +1523,7 @@ export const SAND_AREAS: ReadonlyArray<LatLon> = [
   [9.9925, -83.0544],
   [10.0001, -84.1509],
   [10.0009, -84.2132],
+  [10.072, -84.1571],
   [10.0974, -84.4808],
   [10.1004, -84.4793],
   [10.2858, -85.8509],
@@ -1555,7 +1558,7 @@ export const SAND_AREAS: ReadonlyArray<LatLon> = [
   [11.0464, -85.7098],
 ];
 
-// 🌉 Bridge entrances on main roads — 961
+// 🌉 Bridge entrances on main roads — 962
 export const BRIDGES: ReadonlyArray<LatLon> = [
   [8.4012, -83.3376],
   [8.4332, -82.9665],
@@ -1677,7 +1680,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [9.537, -84.3859],
   [9.5716, -84.5313],
   [9.583, -84.4116],
-  [9.6096, -84.6162],
+  [9.6094, -84.6161],
   [9.6128, -82.8019],
   [9.6215, -82.8235],
   [9.6235, -84.6226],
@@ -1863,7 +1866,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [9.9141, -84.1057],
   [9.9145, -85.6268],
   [9.9149, -83.6919],
-  [9.9158, -84.0695],
+  [9.9152, -84.069],
   [9.9158, -84.0317],
   [9.9159, -84.0397],
   [9.9159, -83.0183],
@@ -2185,6 +2188,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [10.1072, -83.5326],
   [10.1084, -85.3891],
   [10.1095, -84.9193],
+  [10.1118, -84.8911],
   [10.1131, -84.2315],
   [10.1145, -84.1634],
   [10.1146, -84.2208],
@@ -2520,7 +2524,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [11.2024, -85.6179],
 ];
 
-// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 112
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 113
 export const ROADWORKS: ReadonlyArray<LatLon> = [
   [8.9796, -83.5226],
   [9.528, -84.5152],
@@ -2531,7 +2535,7 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [9.5369, -84.5097],
   [9.5376, -84.5111],
   [9.55, -83.8083],
-  [9.6237, -84.6364],
+  [9.6237, -84.6365],
   [9.6256, -84.6327],
   [9.6276, -84.6389],
   [9.6448, -84.6449],
@@ -2591,8 +2595,9 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [10.1036, -84.4549],
   [10.1056, -84.3717],
   [10.1084, -84.8848],
-  [10.1087, -84.8856],
-  [10.1116, -84.8911],
+  [10.1085, -84.8853],
+  [10.1104, -84.889],
+  [10.1111, -84.8901],
   [10.1384, -84.4485],
   [10.1443, -84.4507],
   [10.1455, -84.4548],
@@ -2636,7 +2641,7 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [10.6253, -85.4358],
 ];
 
-// 📶 Remote road stretches where the phone may lose coverage — away from towns, fuel/rest stops and from any of 879 mapped masts — 0
+// 📶 Remote road stretches where the phone may lose coverage — away from towns, fuel/rest stops and from any of 882 mapped masts — 0
 export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
 
 ];

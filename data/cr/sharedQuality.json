@@ -1,0 +1,15 @@
+{
+  "cc": "CR",
+  "score": 0.9896,
+  "agreement": 0.9921,
+  "pairRate": 0.9896,
+  "candidateKm": 4564,
+  "sharedKm": 3918,
+  "pairSamples": 2107,
+  "enough": true,
+  "enabled": false,
+  "candidateSamples": 45638,
+  "conflictSamples": 360,
+  "pairFound": 2085,
+  "sharedM": 3917700
+}
