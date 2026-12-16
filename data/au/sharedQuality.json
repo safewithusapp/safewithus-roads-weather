@@ -1,0 +1,15 @@
+{
+  "cc": "AU",
+  "score": 0.9916,
+  "agreement": 0.9916,
+  "pairRate": 0.9955,
+  "candidateKm": 166474,
+  "sharedKm": 151042,
+  "pairSamples": 63942,
+  "enough": true,
+  "enabled": true,
+  "candidateSamples": 1664735,
+  "conflictSamples": 14041,
+  "pairFound": 63656,
+  "sharedM": 151042400
+}
