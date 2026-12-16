@@ -1,0 +1,15 @@
+{
+  "cc": "DZ",
+  "score": 0.9849,
+  "agreement": 0.9887,
+  "pairRate": 0.9849,
+  "candidateKm": 57428,
+  "sharedKm": 54701,
+  "pairSamples": 28464,
+  "enough": true,
+  "enabled": false,
+  "candidateSamples": 574281,
+  "conflictSamples": 6491,
+  "pairFound": 28035,
+  "sharedM": 54701400
+}
