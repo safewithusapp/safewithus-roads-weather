@@ -1,0 +1,15 @@
+{
+  "cc": "AZ",
+  "score": 0.9857,
+  "agreement": 0.9857,
+  "pairRate": 0.9937,
+  "candidateKm": 7021,
+  "sharedKm": 6338,
+  "pairSamples": 5997,
+  "enough": true,
+  "enabled": false,
+  "candidateSamples": 70207,
+  "conflictSamples": 1007,
+  "pairFound": 5959,
+  "sharedM": 6338400
+}
