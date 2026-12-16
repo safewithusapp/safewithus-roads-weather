@@ -1,0 +1,15 @@
+{
+  "cc": "NZ",
+  "score": 0.9812,
+  "agreement": 0.9812,
+  "pairRate": 0.9937,
+  "candidateKm": 17639,
+  "sharedKm": 13261,
+  "pairSamples": 4924,
+  "enough": true,
+  "enabled": false,
+  "candidateSamples": 176391,
+  "conflictSamples": 3324,
+  "pairFound": 4893,
+  "sharedM": 13261200
+}
