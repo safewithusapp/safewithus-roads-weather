@@ -4866,7 +4866,7 @@ export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
   [-28.5897, 28.6807],
 ];
 
-// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 210
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 211
 export const SAND_AREAS: ReadonlyArray<LatLon> = [
   [-30.6168, 27.8022],
   [-30.5746, 27.7598],
@@ -4906,6 +4906,7 @@ export const SAND_AREAS: ReadonlyArray<LatLon> = [
   [-30.2304, 27.7302],
   [-30.2204, 27.8949],
   [-30.2186, 27.6883],
+  [-30.199, 27.4166],
   [-30.1845, 27.7668],
   [-30.1818, 27.7423],
   [-30.1715, 27.5551],
