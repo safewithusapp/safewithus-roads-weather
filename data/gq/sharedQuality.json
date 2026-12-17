@@ -1,0 +1,15 @@
+{
+  "cc": "GQ",
+  "score": 0.9842,
+  "agreement": 0.9918,
+  "pairRate": 0.9842,
+  "candidateKm": 2000,
+  "sharedKm": 1902,
+  "pairSamples": 698,
+  "enough": true,
+  "enabled": false,
+  "candidateSamples": 19996,
+  "conflictSamples": 163,
+  "pairFound": 687,
+  "sharedM": 1901800
+}
