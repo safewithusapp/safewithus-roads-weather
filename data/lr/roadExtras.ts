@@ -14,11 +14,12 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
 
 ];
 
-// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 5
+// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 6
 export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [4.3714, -7.7228],
   [6.2644, -10.7136],
   [6.2656, -10.7196],
+  [6.3217, -10.8114],
   [6.3228, -10.8023],
   [7.9967, -9.5767],
 ];
@@ -33,7 +34,7 @@ export const DARK_ROADS: ReadonlyArray<LatLon> = [
 
 ];
 
-// 🟫 Unpaved main roads, ~1 km apart — 5795
+// 🟫 Unpaved main roads, ~1 km apart — 5796
 export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [4.3615, -7.5832],
   [4.362, -7.5797],
@@ -2014,9 +2015,7 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [6.2724, -9.24],
   [6.2726, -9.9265],
   [6.2738, -10.3425],
-  [6.2745, -10.6877],
   [6.2747, -10.3395],
-  [6.2748, -10.6926],
   [6.2749, -8.9403],
   [6.2774, -8.5407],
   [6.28, -9.6789],
@@ -2105,10 +2104,13 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [6.3277, -9.4007],
   [6.3291, -9.4378],
   [6.3294, -8.2447],
+  [6.3299, -10.7904],
+  [6.33, -10.7901],
   [6.33, -9.6413],
   [6.33, -8.9429],
   [6.33, -8.9391],
   [6.33, -8.2441],
+  [6.3301, -10.7897],
   [6.3301, -9.4025],
   [6.3301, -9.0956],
   [6.3301, -8.1368],
@@ -6229,7 +6231,7 @@ export const SAND_AREAS: ReadonlyArray<LatLon> = [
   [8.4797, -10.221],
 ];
 
-// 🌉 Bridge entrances on main roads — 208
+// 🌉 Bridge entrances on main roads — 211
 export const BRIDGES: ReadonlyArray<LatLon> = [
   [4.3703, -7.7257],
   [4.4042, -7.6897],
@@ -6298,8 +6300,11 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [6.2503, -10.3485],
   [6.2522, -10.3011],
   [6.2662, -10.3413],
+  [6.2694, -10.7022],
   [6.2748, -10.3471],
   [6.2771, -10.3428],
+  [6.2803, -10.7148],
+  [6.2846, -10.7156],
   [6.2851, -10.3234],
   [6.2861, -10.3437],
   [6.2902, -10.3863],
