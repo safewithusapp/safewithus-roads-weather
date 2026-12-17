@@ -1,0 +1,15 @@
+{
+  "cc": "SZ",
+  "score": 0.996,
+  "agreement": 0.996,
+  "pairRate": 1,
+  "candidateKm": 1736,
+  "sharedKm": 1664,
+  "pairSamples": 113,
+  "enough": true,
+  "enabled": true,
+  "candidateSamples": 17363,
+  "conflictSamples": 70,
+  "pairFound": 113,
+  "sharedM": 1664000
+}
