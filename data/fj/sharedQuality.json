@@ -1,0 +1,15 @@
+{
+  "cc": "FJ",
+  "score": 0.9911,
+  "agreement": 0.9934,
+  "pairRate": 0.9911,
+  "candidateKm": 1329,
+  "sharedKm": 1190,
+  "pairSamples": 225,
+  "enough": true,
+  "enabled": true,
+  "candidateSamples": 13293,
+  "conflictSamples": 88,
+  "pairFound": 223,
+  "sharedM": 1190400
+}
