@@ -152,9 +152,10 @@ export const TOLL_BOOTHS: ReadonlyArray<LatLon> = [
   [18.4709, -66.7782],
 ];
 
-// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 17
+// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 18
 export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [17.9882, -66.2853, 2.13],
+  [18.0265, -67.1739, 4.1],
   [18.0297, -66.8442, 4.95],
   [18.0344, -66.7985, 4.67],
   [18.0345, -66.8296, 4.52],
