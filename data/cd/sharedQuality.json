@@ -1,0 +1,15 @@
+{
+  "cc": "CD",
+  "score": 0.9627,
+  "agreement": 0.9993,
+  "pairRate": 0.9627,
+  "candidateKm": 48871,
+  "sharedKm": 47341,
+  "pairSamples": 778,
+  "enough": true,
+  "enabled": false,
+  "candidateSamples": 488711,
+  "conflictSamples": 320,
+  "pairFound": 749,
+  "sharedM": 47341000
+}
