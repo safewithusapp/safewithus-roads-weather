@@ -4,18 +4,25 @@
 // Data © OpenStreetMap contributors, ODbL — https://www.openstreetmap.org/copyright
 import type { LatLon } from '../../../geo';
 
-// 📸 Speed cameras [lat, lon, km/h limit or 0] — 10
+// 📸 Speed cameras [lat, lon, km/h limit or 0] — 17
 export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [42.4395, 1.4768, 90],
   [42.445, 1.4817, 90],
   [42.4798, 1.4895, 70],
   [42.5072, 1.5375, 60],
-  [42.5218, 1.5594, 70],
-  [42.5232, 1.5615, 0],
+  [42.514, 1.5327, 40],
+  [42.5142, 1.5533, 60],
+  [42.5197, 1.5569, 70],
+  [42.5218, 1.5594, 60],
   [42.5254, 1.5206, 60],
+  [42.529, 1.5711, 70],
+  [42.537, 1.5893, 60],
+  [42.5458, 1.7304, 60],
   [42.548, 1.698, 60],
-  [42.5519, 1.5091, 0],
-  [42.5799, 1.6595, 0],
+  [42.5519, 1.5091, 50],
+  [42.5599, 1.6852, 50],
+  [42.5662, 1.5942, 60],
+  [42.5799, 1.6595, 60],
 ];
 
 // ⚠️ Signed hazards (OSM hazard=*: falling rocks, slippery, ice, flooding, curves …) [lat, lon, kind] — 1
@@ -189,14 +196,16 @@ export const TOLL_BOOTHS: ReadonlyArray<LatLon> = [
   [42.549, 1.697],
 ];
 
-// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 6
+// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 8
 export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [42.5067, 1.5231, 1.8],
   [42.5106, 1.5333, 4.4],
   [42.5468, 1.6995, 4.3],
   [42.5471, 1.7336, 4.3],
   [42.549, 1.6969, 4.3],
+  [42.549, 1.6973, 2],
   [42.5638, 1.5744, 2.5],
+  [42.5656, 1.5985, 3.2],
 ];
 
 // 🏥 Hospitals (with an emergency department or not stated) — 10
