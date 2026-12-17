@@ -133,7 +133,7 @@ export const DARK_ROADS: ReadonlyArray<LatLon> = [
 
 ];
 
-// 🟫 Unpaved main roads, ~1 km apart — 166
+// 🟫 Unpaved main roads, ~1 km apart — 165
 export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [-23.8552, -147.6211],
   [-23.8543, -147.6302],
@@ -272,7 +272,6 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [-8.91, -140.0954],
   [-8.9087, -140.1091],
   [-8.9081, -140.1101],
-  [-8.8586, -140.1438],
   [-8.8449, -140.097],
   [-8.8327, -140.0832],
   [-8.8293, -140.0842],
