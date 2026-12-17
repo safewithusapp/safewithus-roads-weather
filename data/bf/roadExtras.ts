@@ -15646,7 +15646,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [12.5162, -1.3763, 4.5],
 ];
 
-// 🏥 Hospitals (with an emergency department or not stated) — 705
+// 🏥 Hospitals (with an emergency department or not stated) — 706
 export const HOSPITALS: ReadonlyArray<LatLon> = [
   [9.8775, -2.9206],
   [10.2243, -3.3506],
@@ -16033,6 +16033,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [12.3777, -1.5473],
   [12.3787, -1.5],
   [12.3791, -2.1098],
+  [12.3797, -1.4525],
   [12.3822, -1.4872],
   [12.3825, -1.49],
   [12.3827, -1.758],
