@@ -50,7 +50,7 @@ export const DARK_ROADS: ReadonlyArray<LatLon> = [
 
 ];
 
-// 🟫 Unpaved main roads, ~1 km apart — 5618
+// 🟫 Unpaved main roads, ~1 km apart — 5615
 export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [14.026, 106.1542],
   [14.0279, 106.1486],
@@ -2541,15 +2541,12 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [17.992, 101.7402],
   [17.9929, 101.6954],
   [17.9942, 103.0108],
-  [17.9977, 102.9177],
-  [17.9985, 102.9202],
+  [17.9987, 102.9209],
   [17.9992, 103.0205],
   [18, 101.2086],
   [18, 101.7478],
   [18.0001, 101.4198],
   [18.0003, 101.6973],
-  [18.0005, 102.9091],
-  [18.0005, 102.9146],
   [18.0006, 102.9256],
   [18.0017, 103.0506],
   [18.0021, 101.2101],
@@ -5735,9 +5732,9 @@ export const TOLL_BOOTHS: ReadonlyArray<LatLon> = [
   [20.4591, 104.1739],
 ];
 
-// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 0
+// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 1
 export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
-
+  [17.9042, 102.6171, 2.7],
 ];
 
 // 🏥 Hospitals (with an emergency department or not stated) — 667
@@ -8242,7 +8239,7 @@ export const SAND_AREAS: ReadonlyArray<LatLon> = [
   [20.7099, 102.6739],
 ];
 
-// 🌉 Bridge entrances on main roads — 935
+// 🌉 Bridge entrances on main roads — 936
 export const BRIDGES: ReadonlyArray<LatLon> = [
   [13.9473, 106.0155],
   [13.9622, 106.0143],
@@ -9107,6 +9104,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [20.9674, 100.8465],
   [20.9963, 101.4244],
   [21.0147, 101.4087],
+  [21.0184, 100.9515],
   [21.0345, 101.4048],
   [21.035, 100.9917],
   [21.0425, 101.6499],
@@ -9181,7 +9179,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [22.4724, 101.9793],
 ];
 
-// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 30
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 29
 export const ROADWORKS: ReadonlyArray<LatLon> = [
   [14.8645, 105.8514],
   [14.8675, 105.8535],
@@ -9208,7 +9206,6 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [21.1771, 101.6701],
   [21.18, 101.677],
   [21.1822, 101.674],
-  [21.1916, 101.6841],
   [22.2744, 101.5344],
   [22.2835, 101.5452],
   [22.286, 101.546],
