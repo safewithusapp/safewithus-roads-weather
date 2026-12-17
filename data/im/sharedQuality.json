@@ -1,0 +1,15 @@
+{
+  "cc": "IM",
+  "score": 0,
+  "agreement": 0,
+  "pairRate": null,
+  "candidateKm": 0,
+  "sharedKm": 0,
+  "pairSamples": 0,
+  "enough": false,
+  "enabled": false,
+  "candidateSamples": 0,
+  "conflictSamples": 0,
+  "pairFound": 0,
+  "sharedM": 0
+}
