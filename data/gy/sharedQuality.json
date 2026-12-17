@@ -1,0 +1,15 @@
+{
+  "cc": "GY",
+  "score": 0.9922,
+  "agreement": 0.9955,
+  "pairRate": 0.9922,
+  "candidateKm": 1191,
+  "sharedKm": 1080,
+  "pairSamples": 128,
+  "enough": true,
+  "enabled": true,
+  "candidateSamples": 11907,
+  "conflictSamples": 53,
+  "pairFound": 127,
+  "sharedM": 1080400
+}

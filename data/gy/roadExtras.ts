@@ -1877,8 +1877,8 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [7.6895, -59.9699],
   [7.69, -59.967],
   [7.6905, -59.9547],
-  [7.6933, -59.9404],
-  [7.6933, -59.9395],
+  [7.6933, -59.9399],
+  [7.6934, -59.95],
   [7.6956, -59.9297],
   [7.699, -59.9196],
   [7.7002, -59.9174],
@@ -1914,16 +1914,18 @@ export const TOLL_BOOTHS: ReadonlyArray<LatLon> = [
   [6.7675, -58.1782],
 ];
 
-// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 9
+// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 11
 export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [5.845, -57.1547, 2.5],
   [5.8808, -57.1403, 4],
   [6.0149, -57.1657, 2.5],
   [6.6734, -57.9211, 2.7],
+  [6.7621, -58.1708, 2.5],
   [6.7649, -58.17, 2.5],
   [6.7681, -58.1776, 1.5],
   [6.7735, -58.2217, 3],
   [6.8064, -58.1109, 2.5],
+  [6.8069, -58.1132, 2.5],
   [6.807, -58.1131, 2.5],
 ];
 
