@@ -1,0 +1,15 @@
+{
+  "cc": "PW",
+  "score": 1,
+  "agreement": 1,
+  "pairRate": null,
+  "candidateKm": 110,
+  "sharedKm": 102,
+  "pairSamples": 0,
+  "enough": true,
+  "enabled": true,
+  "candidateSamples": 1101,
+  "conflictSamples": 0,
+  "pairFound": 0,
+  "sharedM": 101800
+}
