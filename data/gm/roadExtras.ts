@@ -862,9 +862,9 @@ export const TOLL_BOOTHS: ReadonlyArray<LatLon> = [
 
 ];
 
-// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 0
+// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 1
 export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
-
+  [13.144, -16.7666, 4.5],
 ];
 
 // 🏥 Hospitals (with an emergency department or not stated) — 61
