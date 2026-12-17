@@ -257,7 +257,7 @@ export const DARK_ROADS: ReadonlyArray<LatLon> = [
 
 ];
 
-// 🟫 Unpaved main roads, ~1 km apart — 2412
+// 🟫 Unpaved main roads, ~1 km apart — 2409
 export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [10.2749, 103.1494],
   [10.2801, 103.146],
@@ -1456,12 +1456,9 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [13.3612, 104.043],
   [13.3617, 104.11],
   [13.3625, 104.0501],
-  [13.3649, 103.8292],
   [13.3672, 103.0301],
-  [13.3673, 103.83],
   [13.37, 103.9947],
   [13.3701, 104.4687],
-  [13.3702, 103.8305],
   [13.3714, 104.0024],
   [13.3724, 102.4425],
   [13.3757, 105.8612],
@@ -2730,12 +2727,13 @@ export const TOLL_BOOTHS: ReadonlyArray<LatLon> = [
   [14.4421, 104.7317],
 ];
 
-// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 10
+// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 11
 export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [11.4599, 104.5105, 5.2],
   [11.4623, 104.5204, 5.2],
   [11.4792, 104.5965, 5.3],
   [11.5474, 104.8977, 5],
+  [11.5481, 104.8983, 5],
   [13.3542, 103.9169, 2.5],
   [13.3762, 103.9218, 2.5],
   [13.3956, 103.9267, 2.5],
@@ -4895,7 +4893,7 @@ export const SAND_AREAS: ReadonlyArray<LatLon> = [
   [13.951, 105.9118],
 ];
 
-// 🌉 Bridge entrances on main roads — 1436
+// 🌉 Bridge entrances on main roads — 1437
 export const BRIDGES: ReadonlyArray<LatLon> = [
   [10.4269, 104.4535],
   [10.4563, 104.4306],
@@ -5303,6 +5301,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [11.3225, 105.0608],
   [11.3235, 104.0832],
   [11.3236, 104.8569],
+  [11.325, 105.4404],
   [11.3267, 104.2965],
   [11.3272, 104.3251],
   [11.3281, 105.0568],
@@ -5335,7 +5334,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [11.3728, 104.3799],
   [11.373, 104.3805],
   [11.3735, 104.3857],
-  [11.378, 105.3895],
+  [11.3781, 105.3895],
   [11.3785, 104.8635],
   [11.3787, 105.0012],
   [11.3802, 104.4164],

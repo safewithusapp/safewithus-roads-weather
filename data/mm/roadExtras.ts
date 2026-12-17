@@ -7602,12 +7602,15 @@ export const TOLL_BOOTHS: ReadonlyArray<LatLon> = [
   [24.0697, 97.9905],
 ];
 
-// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 0
+// 🚚 Low clearance under 6 m (bridges, tunnels) [lat, lon, metres] — 4
 export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
-
+  [15.3264, 97.7725, 4.83],
+  [16.8289, 96.1564, 2],
+  [16.8949, 96.1184, 5],
+  [21.979, 96.118, 5],
 ];
 
-// 🏥 Hospitals (with an emergency department or not stated) — 2524
+// 🏥 Hospitals (with an emergency department or not stated) — 2526
 export const HOSPITALS: ReadonlyArray<LatLon> = [
   [9.9796, 98.5501],
   [9.9935, 98.5481],
@@ -7963,6 +7966,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [16.7563, 97.5011],
   [16.7564, 97.5012],
   [16.7583, 96.1554],
+  [16.7584, 96.155],
   [16.7584, 96.1557],
   [16.7592, 96.2527],
   [16.7596, 96.2525],
@@ -8061,6 +8065,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [16.8283, 96.2785],
   [16.83, 97.6157],
   [16.83, 97.6159],
+  [16.8305, 96.1689],
   [16.8325, 96.1794],
   [16.8328, 96.1924],
   [16.8331, 96.1307],
