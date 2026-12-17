@@ -75,7 +75,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [7.4497, 151.8503],
 ];
 
-// ⛽ Fuel stations — 11
+// ⛽ Fuel stations — 12
 export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [5.3406, 163.0191],
   [5.3685, 162.9953],
@@ -88,6 +88,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [7.4473, 151.8418],
   [7.4475, 151.8417],
   [7.4483, 151.8419],
+  [9.5564, 138.1617],
 ];
 
 // 🅿️ Rest areas and motorway services — 0
