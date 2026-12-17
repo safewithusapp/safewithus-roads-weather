@@ -9,9 +9,9 @@ export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
 
 ];
 
-// ⚠️ Signed hazards (OSM hazard=*: falling rocks, slippery, ice, flooding, curves …) [lat, lon, kind] — 0
+// ⚠️ Signed hazards (OSM hazard=*: falling rocks, slippery, ice, flooding, curves …) [lat, lon, kind] — 1
 export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
-
+  [-22.2782, 166.4422, "pathworks"],
 ];
 
 // 🚶 Pedestrian crossings on motorway / trunk / primary roads — 118
