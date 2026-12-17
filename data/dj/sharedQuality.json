@@ -1,0 +1,15 @@
+{
+  "cc": "DJ",
+  "score": 0.9683,
+  "agreement": 0.9958,
+  "pairRate": 0.9683,
+  "candidateKm": 880,
+  "sharedKm": 839,
+  "pairSamples": 63,
+  "enough": true,
+  "enabled": false,
+  "candidateSamples": 8798,
+  "conflictSamples": 37,
+  "pairFound": 61,
+  "sharedM": 838600
+}
