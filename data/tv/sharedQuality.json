@@ -1,0 +1,15 @@
+{
+  "cc": "TV",
+  "score": 1,
+  "agreement": 1,
+  "pairRate": null,
+  "candidateKm": 11,
+  "sharedKm": 11,
+  "pairSamples": 0,
+  "enough": false,
+  "enabled": false,
+  "candidateSamples": 112,
+  "conflictSamples": 0,
+  "pairFound": 0,
+  "sharedM": 10500
+}

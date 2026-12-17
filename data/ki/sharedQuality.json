@@ -1,0 +1,15 @@
+{
+  "cc": "KI",
+  "score": 0.9972,
+  "agreement": 0.9972,
+  "pairRate": null,
+  "candidateKm": 106,
+  "sharedKm": 100,
+  "pairSamples": 0,
+  "enough": true,
+  "enabled": true,
+  "candidateSamples": 1062,
+  "conflictSamples": 3,
+  "pairFound": 0,
+  "sharedM": 100300
+}
