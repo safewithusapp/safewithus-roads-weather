@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import {
   addDoorWay, cellKey, cellOf, createDoorCells, decodeKey, doorQuality, doorRows, doorScoreOf, splitByTile,
-  DOOR_ONLY_CLASSES, MIN_STREET_KM,
+  BigMap, BigSet, DOOR_ONLY_CLASSES, DOOR_SHARDS, MIN_STREET_KM,
 } from "./lib/doorStreets.mjs";
 
 // خط مستقيم شرقًا: طول تقريبي بالمتر من (lat, lon)
@@ -126,4 +126,38 @@ for (const hw of ["primary", "secondary", "tertiary", "trunk", "motorway", "prim
 for (const hw of ["motorway", "trunk", "primary", "secondary", "tertiary"]) assert.equal(DOOR_ONLY_CLASSES.has(hw), false);
 assert.ok(DOOR_ONLY_CLASSES.has("residential") && DOOR_ONLY_CLASSES.has("living_street"));
 
-console.log("✅ doorStreets: 10 groups passed");
+// ── 11. الدول الكبيرة ما تطيح (أمريكا / الهند / الصين، ١٦ ديسمبر ٢٠٢٦) ─────
+// Map / Set العادية تطيح بعد 2^24 عنصر («maximum size exceeded»). السلّة الكبيرة
+// تقسمها ٦٤ قسم: نتأكد إنها تشتغل زي Map / Set، وإن الخلايا تتوزّع بالتساوي.
+{
+  const LIMIT = 2 ** 24;
+  assert.ok(DOOR_SHARDS * LIMIT >= 500_000_000, "السعة لازم تكفي أكبر دولة");
+  const acc = createDoorCells();
+  assert.ok(acc.street instanceof BigMap && acc.bad instanceof BigSet);
+  // مربّع درجة × درجة كامل (مليون خلية) — ولا قسم يشيل أكثر من نصيبه
+  const s = new BigSet();
+  for (let a = 0; a < 1000; a++) for (let b = 0; b < 1000; b++) s.add(cellKey(38000 + a, -97000 + b));
+  assert.equal(s.size, 1_000_000);
+  const fair = 1_000_000 / DOOR_SHARDS;
+  for (const p of s.parts) assert.ok(p.size <= fair * 1.1, `قسم فيه ${p.size}`);
+  // نفس الجواب مع Map العادية (سالب وموجب)
+  const plain = { street: new Map(), bad: new Set(), streetM: 0, onewayM: 0 };
+  for (const [la, lo] of [[24710, 46998], [24710, 46999], [-33866, -1], [-33866, 0], [40712, -74006]]) {
+    for (const x of [plain, acc]) x.street.set(cellKey(la, lo), 100);
+  }
+  for (const x of [plain, acc]) x.bad.add(cellKey(40712, -74006));
+  assert.equal(acc.street.size, 5);
+  assert.equal(acc.street.get(cellKey(-33866, -1)), 100);
+  assert.ok(acc.bad.has(cellKey(40712, -74006)) && !acc.bad.has(cellKey(24710, 46998)));
+  assert.deepEqual(doorRows(acc), doorRows(plain));
+  // طريق حقيقي يمر بنفس الطريقة
+  const w1 = createDoorCells(), w2 = { street: new Map(), bad: new Set(), streetM: 0, onewayM: 0 };
+  for (const w of [w1, w2]) {
+    addDoorWay(w, { highway: "residential" }, east(24.7105, 46.6705, 900));
+    addDoorWay(w, { highway: "primary" }, north(24.7, 46.675, 900));
+  }
+  assert.deepEqual(doorRows(w1), doorRows(w2));
+  assert.equal(w1.streetM, w2.streetM);
+}
+
+console.log("✅ doorStreets: 11 groups passed");
