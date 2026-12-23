@@ -152,7 +152,7 @@ for (const [layer, [file, name, width]] of Object.entries(LAYERS)) {
   const f = `${DIR}/speedLines.json`;
   const list = existsSync(f) ? (() => { try { return JSON.parse(readFileSync(f, "utf8")).rows; } catch { return null; } })() : null;
   for (const row of Array.isArray(list) ? list : []) {
-    if (!decode(row).length || !(row[0] >= 5 && row[0] <= 200)) continue;
+    if (!decode(row).length || !(row[0] === 0 || (row[0] >= 5 && row[0] <= 200))) continue; // 0 = بلا رقم
     points++;
     for (const k of keysAround(row[1] / 1e5, row[2] / 1e5, HALO_DEG)) add(k, "limitLines", row);
   }
@@ -200,6 +200,7 @@ const made = new Date().toISOString();
 let bytes = 0;
 let thinned = 0;
 let linesDropped = 0;
+let plainDropped = 0;
 for (const [key, layers] of tiles) {
   const [la, lo] = key.split("_").map(Number);
   if (layers.limits) layers.limits = thinLimits(layers.limits, LIMIT_DEG);
@@ -228,7 +229,14 @@ for (const [key, layers] of tiles) {
     layers.limits = thinLimits(layers.limits, LIMIT_DEG_WIDE);
     body = rebuild();
   }
-  // 🔢➖ لا زال ثقيل وعنده خطوط؟ الخطوط أدق من النقاط، فنشيل النقاط (الخادم يقرا الخطوط).
+  // 🔢➖ لا زال ثقيل؟ أول شي نشيل الطرق اللي بلا رقم.
+  if (body.length > BIG_TILE_BYTES && layers.limitLines?.some((r) => !r[0])) {
+    layers.limitLines = layers.limitLines.filter((r) => r[0]);
+    if (!layers.limitLines.length) delete layers.limitLines;
+    plainDropped++;
+    body = rebuild();
+  }
+  // لا زال ثقيل وعنده خطوط؟ الخطوط أدق من النقاط، فنشيل النقاط (الخادم يقرا الخطوط).
   if (body.length > BIG_TILE_BYTES && layers.limitLines && layers.limits) {
     delete layers.limits;
     body = rebuild();
@@ -251,6 +259,7 @@ console.error(
   `✅ ${CC}: ${tiles.size} مربّع · ${points.toLocaleString("en")} نقطة · ` +
   `${(bytes / 1e6).toFixed(1)} ميجا · أكبر مربّع ${(biggest / 1024).toFixed(0)} كيلو` +
   (thinned ? ` · ${thinned} مربّع رُقّقت لوحاته أكثر` : "") +
+  (plainDropped ? ` · ${plainDropped} مربّع بلا طرق «بلا رقم» (ثقيل)` : "") +
   (linesDropped ? ` · ${linesDropped} مربّع بلا خطوط سرعة (ثقيل)` : ""),
 );
 console.log("STATUS=DONE");
