@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { partFiles, partName, splitLines, writeParts, PART_BYTES } from "./lib/parts.mjs";
+import { partFiles, partName, splitLines, writeParts, writePartsFrom, PART_BYTES } from "./lib/parts.mjs";
 
 const dir = mkdtempSync(join(tmpdir(), "parts-"));
 const read = (f) => {
@@ -70,7 +70,34 @@ try {
   const line = "  [31.12345, 121.12345, 31.12456, 121.12456],";
   const perPart = Math.floor(PART_BYTES / (line.length + 1));
   assert.ok(Math.ceil(4_119_136 / perPart) >= 2);
+
+  // ── 9. الكتابة بالتدريج (writePartsFrom) تطابق writeParts بالبايت ────────
+  const emitFrom = (arr) => (emit) => { for (const l of arr) emit(l); };
+  for (const [label, arr, max] of [
+    ["empty", [], 500],
+    ["single", small, PART_BYTES],
+    ["multi", big, MAX],
+    ["shrink", big.slice(0, 10), MAX],
+  ]) {
+    const n1 = writeParts(dir, `ref-${label}`, head, arr, max);
+    const n2 = writePartsFrom(dir, `str-${label}`, head, emitFrom(arr), max);
+    assert.equal(n2, n1, `${label}: part count`);
+    const f1 = partFiles(dir, `ref-${label}`);
+    const f2 = partFiles(dir, `str-${label}`);
+    assert.equal(f2.length, f1.length, `${label}: file count`);
+    for (let i = 0; i < f1.length; i++) {
+      assert.equal(readFileSync(f2[i], "utf8"), readFileSync(f1[i], "utf8"), `${label}: part ${i + 1}`);
+    }
+  }
+  // تقليص أجزاء قديمة زايدة في الكتابة بالتدريج
+  const sn1 = writePartsFrom(dir, "shrink-s", head, emitFrom(big), MAX);
+  assert.ok(sn1 > 1);
+  assert.equal(writePartsFrom(dir, "shrink-s", head, emitFrom(big.slice(0, 5)), MAX), 1);
+  const sf = partFiles(dir, "shrink-s");
+  assert.equal(sf.length, sn1);
+  assert.equal(read(sf[0]).length, 5);
+  for (const f of sf.slice(1)) assert.deepEqual(read(f), []);
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }
-console.log("✅ parts: 8 groups passed");
+console.log("✅ parts: 9 groups passed");

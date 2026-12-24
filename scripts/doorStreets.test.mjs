@@ -160,4 +160,55 @@ assert.ok(DOOR_ONLY_CLASSES.has("residential") && DOOR_ONLY_CLASSES.has("living_
   assert.equal(w1.streetM, w2.streetM);
 }
 
-console.log("✅ doorStreets: 11 groups passed");
+// ── 12. كتابة الملف تحت ذاكرة ضيّقة (أمريكا كانت تطيح بـ OOM في آخر خطوة) ──
+// نختبر writeDoors نفسه بحد ذاكرة 128 MB على 600 ألف خلية (450 ألف صف منفصل):
+// قبل الإصلاح تنسخ البيانات أكثر من مرة وتطيح بـ «JavaScript heap out of memory»،
+// وبعد الإصلاح تنكتب بالتدريج وتفرّغ كل سلّة بعد قراءتها وبنفس الناتج بالبايت.
+{
+  const { spawnSync } = await import("node:child_process");
+  const { mkdtempSync, mkdirSync, rmSync, writeFileSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join, resolve } = await import("node:path");
+  const dir = mkdtempSync(join(tmpdir(), "door-oom-"));
+  try {
+    mkdirSync(join(dir, "data/zz"), { recursive: true });
+    writeFileSync(join(dir, "plan.json"), "{}");
+    const roadsUrl = `file://${resolve("scripts/roads.mjs")}`;
+    const doorUrl = `file://${resolve("scripts/lib/doorStreets.mjs")}`;
+    const code = `
+      import assert from "node:assert/strict";
+      import { readFileSync } from "node:fs";
+      import { createDoorCells, cellKey, DOOR_CELLS_PER_DEG } from ${JSON.stringify(doorUrl)};
+      import { writeDoors } from ${JSON.stringify(roadsUrl)};
+      const acc = createDoorCells();
+      acc.streetM = 1_000_000;
+      for (let i = 0; i < 600_000; i++) {
+        const la = 35000 + Math.floor(i / 1000);
+        const lo = -100000 + (i % 1000) * 2;
+        const k = cellKey(la, lo);
+        acc.street.set(k, 100);
+        if (i % 4 === 0) acc.bad.add(k);
+      }
+      writeDoors(acc);
+      const q = JSON.parse(readFileSync("data/zz/doorQuality.json", "utf8"));
+      assert.equal(q.rows, 450_000);
+      assert.equal(q.enabled, true);
+      const text = readFileSync("data/zz/doorStreets.ts", "utf8");
+      assert.ok(text.includes("// 450000 rows."), "header row count");
+      assert.ok(text.includes("export const DOOR_CELLS_PER_DEG = " + DOOR_CELLS_PER_DEG + ";"));
+      assert.ok(text.includes("\\n  [35000, -99998, 1],\\n"), "first surviving row");
+      assert.ok(text.includes("\\n  [35599, -98002, 1],\\n];\\n"), "last surviving row");
+      assert.equal((text.match(/^  \\[/gm) ?? []).length, 450_000);
+      assert.equal(acc.street.size, 0, "street shards cleared after writing");
+      assert.equal(acc.bad.size, 0, "bad shards cleared after writing");
+    `;
+    const r = spawnSync(process.execPath, ["--max-old-space-size=128", "--input-type=module", "-e", code], {
+      cwd: dir, env: { ...process.env, COUNTRY: "ZZ" }, encoding: "utf8",
+    });
+    assert.equal(r.status, 0, `writeDoors failed under 128 MB cap (signal=${r.signal}):\n${r.stderr}\n${r.stdout}`);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+console.log("✅ doorStreets: 12 groups passed");
