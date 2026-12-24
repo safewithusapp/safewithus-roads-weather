@@ -39,7 +39,7 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [35.2207, 33.1477, "dangerous_curves"],
 ];
 
-// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 368
+// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 369
 export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [34.6467, 33.0014],
   [34.6511, 32.999],
@@ -391,6 +391,7 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [35.3309, 33.2753],
   [35.3311, 33.2745],
   [35.3317, 33.3386],
+  [35.3318, 33.3404],
   [35.3322, 33.3196],
   [35.3327, 33.3143],
   [35.3327, 33.3349],
@@ -2114,7 +2115,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [35.0715, 33.2687],
   [35.075, 32.8833],
   [35.0765, 33.3211],
-  [35.0777, 33.239],
+  [35.0777, 33.2392],
   [35.0823, 33.3772],
   [35.0836, 33.4054],
   [35.0844, 32.9531],
@@ -2238,7 +2239,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [35.328, 33.3],
 ];
 
-// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 427
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 425
 export const ROADWORKS: ReadonlyArray<LatLon> = [
   [34.6436, 32.9707],
   [34.6439, 32.9691],
@@ -2366,14 +2367,12 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [35.0592, 33.3757],
   [35.0608, 33.372],
   [35.0658, 33.9669],
-  [35.0668, 33.2133],
+  [35.067, 33.2134],
   [35.0682, 33.2247],
-  [35.0688, 33.2193],
   [35.0692, 33.2278],
   [35.0706, 33.2271],
   [35.0739, 33.3744],
-  [35.0746, 33.2353],
-  [35.0773, 33.2376],
+  [35.0772, 33.2383],
   [35.0793, 33.2407],
   [35.0804, 33.2419],
   [35.0804, 33.2869],
