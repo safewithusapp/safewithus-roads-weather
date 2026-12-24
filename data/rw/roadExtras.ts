@@ -4592,7 +4592,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
 
 ];
 
-// 🏥 Hospitals (with an emergency department or not stated) — 745
+// 🏥 Hospitals (with an emergency department or not stated) — 741
 export const HOSPITALS: ReadonlyArray<LatLon> = [
   [-2.8219, 29.584],
   [-2.8092, 29.4798],
@@ -4941,7 +4941,6 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [-1.9746, 29.8003],
   [-1.9744, 30.0794],
   [-1.9743, 29.8],
-  [-1.9738, 30.086],
   [-1.9733, 30.0548],
   [-1.9728, 30.1609],
   [-1.9722, 29.7381],
@@ -4993,12 +4992,12 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [-1.9589, 30.1086],
   [-1.9585, 30.2459],
   [-1.9584, 30.1073],
-  [-1.9583, 30.1061],
+  [-1.9581, 30.1058],
   [-1.9579, 30.1653],
   [-1.9572, 30.1191],
   [-1.956, 30.0604],
   [-1.9546, 30.1688],
-  [-1.9527, 30.0596],
+  [-1.9532, 30.0575],
   [-1.9522, 30.092],
   [-1.9517, 30.5194],
   [-1.9515, 30.1098],
@@ -5010,7 +5009,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [-1.9499, 30.1247],
   [-1.9498, 30.1271],
   [-1.9495, 30.0597],
-  [-1.9492, 30.1054],
+  [-1.9493, 30.1054],
   [-1.9491, 30.1237],
   [-1.949, 30.1044],
   [-1.9488, 30.1256],
@@ -5035,10 +5034,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [-1.9403, 30.0618],
   [-1.9398, 30.1293],
   [-1.9382, 29.9093],
-  [-1.9376, 30.1016],
-  [-1.9369, 30.0578],
   [-1.9366, 30.0583],
-  [-1.9364, 30.0583],
   [-1.936, 30.1455],
   [-1.9359, 30.0543],
   [-1.935, 29.6251],
@@ -5537,13 +5533,15 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [-1.5353, 30.7362],
 ];
 
-// 🔋 Electric-vehicle charging stations — 6
+// 🔋 Electric-vehicle charging stations — 8
 export const EV_CHARGERS: ReadonlyArray<LatLon> = [
   [-1.9613, 30.1198],
   [-1.9596, 30.1164],
+  [-1.958, 30.1104],
   [-1.9563, 30.0921],
   [-1.9562, 30.092],
   [-1.9559, 30.1601],
+  [-1.9417, 30.06],
   [-1.8937, 30.4698],
 ];
 
