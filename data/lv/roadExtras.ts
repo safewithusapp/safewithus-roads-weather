@@ -547,10 +547,10 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [56.8987, 25.6427],
   [56.899, 24.0405],
   [56.8992, 24.0784],
-  [56.8997, 24.2039],
+  [56.8997, 24.2038],
   [56.9001, 24.2035],
   [56.9006, 24.0471],
-  [56.9021, 24.198],
+  [56.9021, 24.1979],
   [56.9041, 24.0532],
   [56.9046, 24.1915],
   [56.9051, 24.9288],
@@ -16905,7 +16905,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [57.0238, 24.138],
   [57.0293, 24.0468],
   [57.0295, 24.1388],
-  [57.0339, 24.1177],
+  [57.0339, 24.1178],
   [57.0352, 22.7812],
   [57.039, 22.906],
   [57.0392, 22.9057],
@@ -17205,7 +17205,7 @@ export const EV_CHARGERS: ReadonlyArray<LatLon> = [
   [56.8808, 24.1487],
   [56.8939, 25.1818],
   [56.8959, 25.6309],
-  [56.8972, 24.2128],
+  [56.8972, 24.2129],
   [56.8983, 24.2047],
   [56.9055, 24.1924],
   [56.9089, 24.0808],
@@ -17520,7 +17520,7 @@ export const EV_CHARGERS: ReadonlyArray<LatLon> = [
   [57.8977, 25.3229],
 ];
 
-// 🛂 Border crossings and control posts — 75
+// 🛂 Border crossings and control posts — 81
 export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
   [55.716, 26.8768],
   [55.7161, 26.877],
@@ -17579,7 +17579,13 @@ export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
   [56.8736, 27.831],
   [56.9214, 23.9794],
   [56.9249, 23.9773],
-  [57.0064, 24.1088],
+  [57.0063, 24.1089],
+  [57.0063, 24.109],
+  [57.0063, 24.1091],
+  [57.0064, 24.1089],
+  [57.0065, 24.1092],
+  [57.0065, 24.1093],
+  [57.0066, 24.1094],
   [57.132, 27.7742],
   [57.1321, 27.7742],
   [57.1321, 27.7743],
@@ -19048,8 +19054,8 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [57.0022, 24.2723],
   [57.003, 24.267],
   [57.0049, 26.8747],
-  [57.0051, 24.1095],
   [57.0051, 24.1103],
+  [57.0052, 24.109],
   [57.006, 24.1199],
   [57.0065, 27.1365],
   [57.008, 24.5637],
@@ -19419,7 +19425,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [58.0165, 25.3651],
 ];
 
-// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 191
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 198
 export const ROADWORKS: ReadonlyArray<LatLon> = [
   [56.2173, 28.1468],
   [56.2709, 24.3678],
@@ -19468,7 +19474,7 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [56.8419, 24.2136],
   [56.8503, 24.1843],
   [56.8575, 24.0832],
-  [56.8587, 24.3494],
+  [56.8586, 24.3482],
   [56.8598, 24.3501],
   [56.8793, 24.2501],
   [56.8812, 24.1715],
@@ -19560,7 +19566,7 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [56.9932, 24.3509],
   [56.9953, 24.1629],
   [56.9965, 24.165],
-  [57.0077, 24.1084],
+  [57.0076, 24.1083],
   [57.0082, 24.1593],
   [57.0118, 24.1059],
   [57.014, 24.2353],
@@ -19606,6 +19612,13 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [57.1913, 22.8811],
   [57.252, 24.4435],
   [57.3008, 25.2685],
+  [57.3834, 24.4039],
+  [57.3839, 24.4053],
+  [57.3852, 24.4084],
+  [57.3861, 24.411],
+  [57.3872, 24.4153],
+  [57.3879, 24.4203],
+  [57.3887, 24.4253],
   [57.3906, 24.4286],
   [57.4405, 21.6035],
   [57.4429, 21.6051],
@@ -19614,7 +19627,7 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [57.5439, 25.4241],
 ];
 
-// 📶 Remote road stretches where the phone may lose coverage — away from towns, fuel/rest stops and from any of 1410 mapped masts — 0
+// 📶 Remote road stretches where the phone may lose coverage — away from towns, fuel/rest stops and from any of 1411 mapped masts — 0
 export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
 
 ];
