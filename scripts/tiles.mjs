@@ -23,6 +23,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { sharedScoreOf } from "./lib/sharedRoads.mjs";
 import { doorScoreOf, splitByTile, DOOR_CELLS_PER_DEG } from "./lib/doorStreets.mjs";
 import { decode } from "./lib/speedLines.mjs";
+import { partFiles } from "./lib/parts.mjs"; // 📚 sharedRoads.ts + sharedRoads.2.ts …
 
 const CC = (process.env.COUNTRY ?? process.argv[2] ?? "").toUpperCase();
 if (!/^[A-Z]{2}$/.test(CC)) {
@@ -84,14 +85,16 @@ const text = (name) => (existsSync(`${DIR}/${name}.ts`) ? readFileSync(`${DIR}/$
 
 /** يقرأ مصفوفة أرقام من ملف مُولَّد، بلا تنفيذ أي كود منه. */
 function rows(file, name, width) {
-  const t = text(file);
-  if (!t) return [];
-  const body = t.match(new RegExp(`export const ${name}[^=]*=\\s*\\[([\\s\\S]*?)\\n\\];`))?.[1];
-  if (!body) return [];
   const out = [];
-  for (const m of body.matchAll(/\[([^\]]*)\]/g)) {
-    const nums = m[1].split(",").map((s) => Number(s.trim())).filter((n) => Number.isFinite(n));
-    if (nums.length >= width) out.push(nums.slice(0, width));
+  // 📚 الملف الكبير مقسوم أجزاء (lib/parts.mjs) — نقرا الأول ثم الباقي بالترتيب
+  for (const f of partFiles(DIR, file)) {
+    const t = existsSync(f) ? readFileSync(f, "utf8") : null;
+    const body = t?.match(new RegExp(`export const ${name}[^=]*=\\s*\\[([\\s\\S]*?)\\n\\];`))?.[1];
+    if (!body) continue;
+    for (const m of body.matchAll(/\[([^\]]*)\]/g)) {
+      const nums = m[1].split(",").map((s) => Number(s.trim())).filter((n) => Number.isFinite(n));
+      if (nums.length >= width) out.push(nums.slice(0, width));
+    }
   }
   return out;
 }

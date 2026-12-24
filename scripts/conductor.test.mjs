@@ -17,6 +17,7 @@ const layers = src.match(/const LAYERS = \[([\s\S]*?)\n\];/)?.[1] ?? "";
 const written = new Set([
   ...[...layers.matchAll(/\["(\w+\.ts)"/g)].map((m) => m[1]),
   ...[...src.matchAll(/writeFileSync\(`\$\{OUT\}\/([\w.]+)`/g)].map((m) => m[1]),
+  ...[...src.matchAll(/writeParts(?:From)?\(OUT, "(\w+)"/g)].map((m) => `${m[1]}.ts`), // ملفات ممكن تنقسم أجزاء (lib/parts.mjs)
 ]);
 assert.ok(written.size >= 15, `قراءة roads.mjs ناقصة: ${written.size} ملف بس`);
 assert.ok(written.has("speedLines.json"), "speedLines.json ما انكشف — تغيّرت طريقة الكتابة؟");

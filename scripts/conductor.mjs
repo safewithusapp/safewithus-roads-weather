@@ -12,6 +12,7 @@
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import JOBS, { badge, icon } from "./lib/jobs.mjs";
+import { partFiles } from "./lib/parts.mjs"; // 📚 أجزاء الملفات الكبيرة
 
 const PLAN = JSON.parse(readFileSync("plan.json", "utf8"));
 const STATE_FILE = "state.json";
@@ -116,7 +117,9 @@ function work(cc, job) {
   // Only this task's own files, so parallel tasks of one country never overwrite each other.
   const files = status === "DONE" ? outputsOf(cc, job)
     : status === "PARTIAL" ? outputsOf(cc, job).filter((f) => f.startsWith("cache/")) : [];
-  for (const f of files) if (existsSync(f)) cpSync(f, `out/${f}`, { recursive: true });
+  // 📚 ملف .ts كبير ممكن يكون معه أجزاء (sharedRoads.2.ts …) — تنحفظ معه
+  const withParts = files.flatMap((f) => (f.endsWith(".ts") ? partFiles(f.slice(0, f.lastIndexOf("/")), f.slice(f.lastIndexOf("/") + 1, -3)) : [f]));
+  for (const f of withParts) if (existsSync(f)) cpSync(f, `out/${f}`, { recursive: true });
   writeFileSync(`out/status/${cc}-${job}.json`, JSON.stringify({ cc, job, status }));
   console.log(`🏁 ${cc} · ${badge(job)}: ${status}`);
 }
