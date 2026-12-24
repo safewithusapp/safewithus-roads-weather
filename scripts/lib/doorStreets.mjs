@@ -173,6 +173,92 @@ export function doorRows(acc) {
   return rows;
 }
 
+/** دمج مرتّب لأجزاء Float64Array عبر كومة ثنائية صغيرة (≤ 64 عنصرًا). */
+function forEachMergedKey(shards, visit) {
+  const k = shards.length;
+  if (k === 0) return;
+  const pos = new Int32Array(k);
+  const heap = [];
+  const less = (a, b) => shards[a][pos[a]] < shards[b][pos[b]];
+  const siftUp = (i) => {
+    while (i > 0) {
+      const p = (i - 1) >> 1;
+      if (!less(heap[i], heap[p])) break;
+      const t = heap[i]; heap[i] = heap[p]; heap[p] = t;
+      i = p;
+    }
+  };
+  const siftDown = (i) => {
+    const n = heap.length;
+    while (true) {
+      let m = i, l = (i << 1) + 1, r = l + 1;
+      if (l < n && less(heap[l], heap[m])) m = l;
+      if (r < n && less(heap[r], heap[m])) m = r;
+      if (m === i) break;
+      const t = heap[i]; heap[i] = heap[m]; heap[m] = t;
+      i = m;
+    }
+  };
+  for (let s = 0; s < k; s++) {
+    heap.push(s);
+    siftUp(heap.length - 1);
+  }
+  while (heap.length > 0) {
+    const s = heap[0];
+    const arr = shards[s];
+    visit(arr[pos[s]++]);
+    if (pos[s] < arr.length) siftDown(0);
+    else if (heap.length > 1) { heap[0] = heap.pop(); siftDown(0); }
+    else heap.pop();
+  }
+}
+
+/**
+ * نفس ناتج doorRows لكن يفرّغ acc.street وacc.bad سلّةً سلّة إلى Float64Array
+ * مضغوط ومرتّب (8 بايت لكل خلية صالحة)، ثم يبث الصفوف المضغوطة بدون حجز
+ * مصفوفة good أو مصفوفة rows كاملة في الذاكرة.
+ */
+export function drainDoorRows(acc) {
+  const streetParts = Array.isArray(acc.street?.parts) ? acc.street.parts : (acc.street ? [acc.street] : []);
+  const badParts = Array.isArray(acc.bad?.parts) ? acc.bad.parts : (acc.bad ? [acc.bad] : []);
+  const sameShards = Array.isArray(acc.street?.parts) && Array.isArray(acc.bad?.parts) && streetParts.length === badParts.length;
+  const shards = [];
+  for (let s = 0; s < streetParts.length; s++) {
+    const sm = streetParts[s];
+    const bs = sameShards ? badParts[s] : acc.bad;
+    let n = 0;
+    for (const [k, m] of sm) if (m >= MIN_STREET_M && !(bs && bs.has(k))) n++;
+    if (n > 0) {
+      const arr = new Float64Array(n);
+      let i = 0;
+      for (const [k, m] of sm) if (m >= MIN_STREET_M && !(bs && bs.has(k))) arr[i++] = k;
+      arr.sort();
+      shards.push(arr);
+    }
+    sm.clear();
+    if (sameShards && bs) bs.clear();
+  }
+  if (!sameShards && acc.bad) {
+    if (Array.isArray(acc.bad.parts)) for (const p of acc.bad.parts) p.clear();
+    else acc.bad.clear();
+  }
+  const eachRow = (visit) => {
+    let has = false, lastLa = 0, lastLo = 0, lastN = 0;
+    forEachMergedKey(shards, (key) => {
+      const [la, lo] = decodeKey(key);
+      if (has && la === lastLa && lastLo + lastN === lo) lastN++;
+      else {
+        if (has) visit(lastLa, lastLo, lastN);
+        has = true; lastLa = la; lastLo = lo; lastN = 1;
+      }
+    });
+    if (has) visit(lastLa, lastLo, lastN);
+  };
+  let rowCount = 0;
+  eachRow(() => { rowCount++; });
+  return { rowCount, eachRow };
+}
+
 /** دقة الدولة من doorQuality.json — ٠ = مطفأة (أقل من ٨٥٪، أو عيّنة صغيرة، أو ملف خربان). */
 export function doorScoreOf(q) {
   if (!q || q.enabled !== true || q.enough !== true) return 0;
