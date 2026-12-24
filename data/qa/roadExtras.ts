@@ -768,7 +768,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [26.1251, 51.2009],
 ];
 
-// 🅿️ Rest areas and motorway services — 13
+// 🅿️ Rest areas and motorway services — 12
 export const REST_AREAS: ReadonlyArray<LatLon> = [
   [24.7413, 50.8436],
   [24.8586, 51.4908],
@@ -776,7 +776,6 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [24.9704, 50.9535],
   [25.1397, 51.0286],
   [25.2603, 51.6109],
-  [25.3135, 51.1681],
   [25.3369, 51.3272],
   [25.3422, 51.431],
   [25.3769, 51.4682],
