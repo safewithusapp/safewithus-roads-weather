@@ -18,6 +18,8 @@ on:
       - "scripts/lib/speedLines.mjs"
       - "scripts/roads.mjs"
       - "scripts/tiles.mjs"
+      - "scripts/lib/parts.mjs"
+      - "scripts/parts.test.mjs"
       - ".github/workflows/shared-check.yml"
   workflow_dispatch:
     inputs:
@@ -41,6 +43,7 @@ jobs:
           node scripts/guard.test.mjs
           node scripts/tiles.test.mjs
           node scripts/speedLines.test.mjs
+          node scripts/parts.test.mjs
 
   measure:
     name: 📊 ${{ matrix.cc }}
