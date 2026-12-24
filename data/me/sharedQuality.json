@@ -9,7 +9,7 @@
   "enough": true,
   "enabled": true,
   "candidateSamples": 23111,
-  "conflictSamples": 155,
+  "conflictSamples": 154,
   "pairFound": 129,
   "sharedM": 1255300
 }
