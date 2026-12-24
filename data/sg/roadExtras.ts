@@ -4,7 +4,7 @@
 // Data © OpenStreetMap contributors, ODbL — https://www.openstreetmap.org/copyright
 import type { LatLon } from '../../../geo';
 
-// 📸 Speed cameras [lat, lon, km/h limit or 0] — 185
+// 📸 Speed cameras [lat, lon, km/h limit or 0] — 184
 export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [1.2478, 103.8322, 0],
   [1.248, 103.8315, 0],
@@ -64,7 +64,7 @@ export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [1.3241, 103.8137, 70],
   [1.3244, 103.827, 50],
   [1.3256, 103.7641, 70],
-  [1.3275, 103.7642, 70],
+  [1.3274, 103.7642, 70],
   [1.3283, 104.0199, 0],
   [1.3291, 103.905, 60],
   [1.3292, 103.8729, 50],
@@ -93,7 +93,7 @@ export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [1.3401, 103.9611, 60],
   [1.3417, 103.8354, 70],
   [1.3418, 103.6934, 60],
-  [1.3423, 103.6931, 60],
+  [1.3422, 103.6931, 60],
   [1.3447, 103.7255, 70],
   [1.3457, 103.9628, 60],
   [1.3459, 103.7158, 50],
@@ -130,7 +130,6 @@ export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [1.3577, 103.6949, 60],
   [1.3587, 103.8538, 70],
   [1.3587, 103.8742, 60],
-  [1.36, 103.9608, 0],
   [1.3628, 103.7423, 70],
   [1.363, 104.0206, 0],
   [1.3636, 103.9646, 60],
@@ -1715,7 +1714,6 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [1.3737, 103.9308, 4.5],
   [1.3739, 103.8451, 4.5],
   [1.374, 103.9354, 4.5],
-  [1.3742, 103.7526, 4.5],
   [1.3747, 103.8451, 4.5],
   [1.3747, 103.934, 4.5],
   [1.3749, 103.7627, 4.5],
@@ -1730,6 +1728,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [1.3763, 103.7737, 4.5],
   [1.3765, 103.8283, 4.5],
   [1.3766, 103.859, 4.5],
+  [1.3768, 103.7547, 4.5],
   [1.3768, 103.8943, 4.5],
   [1.3768, 103.911, 4.5],
   [1.377, 103.9109, 4.5],
@@ -2838,7 +2837,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [1.4626, 103.81],
 ];
 
-// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 398
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 394
 export const ROADWORKS: ReadonlyArray<LatLon> = [
   [1.2181, 103.6148],
   [1.2658, 103.8067],
@@ -3000,7 +2999,6 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [1.3328, 103.8599],
   [1.333, 103.7924],
   [1.3342, 103.7253],
-  [1.3342, 103.9058],
   [1.3342, 103.9314],
   [1.3345, 103.6349],
   [1.335, 103.9318],
@@ -3039,7 +3037,6 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [1.3435, 103.7285],
   [1.3441, 103.7198],
   [1.3447, 103.7032],
-  [1.345, 103.6913],
   [1.3457, 103.8491],
   [1.3458, 103.9513],
   [1.346, 103.8392],
@@ -3181,7 +3178,7 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [1.4042, 103.8912],
   [1.4044, 103.9043],
   [1.4052, 103.895],
-  [1.4054, 103.9023],
+  [1.4053, 103.9024],
   [1.4065, 103.6939],
   [1.4077, 103.9248],
   [1.4084, 103.9077],
@@ -3191,8 +3188,8 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [1.4142, 103.9074],
   [1.4152, 103.8277],
   [1.4153, 103.8739],
+  [1.4158, 103.8751],
   [1.4164, 103.8248],
-  [1.4173, 103.8758],
   [1.4178, 103.8504],
   [1.418, 103.8488],
   [1.4182, 103.9098],
@@ -3201,7 +3198,6 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [1.4202, 103.8248],
   [1.4206, 103.9112],
   [1.4213, 103.8527],
-  [1.4214, 103.8637],
   [1.4234, 103.8359],
   [1.4261, 103.7964],
   [1.4264, 103.7944],
@@ -3224,7 +3220,6 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [1.4446, 103.7748],
   [1.445, 103.7749],
   [1.445, 103.775],
-  [1.4451, 103.7874],
   [1.4463, 103.7826],
   [1.4486, 103.8035],
   [1.4489, 103.8289],
