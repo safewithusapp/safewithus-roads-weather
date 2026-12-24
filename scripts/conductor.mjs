@@ -76,7 +76,7 @@ export function nextTasks(limit = PLAN.parallel ?? 6) {
 
 function outputsOf(cc, job) {
   const d = `data/${cc.toLowerCase()}`;
-  if (job === "osm") return [...LAYER_FILES.map((f) => `${d}/${f}.ts`), `${d}/sharedQuality.json`, `${d}/doorStreets.ts`, `${d}/doorQuality.json`];
+  if (job === "osm") return [...LAYER_FILES.map((f) => `${d}/${f}.ts`), `${d}/speedLines.json`, `${d}/sharedQuality.json`, `${d}/doorStreets.ts`, `${d}/doorQuality.json`];
   if (job === "weather") return [`${d}/weatherHistory.ts`, `${d}/weatherExtras.ts`, `cache/${cc.toLowerCase()}-weather.json`];
   if (job === "dust") return [`${d}/dustHistory.ts`, `${d}/dustLevels.ts`];
   if (job === "slopes") return [`${d}/steepSlopes.ts`];

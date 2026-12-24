@@ -1,0 +1,28 @@
+name: 📦 فحص نقل الملفات
+
+# يتأكد إن كل ملف يكتبه روبوت الطرق يوصل للحفظ وما يضيع في الطريق.
+# ما ينزّل خرائط وما يحفظ شي. 🔐 ولا مفتاح ولا سر.
+
+on:
+  pull_request:
+    paths:
+      - "scripts/conductor.mjs"
+      - "scripts/conductor.test.mjs"
+      - "scripts/roads.mjs"
+      - "plan.json"
+      - ".github/workflows/conductor-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: 🧪 ولا ملف يضيع
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts # السكربتات بس، بلا بيانات الدول الضخمة
+      - run: node scripts/conductor.test.mjs
+      - run: node scripts/plan.test.mjs

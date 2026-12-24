@@ -63,7 +63,8 @@ jobs:
           COUNTRY: ${{ matrix.cc }}
           NODE_OPTIONS: --max-old-space-size=12288
         run: |
-          node scripts/roads.mjs | grep -E "sharedRoads|doorStreets|STATUS|::notice|::error|📦" || true
+          node scripts/roads.mjs | grep -E "sharedRoads|doorStreets|speedLines|STATUS|::notice|::error|📦" || true
+          node scripts/tiles.mjs "$COUNTRY" 2>&1 | grep "مربّع" || true # 🧩 أكبر مربّع بعد الخطوط
           f="data/$(echo "$COUNTRY" | tr A-Z a-z)/sharedQuality.json"
           if [ -f "$f" ]; then
             echo "### 🛣️↔️ $COUNTRY" >> "$GITHUB_STEP_SUMMARY"

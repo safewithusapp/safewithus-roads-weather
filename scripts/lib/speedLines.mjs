@@ -11,6 +11,11 @@
 //
 // بيانات خام من OpenStreetMap فقط — اختيار اللوحة نفسه في الخادم الخاص.
 
+// صف أول رقمه 0 = طريق رئيسي ما له رقم سرعة في الخريطة (بلا لوحة معروفة).
+// نحفظ منه بس اللي قريب من طريق عليه رقم، عشان الملف ما ينتفخ.
+
+import { BigSet } from "./doorStreets.mjs";
+
 const R = 6_371_000;
 const rad = (d) => (d * Math.PI) / 180;
 const SCALE = 1e5;
@@ -135,6 +140,43 @@ export function speedLineRows(ways, parse) {
   return out;
 }
 
+/** خانة ≈ ١١١ م — «قريب» = نفس الخانة أو اللي حولها. */
+const NEAR_CELLS_PER_DEG = 1_000;
+const STEP_M = 50;
+const cellKey = (i, j) => (i + 90_000) * 400_000 + (j + 200_000);
+
+/** يمر على خانات القطعة كل ~٥٠ م. لو `visit` رجّعت true يوقف. */
+function walkCells(row, visit) {
+  for (const [la1, lo1, la2, lo2] of decode(row)) {
+    const n = Math.max(1, Math.ceil(distM({ lat: la1, lon: lo1 }, { lat: la2, lon: lo2 }) / STEP_M));
+    for (let k = 0; k <= n; k++) {
+      const la = la1 + ((la2 - la1) * k) / n, lo = lo1 + ((lo2 - lo1) * k) / n;
+      if (visit(Math.floor(la * NEAR_CELLS_PER_DEG), Math.floor(lo * NEAR_CELLS_PER_DEG))) return true;
+    }
+  }
+  return false;
+}
+
+/** طرق رئيسية بلا رقم في الخريطة ← صفوف أول رقمها 0، والقريب من `signedRows` بس. */
+export function plainLineRows(ways, signedRows, parse) {
+  if (!signedRows.length || !ways.length) return [];
+  const cells = new BigSet();
+  for (const r of signedRows) walkCells(r, (i, j) => { cells.add(cellKey(i, j)); return false; });
+  const near = (i, j) => {
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (cells.has(cellKey(i + a, j + b))) return true;
+    return false;
+  };
+  const out = [];
+  for (const { geometry: g, tags } of ways) {
+    if (parse(tags?.maxspeed) || !g || g.length < 2) continue;
+    for (const c of chunks(simplify(g))) {
+      const row = encode(c, 0);
+      if (row.length >= 5 && walkCells(row, near)) out.push(row);
+    }
+  }
+  return out;
+}
+
 /** ملف ثقيل؟ نبسّط الصفوف أكثر (تسامح أكبر) بدل ما نخسر الطبقة. */
 export function coarsen(rows, tolM) {
   const out = [];
@@ -150,7 +192,7 @@ export function coarsen(rows, tolM) {
 
 /** نص ملف data/<cc>/speedLines.json — صف في كل سطر (فرق git يبقى مقروء). */
 export function linesFile(rows, where) {
-  return `{"v":1,"about":"Speed-limit lines (OSM maxspeed) on main roads in ${where}. Row = [km/h, lat*1e5, lon*1e5, dLat, dLon, ...]. Data (c) OpenStreetMap contributors, ODbL.","rows":[\n${rows.map((r) => JSON.stringify(r)).join(",\n")}\n]}\n`;
+  return `{"v":1,"about":"Speed-limit lines (OSM maxspeed) on main roads in ${where}. Row = [km/h (0 = no number on the map), lat*1e5, lon*1e5, dLat, dLon, ...]. Data (c) OpenStreetMap contributors, ODbL.","rows":[\n${rows.map((r) => JSON.stringify(r)).join(",\n")}\n]}\n`;
 }
 
 /** أكبر ملف نرضاه (GitHub يرفض فوق ١٠٠ ميجا). */

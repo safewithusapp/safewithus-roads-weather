@@ -1,6 +1,6 @@
 // 🔢➖ خطوط لوحات السرعة — بسّط، قطّع، رمّز، وفك. أي خطأ هنا = لوحة على شارع غلط.
 import assert from "node:assert/strict";
-import { simplify, chunks, encode, decode, speedLineRows, coarsen, linesFile, CHUNK_M } from "./lib/speedLines.mjs";
+import { simplify, chunks, encode, decode, speedLineRows, plainLineRows, coarsen, linesFile, CHUNK_M } from "./lib/speedLines.mjs";
 
 const R = 6_371_000, rad = (d) => (d * Math.PI) / 180;
 const dist = (a, b) => R * Math.hypot(rad(b.lat - a.lat), rad(b.lon - a.lon) * Math.cos(rad((a.lat + b.lat) / 2)));
@@ -45,6 +45,18 @@ const rows = speedLineRows([
   { geometry: straight, tags: { maxspeed: "none" } },
 ], parse);
 assert.equal(rows.length, 1);
+
+// طريق بلا رقم: ينحفظ بـ0 لو قريب من طريق عليه رقم، والبعيد ينترك
+const shift = (g, d) => g.map((p) => ({ lat: p.lat + d, lon: p.lon }));
+const plain = plainLineRows([
+  { geometry: shift(bend, 0.0002), tags: {} }, // ~٢٢ م
+  { geometry: shift(bend, 0.0002), tags: { maxspeed: "none" } }, // مكتوب بس مو رقم
+  { geometry: shift(bend, 0.0002), tags: { maxspeed: "80" } }, // له رقم = مو هنا
+  { geometry: shift(bend, 0.05), tags: {} }, // ~٥ كم
+], rows, parse);
+assert.equal(plain.length, 2, "القريب بس");
+assert.ok(plain.every((r) => r[0] === 0 && r.every(Number.isInteger)));
+assert.deepEqual(plainLineRows([{ geometry: bend, tags: {} }], [], parse), [], "ما فيه طرق مرقّمة = ما نحتاجه");
 
 // التبسيط الأقوى ما يخرّب الرقم
 assert.ok(coarsen(rows, 40).every((r) => r[0] === 80));

@@ -39,7 +39,7 @@ const append = (to, items) => { for (const x of items) to.push(x); };
 import { PLACES, collectPlaces, emptyPlaces, placeFilters } from "./lib/places.mjs";
 import { noSignalRoads, coverageTitle } from "./lib/coverage.mjs"; // 📶 مناطق بلا شبكة
 import { roadWay, analyseShared, emptyStats, mergeStats, quality } from "./lib/sharedRoads.mjs"; // 🛣️↔️ الطرق المشتركة
-import { speedLineRows, coarsen, linesFile, MAX_FILE_BYTES } from "./lib/speedLines.mjs"; // 🔢➖ خطوط لوحات السرعة
+import { speedLineRows, plainLineRows, coarsen, linesFile, MAX_FILE_BYTES } from "./lib/speedLines.mjs"; // 🔢➖ خطوط لوحات السرعة
 import { createDoorCells, addDoorWay, doorQuality, drainDoorRows, DOOR_ONLY_CLASSES, DOOR_CELLS_PER_DEG } from "./lib/doorStreets.mjs"; // 🚪 شوارع الأحياء
 
 const LAYERS = [
@@ -173,6 +173,7 @@ async function* lines(file) {
 const FAST = new Set(["motorway", "trunk"]);
 const SIDE = new Set(["primary", "secondary", "tertiary"]);
 const LIMIT_ROADS = new Set(["motorway", "trunk", "primary", "secondary"]);
+const LIMIT_RAMPS = new Set([...LIMIT_ROADS].map((c) => `${c}_link`)); // مخارج ومداخل الطرق الرئيسية
 const BUMPS = new Set(["bump", "hump", "table", "cushion", "yes"]);
 const isCamel = (t) => t.hazard === "animal_crossing" || t["hazard:animal"] === "camel" || t.animal_crossing !== undefined
   || /camel|animal/i.test(t.traffic_sign ?? "");
@@ -187,7 +188,7 @@ const centre = (o) => {
 /** Reads one part's OPL (two passes) into the same shapes Overpass gave. */
 /** @param door 🚪 خلايا شوارع الأحياء (lib/doorStreets.mjs) — تتجمّع عبر الأجزاء. */
 export async function readPart(opl, door = null) {
-  const r = { schools: [], camels: [], bumps: [], rails: [], fords: [], travel: [], primary: [], limitWays: [], junctions: [], wadis: [], sharedWays: [], ...emptyExtras() };
+  const r = { schools: [], camels: [], bumps: [], rails: [], fords: [], travel: [], primary: [], limitWays: [], plainWays: [], junctions: [], wadis: [], sharedWays: [], ...emptyExtras() };
   const crossingNodes = new Map(); // highway=crossing nodes → found on a fast road later
   const fastNodes = new Map(); // id → {lat, lon}
   const sideNodes = new Set();
@@ -210,6 +211,8 @@ export async function readPart(opl, door = null) {
     if (!hw || !o.nodes) continue;
     const geometry = o.nodes.map((n) => ({ lat: n.lat, lon: n.lon }));
     addDoorWay(door, t, geometry); // 🚪
+    // 🔢➖ طريق رئيسي (أو مخرجه) بلا رقم سرعة في الخريطة
+    if ((LIMIT_ROADS.has(hw) || LIMIT_RAMPS.has(hw)) && !parseMaxspeed(t.maxspeed)) r.plainWays.push({ geometry, tags: { maxspeed: t.maxspeed } });
     // 🚪 شوارع الأحياء والوصلات دخلت عشان طبقة فتح الباب بس — باقي الطبقات كما كانت.
     if (DOOR_ONLY_CLASSES.has(hw)) continue;
     if (FAST.has(hw)) {
@@ -422,6 +425,11 @@ function writeSpeedLines(rows) {
   let list = rows.filter((r) => { const k = r.join(","); if (seen.has(k)) return false; seen.add(k); return true; })
     .sort((a, b) => a[1] - b[1] || a[2] - b[2]);
   let body = linesFile(list, WHERE);
+  if (body.length > MAX_FILE_BYTES) { // أول شي نشيل الطرق اللي بلا رقم
+    list = list.filter((r) => r[0] > 0);
+    body = linesFile(list, WHERE);
+    console.log("🔢➖ speedLines: too big — roads without a number left out");
+  }
   for (const tol of [20, 40]) {
     if (body.length <= MAX_FILE_BYTES) break;
     list = coarsen(list, tol);
@@ -434,7 +442,7 @@ function writeSpeedLines(rows) {
     return;
   }
   writeFileSync(`${OUT}/speedLines.json`, body);
-  console.log(`✅ speedLines.json: ${list.length} lines · ${(body.length / 1e6).toFixed(1)} MB`);
+  console.log(`✅ speedLines.json: ${list.length} lines (${list.filter((r) => !r[0]).length} without a number) · ${(body.length / 1e6).toFixed(1)} MB`);
 }
 /** 🛣️↔️ الطرق المشتركة المؤكدة — [lat1, lon1, lat2, lon2] مقاطع ~٢٠٠ م + أرقام دقة الخريطة. */
 export function writeShared(segments, stats) {
@@ -617,7 +625,11 @@ for (let i = 0; i < files.length; i++) {
   append(results.primaryRoads, roadPoints(r.primary));
   append(results.primaryCurves, sharpCurves(r.primary));
   append(results.limits, speedLimitPoints(r.limitWays));
-  append(results.limitLines, speedLineRows(r.limitWays, parseMaxspeed)); // 🔢➖
+  {
+    const signed = speedLineRows(r.limitWays, parseMaxspeed); // 🔢➖
+    append(results.limitLines, signed);
+    append(results.limitLines, plainLineRows(r.plainWays, signed, parseMaxspeed)); // بلا رقم (0)
+  }
   { const s = analyseShared(r.sharedWays); append(sharedOut.segments, s.segments); sharedOut.stats = mergeStats(sharedOut.stats, s.stats); }
   for (const k of ["schools", "camels", "bumps", "rails", "fords", "junctions", "wadis"]) append(all[k], r[k]);
   for (const k of ["cameras", "hazards", "crossings", "tunnels", "passes", "tolls", "lowClearance", "hospitals", "fuel", "restAreas"]) append(extras[k], r[k]);
