@@ -2,14 +2,14 @@
   "cc": "FI",
   "score": 0.9833,
   "agreement": 0.9833,
-  "pairRate": 0.9975,
-  "candidateKm": 29254,
-  "sharedKm": 24199,
-  "pairSamples": 8535,
+  "pairRate": 0.9978,
+  "candidateKm": 29259,
+  "sharedKm": 24193,
+  "pairSamples": 8524,
   "enough": true,
   "enabled": false,
-  "candidateSamples": 292543,
-  "conflictSamples": 4889,
-  "pairFound": 8514,
-  "sharedM": 24199100
+  "candidateSamples": 292593,
+  "conflictSamples": 4892,
+  "pairFound": 8505,
+  "sharedM": 24192800
 }
