@@ -1,15 +1,15 @@
 {
   "cc": "LU",
-  "score": 0.9712,
-  "agreement": 0.9712,
+  "score": 0.9713,
+  "agreement": 0.9713,
   "pairRate": 0.9817,
-  "candidateKm": 3310,
-  "sharedKm": 1463,
+  "candidateKm": 3311,
+  "sharedKm": 1462,
   "pairSamples": 438,
   "enough": true,
   "enabled": false,
-  "candidateSamples": 33097,
-  "conflictSamples": 952,
+  "candidateSamples": 33111,
+  "conflictSamples": 951,
   "pairFound": 430,
-  "sharedM": 1463000
+  "sharedM": 1462000
 }
