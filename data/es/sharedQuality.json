@@ -1,15 +1,15 @@
 {
   "cc": "ES",
-  "score": 0.955,
-  "agreement": 0.955,
-  "pairRate": 0.9851,
-  "candidateKm": 73832,
-  "sharedKm": 52284,
-  "pairSamples": 36702,
+  "score": 0.9551,
+  "agreement": 0.9551,
+  "pairRate": 0.9853,
+  "candidateKm": 73857,
+  "sharedKm": 52280,
+  "pairSamples": 36728,
   "enough": true,
   "enabled": false,
-  "candidateSamples": 738318,
-  "conflictSamples": 33208,
-  "pairFound": 36155,
-  "sharedM": 52284300
+  "candidateSamples": 738569,
+  "conflictSamples": 33196,
+  "pairFound": 36187,
+  "sharedM": 52279600
 }

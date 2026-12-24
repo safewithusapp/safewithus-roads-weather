@@ -5,11 +5,11 @@
   "pairRate": 1,
   "candidateKm": 5,
   "sharedKm": 1,
-  "pairSamples": 903,
+  "pairSamples": 1017,
   "enough": false,
   "enabled": false,
   "candidateSamples": 51,
   "conflictSamples": 18,
-  "pairFound": 903,
+  "pairFound": 1017,
   "sharedM": 1400
 }
