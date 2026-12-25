@@ -49,8 +49,8 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [25.0743, -77.3167],
   [25.0752, -77.3262],
   [25.0753, -77.3331],
-  [25.0759, -77.3363],
-  [25.0764, -77.3436],
+  [25.0759, -77.3364],
+  [25.0762, -77.3435],
   [25.0775, -77.3452],
   [25.0784, -77.375],
   [26.5159, -78.6878],
@@ -152,7 +152,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [25.0631, -77.3464],
   [25.0634, -77.4513],
   [25.0744, -77.3363],
-  [25.075, -77.333],
+  [25.075, -77.3331],
   [25.0762, -77.427],
   [26.5165, -78.6871],
   [26.5324, -78.6926],
@@ -163,7 +163,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [26.8662, -77.5048],
 ];
 
-// ⛽ Fuel stations — 96
+// ⛽ Fuel stations — 95
 export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [20.9516, -73.6776],
   [22.4586, -73.9606],
@@ -186,7 +186,6 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [25.0272, -77.3643],
   [25.0325, -77.3821],
   [25.0333, -77.3519],
-  [25.0346, -77.399],
   [25.0363, -77.2921],
   [25.0366, -77.2929],
   [25.0367, -77.302],
@@ -198,7 +197,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [25.0476, -77.3259],
   [25.0477, -77.3496],
   [25.0484, -77.4925],
-  [25.052, -77.3411],
+  [25.0522, -77.3411],
   [25.0525, -77.3489],
   [25.0527, -77.9802],
   [25.0546, -78.0426],
@@ -458,7 +457,7 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [26.5761, -78.4907],
 ];
 
-// 📶 Remote road stretches where the phone may lose coverage — away from towns, fuel/rest stops and from any of 203 mapped masts — 0
+// 📶 Remote road stretches where the phone may lose coverage — away from towns, fuel/rest stops and from any of 205 mapped masts — 0
 export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
 
 ];
