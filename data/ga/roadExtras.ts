@@ -6441,7 +6441,7 @@ export const SAND_AREAS: ReadonlyArray<LatLon> = [
   [0.3324, 9.3501],
   [0.3432, 9.4746],
   [0.4069, 9.4298],
-  [0.459, 9.4062],
+  [0.4541, 9.4406],
   [0.5052, 9.3181],
   [0.5445, 9.3685],
   [0.6137, 9.3245],
@@ -6451,7 +6451,7 @@ export const SAND_AREAS: ReadonlyArray<LatLon> = [
   [0.8917, 9.35],
 ];
 
-// 🌉 Bridge entrances on main roads — 251
+// 🌉 Bridge entrances on main roads — 252
 export const BRIDGES: ReadonlyArray<LatLon> = [
   [-3.4324, 10.6619],
   [-3.3874, 11.6278],
@@ -6634,6 +6634,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [0.3689, 9.4763],
   [0.3706, 9.4617],
   [0.3729, 9.4759],
+  [0.3803, 9.4637],
   [0.3826, 9.4484],
   [0.3839, 9.4512],
   [0.3863, 9.4749],
