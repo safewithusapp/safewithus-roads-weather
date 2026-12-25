@@ -553,7 +553,7 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [39.2153, 48.1388, "curves"],
 ];
 
-// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 242
+// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 243
 export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [38.4652, 48.8725],
   [39.1919, 45.4028],
@@ -689,6 +689,7 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [40.4002, 49.84],
   [40.4013, 50.3104],
   [40.4015, 49.858],
+  [40.4028, 49.9486],
   [40.4029, 49.863],
   [40.404, 49.8656],
   [40.405, 49.8675],
@@ -3422,7 +3423,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [41.4696, 48.7869, 2],
 ];
 
-// 🏥 Hospitals (with an emergency department or not stated) — 994
+// 🏥 Hospitals (with an emergency department or not stated) — 995
 export const HOSPITALS: ReadonlyArray<LatLon> = [
   [38.4445, 48.8766],
   [38.5957, 48.7871],
@@ -3871,6 +3872,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [40.4165, 49.8414],
   [40.4169, 49.8445],
   [40.4173, 49.8131],
+  [40.4187, 49.8457],
   [40.4188, 49.8457],
   [40.419, 49.8401],
   [40.4191, 49.8203],
