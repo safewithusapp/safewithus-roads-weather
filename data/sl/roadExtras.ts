@@ -5152,7 +5152,7 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [8.8941, -12.051],
 ];
 
-// 🔋 Electric-vehicle charging stations — 45
+// 🔋 Electric-vehicle charging stations — 46
 export const EV_CHARGERS: ReadonlyArray<LatLon> = [
   [7.873, -10.7865],
   [7.8778, -10.7889],
@@ -5199,6 +5199,7 @@ export const EV_CHARGERS: ReadonlyArray<LatLon> = [
   [9.3992, -12.6644],
   [9.5328, -10.9578],
   [9.534, -10.9575],
+  [9.5702, -11.5893],
 ];
 
 // 🛂 Border crossings and control posts — 5
