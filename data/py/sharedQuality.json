@@ -3,13 +3,13 @@
   "score": 0.9829,
   "agreement": 0.992,
   "pairRate": 0.9829,
-  "candidateKm": 13584,
-  "sharedKm": 12435,
-  "pairSamples": 5331,
+  "candidateKm": 13585,
+  "sharedKm": 12434,
+  "pairSamples": 5328,
   "enough": true,
   "enabled": false,
-  "candidateSamples": 135842,
-  "conflictSamples": 1092,
-  "pairFound": 5240,
-  "sharedM": 12434700
+  "candidateSamples": 135848,
+  "conflictSamples": 1088,
+  "pairFound": 5237,
+  "sharedM": 12433800
 }
