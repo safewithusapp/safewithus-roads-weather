@@ -2402,7 +2402,7 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [13.0007, -84.7124],
   [13.0008, -85.5611],
   [13.0029, -86.94],
-  [13.0031, -86.4799],
+  [13.0031, -86.4797],
   [13.0031, -85.2005],
   [13.0041, -86.3596],
   [13.005, -86.9206],
@@ -4898,7 +4898,7 @@ export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
   [14.0763, -86.0276],
 ];
 
-// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 56
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 57
 export const SAND_AREAS: ReadonlyArray<LatLon> = [
   [11.2509, -85.8733],
   [11.4061, -86.0474],
@@ -4914,6 +4914,7 @@ export const SAND_AREAS: ReadonlyArray<LatLon> = [
   [11.904, -86.3871],
   [11.9452, -86.6235],
   [11.9506, -86.6198],
+  [11.977, -86.0883],
   [11.9847, -86.1713],
   [11.988, -86.6646],
   [12.1302, -86.2594],
