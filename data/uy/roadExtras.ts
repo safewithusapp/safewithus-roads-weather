@@ -4,7 +4,7 @@
 // Data © OpenStreetMap contributors, ODbL — https://www.openstreetmap.org/copyright
 import type { LatLon } from '../../../geo';
 
-// 📸 Speed cameras [lat, lon, km/h limit or 0] — 222
+// 📸 Speed cameras [lat, lon, km/h limit or 0] — 224
 export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [-34.9596, -54.9424, 45],
   [-34.9538, -54.9402, 45],
@@ -165,6 +165,8 @@ export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [-34.7264, -55.9634, 45],
   [-34.7155, -56.0516, 60],
   [-34.7074, -56.2052, 0],
+  [-34.6933, -55.8576, 90],
+  [-34.6933, -55.8555, 90],
   [-34.6534, -56.0752, 60],
   [-34.6448, -56.6209, 75],
   [-34.6439, -56.6242, 75],
@@ -2458,7 +2460,7 @@ export const SAND_AREAS: ReadonlyArray<LatLon> = [
   [-27.4113, -54.341],
 ];
 
-// 🌉 Bridge entrances on main roads — 691
+// 🌉 Bridge entrances on main roads — 692
 export const BRIDGES: ReadonlyArray<LatLon> = [
   [-34.9211, -54.9698],
   [-34.8965, -56.1949],
@@ -2896,6 +2898,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [-33.1353, -54.3883],
   [-33.1346, -57.1566],
   [-33.1314, -54.2088],
+  [-33.1309, -58.2416],
   [-33.1297, -55.7794],
   [-33.1256, -57.1801],
   [-33.114, -55.5513],
