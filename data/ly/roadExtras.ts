@@ -9478,7 +9478,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [32.9695, 11.8426],
 ];
 
-// ⛽ Fuel stations — 1454
+// ⛽ Fuel stations — 1456
 export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [24.1764, 23.2677],
   [24.1791, 23.2781],
@@ -9642,6 +9642,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [29.0501, 15.7789],
   [29.0697, 15.7894],
   [29.0837, 15.8257],
+  [29.0996, 21.3993],
   [29.1146, 15.9325],
   [29.1187, 21.3465],
   [29.1214, 21.3326],
@@ -9658,6 +9659,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [29.1821, 19.2238],
   [29.1902, 16.1492],
   [29.1902, 16.1493],
+  [29.238, 21.2441],
   [29.2892, 21.6419],
   [29.3505, 21.1178],
   [29.6617, 21.1031],
@@ -10936,7 +10938,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [33.14, 11.587],
 ];
 
-// 🅿️ Rest areas and motorway services — 528
+// 🅿️ Rest areas and motorway services — 529
 export const REST_AREAS: ReadonlyArray<LatLon> = [
   [21.8946, 24.9518],
   [22.0357, 24.7727],
@@ -10994,6 +10996,7 @@ export const REST_AREAS: ReadonlyArray<LatLon> = [
   [27.5362, 14.1647],
   [27.5378, 14.2613],
   [27.5472, 13.6347],
+  [27.5488, 14.2311],
   [27.5709, 13.6196],
   [27.5904, 14.3437],
   [27.6099, 22.461],
@@ -14477,8 +14480,8 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [27.0153, 14.4755],
   [27.0194, 14.4521],
   [27.02, 14.4518],
-  [27.0225, 14.4402],
-  [27.0242, 14.4328],
+  [27.023, 14.4416],
+  [27.0242, 14.4329],
   [27.0256, 14.4424],
   [27.0272, 14.423],
   [27.0282, 14.439],
