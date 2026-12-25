@@ -38791,7 +38791,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [-18.8034, 17.0433, 3.5],
 ];
 
-// 🏥 Hospitals (with an emergency department or not stated) — 82
+// 🏥 Hospitals (with an emergency department or not stated) — 83
 export const HOSPITALS: ReadonlyArray<LatLon> = [
   [-28.5504, 16.4222],
   [-28.0168, 18.7412],
@@ -38826,6 +38826,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [-22.4555, 18.9759],
   [-22.4489, 18.9802],
   [-22.4467, 18.9913],
+  [-22.4223, 14.981],
   [-21.9903, 15.586],
   [-21.9804, 16.9111],
   [-21.9803, 16.9109],
@@ -39509,7 +39510,7 @@ export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
   [-17.3891, 18.409],
 ];
 
-// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 1575
+// 🏜️ Sandy areas where dunes creep onto roads (~5 km cells) — 1576
 export const SAND_AREAS: ReadonlyArray<LatLon> = [
   [-28.9721, 19.1448],
   [-28.7749, 17.6498],
@@ -39647,6 +39648,7 @@ export const SAND_AREAS: ReadonlyArray<LatLon> = [
   [-25.6986, 19.9993],
   [-25.6963, 15.9751],
   [-25.696, 16.0619],
+  [-25.6952, 16.8311],
   [-25.695, 20.6819],
   [-25.6944, 16.0238],
   [-25.6527, 19.8857],
@@ -41088,7 +41090,7 @@ export const SAND_AREAS: ReadonlyArray<LatLon> = [
   [-16.8885, 11.783],
 ];
 
-// 🌉 Bridge entrances on main roads — 846
+// 🌉 Bridge entrances on main roads — 847
 export const BRIDGES: ReadonlyArray<LatLon> = [
   [-28.7671, 17.6254],
   [-28.7406, 19.3037],
@@ -41526,6 +41528,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [-22.5655, 17.0804],
   [-22.5636, 17.0048],
   [-22.5626, 17.0537],
+  [-22.5622, 17.0803],
   [-22.5607, 17.0603],
   [-22.56, 17.2845],
   [-22.5587, 17.2145],
@@ -41966,7 +41969,7 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [-18.9952, 16.4042],
 ];
 
-// 📶 Remote road stretches where the phone may lose coverage — away from towns, fuel/rest stops and from any of 343 mapped masts — 41
+// 📶 Remote road stretches where the phone may lose coverage — away from towns, fuel/rest stops and from any of 343 mapped masts — 45
 export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
   [-26.7483, 18.5043],
   [-26.7447, 18.4988],
@@ -42009,4 +42012,8 @@ export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
   [-17.9475, 18.1673],
   [-17.8945, 18.1848],
   [-17.8341, 18.9963],
+  [-17.6232, 18.0474],
+  [-17.618, 17.9933],
+  [-17.6141, 17.9488],
+  [-17.4997, 16.5494],
 ];

@@ -82,7 +82,7 @@ export const DARK_ROADS: ReadonlyArray<LatLon> = [
 
 ];
 
-// 🟫 Unpaved main roads, ~1 km apart — 9705
+// 🟫 Unpaved main roads, ~1 km apart — 9708
 export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [-26.9052, 20.6908],
   [-26.9015, 20.6899],
@@ -8701,6 +8701,9 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [-20.1598, 27.2358],
   [-20.1498, 27.2331],
   [-20.1445, 27.2295],
+  [-20.0384, 23.4509],
+  [-20.0299, 23.4559],
+  [-20.02, 23.4559],
   [-19.8405, 24.9994],
   [-19.8393, 25.001],
   [-19.8301, 25.0128],
@@ -12020,7 +12023,7 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [-24.5811, 25.9151],
   [-24.58, 25.9129],
   [-24.5779, 25.8143],
-  [-24.5766, 25.9169],
+  [-24.5767, 25.9167],
   [-24.5763, 25.8173],
   [-24.5762, 25.9092],
   [-24.5759, 25.8243],
@@ -12061,7 +12064,7 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [-17.8299, 25.2314],
 ];
 
-// 📶 Remote road stretches where the phone may lose coverage — away from towns, fuel/rest stops and from any of 132 mapped masts — 54
+// 📶 Remote road stretches where the phone may lose coverage — away from towns, fuel/rest stops and from any of 133 mapped masts — 54
 export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
   [-24.5841, 24.4997],
   [-24.564, 24.1486],
