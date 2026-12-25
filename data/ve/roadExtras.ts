@@ -13169,7 +13169,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [10.0738, -69.3784, 5],
   [10.074, -69.3787, 5],
   [10.0773, -69.3982, 5],
-  [10.0786, -70.7173, 5],
+  [10.0784, -70.7173, 5],
   [10.0787, -69.4068, 5],
   [10.0788, -69.3936, 5],
   [10.0794, -72.4923, 5],
@@ -16807,7 +16807,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [10.1622, -68.0069],
   [10.1624, -67.3955],
   [10.1635, -68.0243],
-  [10.164, -66.892],
+  [10.1641, -66.8935],
   [10.1651, -68.291],
   [10.1661, -64.6699],
   [10.1661, -64.6697],
@@ -17167,7 +17167,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [11.9412, -69.8072],
 ];
 
-// ⛽ Fuel stations — 1356
+// ⛽ Fuel stations — 1357
 export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [4.482, -61.1349],
   [4.483, -61.1383],
@@ -17884,7 +17884,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [10.1646, -68.2751],
   [10.1648, -67.5738],
   [10.1652, -65.699],
-  [10.1657, -66.8978],
+  [10.1661, -66.8981],
   [10.167, -68.2604],
   [10.1674, -64.6834],
   [10.1679, -67.5525],
@@ -18327,6 +18327,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [10.5507, -71.6208],
   [10.5571, -71.6474],
   [10.5574, -71.6776],
+  [10.5581, -71.7207],
   [10.5594, -71.6199],
   [10.562, -68.7393],
   [10.5648, -71.6481],
@@ -19832,7 +19833,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [10.0737, -64.9046],
   [10.0739, -69.3784],
   [10.0753, -70.2089],
-  [10.0779, -70.7172],
+  [10.0779, -70.7173],
   [10.0788, -69.3944],
   [10.0794, -72.4923],
   [10.0803, -69.2415],
@@ -20712,7 +20713,7 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [12.1792, -70.0162],
 ];
 
-// 📶 Remote road stretches where the phone may lose coverage — away from towns, fuel/rest stops and from any of 1566 mapped masts — 41
+// 📶 Remote road stretches where the phone may lose coverage — away from towns, fuel/rest stops and from any of 1567 mapped masts — 41
 export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
   [6.0436, -69.2148],
   [6.0461, -69.1996],

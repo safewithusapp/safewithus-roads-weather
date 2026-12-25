@@ -1257,7 +1257,7 @@ export const DARK_ROADS: ReadonlyArray<LatLon> = [
   [0.8326, -79.6213],
 ];
 
-// 🟫 Unpaved main roads, ~1 km apart — 4909
+// 🟫 Unpaved main roads, ~1 km apart — 4908
 export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [-5.0105, -79.2176],
   [-5.01, -79.2172],
@@ -5435,9 +5435,8 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [-0.24, -80.1262],
   [-0.2399, -79.1998],
   [-0.2398, -79.4843],
-  [-0.2397, -79.1601],
   [-0.2393, -80.1325],
-  [-0.2393, -79.16],
+  [-0.2393, -79.1629],
   [-0.2388, -79.4634],
   [-0.238, -80.1424],
   [-0.2365, -79.48],
@@ -6367,7 +6366,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [0.9208, -79.6852, 3.5],
 ];
 
-// 🏥 Hospitals (with an emergency department or not stated) — 1261
+// 🏥 Hospitals (with an emergency department or not stated) — 1262
 export const HOSPITALS: ReadonlyArray<LatLon> = [
   [-4.8634, -79.1315],
   [-4.863, -79.1351],
@@ -6878,6 +6877,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [-2.0498, -79.8889],
   [-2.0485, -79.8885],
   [-2.0484, -79.8907],
+  [-2.0484, -79.8884],
   [-2.0389, -79.8701],
   [-2.0359, -79.9157],
   [-2.028, -78.0695],
@@ -7632,7 +7632,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [1.2827, -78.8227],
 ];
 
-// ⛽ Fuel stations — 1315
+// ⛽ Fuel stations — 1314
 export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [-4.8614, -79.1261],
   [-4.6122, -79.1263],
@@ -8752,8 +8752,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [-0.1333, -78.4705],
   [-0.1307, -78.4712],
   [-0.1296, -78.4816],
-  [-0.1295, -76.3323],
-  [-0.1293, -76.3336],
+  [-0.1293, -76.3329],
   [-0.1241, -78.4788],
   [-0.1212, -78.505],
   [-0.1195, -78.4923],
