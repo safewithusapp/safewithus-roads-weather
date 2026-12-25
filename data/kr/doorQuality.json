@@ -1,9 +1,9 @@
 {
   "cc": "KR",
-  "score": 0.9791,
+  "score": 0.979,
   "enough": true,
   "enabled": true,
-  "streetKm": 80366,
+  "streetKm": 80325,
   "onewayKm": 1683,
-  "rows": 197991
+  "rows": 197810
 }
