@@ -296,7 +296,7 @@ export const DARK_ROADS: ReadonlyArray<LatLon> = [
 
 ];
 
-// 🟫 Unpaved main roads, ~1 km apart — 3874
+// 🟫 Unpaved main roads, ~1 km apart — 3877
 export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [35.0022, 62.2011],
   [35.0051, 62.1989],
@@ -1873,13 +1873,16 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [37.8619, 61.1267],
   [37.862, 62.1991],
   [37.8669, 54.981],
+  [37.8689, 62.2001],
   [37.8709, 65.9528],
   [37.8719, 65.6107],
   [37.8722, 61.1141],
   [37.8729, 54.9862],
+  [37.8732, 62.2098],
   [37.8774, 61.1077],
   [37.8784, 65.9498],
   [37.8788, 54.9914],
+  [37.8813, 62.2081],
   [37.8818, 65.9527],
   [37.8834, 65.6142],
   [37.8847, 54.9966],
@@ -5444,7 +5447,7 @@ export const SAND_AREAS: ReadonlyArray<LatLon> = [
   [45.3779, 62.7269],
 ];
 
-// 🌉 Bridge entrances on main roads — 627
+// 🌉 Bridge entrances on main roads — 628
 export const BRIDGES: ReadonlyArray<LatLon> = [
   [35.2037, 62.2895],
   [35.2527, 62.2829],
@@ -5580,6 +5583,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [37.5911, 62.1904],
   [37.5914, 61.8848],
   [37.593, 61.8855],
+  [37.5952, 66.3082],
   [37.5967, 61.8873],
   [37.5986, 60.442],
   [37.5995, 62.1744],
@@ -6075,7 +6079,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [42.6921, 58.7858],
 ];
 
-// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 121
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 122
 export const ROADWORKS: ReadonlyArray<LatLon> = [
   [36.5454, 61.1678],
   [37.2334, 65.27],
@@ -6157,6 +6161,7 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [38.2778, 57.7471],
   [38.5113, 63.1284],
   [38.6363, 63.2147],
+  [38.7644, 58.4856],
   [38.8929, 63.4293],
   [38.8979, 63.4276],
   [38.8987, 63.4342],

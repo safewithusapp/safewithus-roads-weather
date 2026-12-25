@@ -1,15 +1,15 @@
 {
   "cc": "TJ",
-  "score": 0.9835,
-  "agreement": 0.9969,
-  "pairRate": 0.9835,
-  "candidateKm": 6711,
+  "score": 0.9829,
+  "agreement": 0.9967,
+  "pairRate": 0.9829,
+  "candidateKm": 6713,
   "sharedKm": 6327,
-  "pairSamples": 1390,
+  "pairSamples": 1400,
   "enough": true,
   "enabled": false,
-  "candidateSamples": 67106,
-  "conflictSamples": 211,
-  "pairFound": 1367,
-  "sharedM": 6327200
+  "candidateSamples": 67126,
+  "conflictSamples": 220,
+  "pairFound": 1376,
+  "sharedM": 6327300
 }
