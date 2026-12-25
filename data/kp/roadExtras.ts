@@ -3942,7 +3942,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [39.1292, 127.4794, 4.5],
 ];
 
-// 🏥 Hospitals (with an emergency department or not stated) — 65
+// 🏥 Hospitals (with an emergency department or not stated) — 66
 export const HOSPITALS: ReadonlyArray<LatLon> = [
   [38.7081, 127.0533],
   [38.7475, 126.9908],
@@ -3961,9 +3961,11 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [39.0241, 125.7808],
   [39.0245, 125.7828],
   [39.025, 125.799],
+  [39.0261, 125.7777],
   [39.0268, 125.7053],
   [39.0268, 125.7813],
   [39.0278, 125.7918],
+  [39.028, 125.7709],
   [39.0288, 125.7713],
   [39.0293, 125.7821],
   [39.0296, 125.781],
@@ -3979,7 +3981,6 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [39.1502, 127.4431],
   [39.1606, 127.4406],
   [39.1683, 127.4253],
-  [39.202, 126.8324],
   [39.2318, 125.8689],
   [39.2404, 127.3564],
   [39.2412, 125.8748],
@@ -4011,7 +4012,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [42.7012, 129.7602],
 ];
 
-// ⛽ Fuel stations — 78
+// ⛽ Fuel stations — 79
 export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [38.3648, 125.3178],
   [38.3979, 125.6425],
@@ -4021,6 +4022,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [38.9738, 125.7193],
   [38.9746, 125.7557],
   [38.9789, 125.7556],
+  [38.9837, 125.7251],
   [38.9855, 125.7684],
   [38.9867, 125.8095],
   [38.9979, 125.7979],
