@@ -140,7 +140,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
 export const HOSPITALS: ReadonlyArray<LatLon> = [
   [61.5564, -6.8118],
   [62.0026, -6.7769],
-  [62.229, -6.5952],
+  [62.229, -6.5951],
 ];
 
 // ⛽ Fuel stations — 24
@@ -316,7 +316,7 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [62.037, -6.7831],
   [62.0702, -7.2831],
   [62.0866, -6.7345],
-  [62.2193, -6.5778],
+  [62.2193, -6.5777],
 ];
 
 // 📶 Remote road stretches where the phone may lose coverage — away from towns and fuel/rest stops (masts not mapped well enough here: 20) — 0
