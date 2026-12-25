@@ -2181,7 +2181,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [40.6639, 43.9697],
   [40.6641, 43.9698],
   [40.6725, 45.4529],
-  [40.7417, 44.8687],
+  [40.7415, 44.8687],
   [40.7732, 43.8548],
   [40.7734, 43.855],
   [40.7844, 43.8279],
@@ -3733,7 +3733,7 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [40.8323, 43.8426],
 ];
 
-// 📶 Remote road stretches where the phone may lose coverage — away from towns, fuel/rest stops and from any of 464 mapped masts — 0
+// 📶 Remote road stretches where the phone may lose coverage — away from towns, fuel/rest stops and from any of 465 mapped masts — 0
 export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
 
 ];
