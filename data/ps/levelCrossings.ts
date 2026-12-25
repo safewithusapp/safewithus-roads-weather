@@ -8,6 +8,6 @@ import type { LatLon } from '../../../geo';
 
 export const LEVEL_CROSSINGS: ReadonlyArray<LatLon> = [
   [31.4217, 34.3398],
-  [31.6201, 35.0451],
+  [31.62, 35.0452],
   [31.6382, 35.0583],
 ];
