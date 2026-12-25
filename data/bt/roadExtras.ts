@@ -640,7 +640,7 @@ export const EV_CHARGERS: ReadonlyArray<LatLon> = [
   [27.5508, 89.8713],
 ];
 
-// 🛂 Border crossings and control posts — 12
+// 🛂 Border crossings and control posts — 13
 export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
   [26.7807, 90.9594],
   [26.7849, 90.9604],
@@ -653,6 +653,7 @@ export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
   [26.8909, 92.1112],
   [26.892, 89.0954],
   [27.3868, 88.8309],
+  [27.8041, 91.7735],
   [27.8199, 91.6971],
 ];
 
