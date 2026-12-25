@@ -8,5 +8,4 @@
 // 0 segments.
 
 export const SHARED_ROADS: ReadonlyArray<readonly [number, number, number, number]> = [
-
 ];
