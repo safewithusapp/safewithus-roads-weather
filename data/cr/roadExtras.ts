@@ -2524,7 +2524,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [11.2024, -85.6179],
 ];
 
-// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 113
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 115
 export const ROADWORKS: ReadonlyArray<LatLon> = [
   [8.9796, -83.5226],
   [9.528, -84.5152],
@@ -2570,6 +2570,8 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [10.0155, -84.7292],
   [10.0162, -84.3552],
   [10.0163, -84.3536],
+  [10.0189, -84.1357],
+  [10.0199, -84.1337],
   [10.0211, -84.1246],
   [10.0264, -84.1687],
   [10.0355, -84.7438],
@@ -2641,7 +2643,7 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [10.6253, -85.4358],
 ];
 
-// 📶 Remote road stretches where the phone may lose coverage — away from towns, fuel/rest stops and from any of 882 mapped masts — 0
+// 📶 Remote road stretches where the phone may lose coverage — away from towns, fuel/rest stops and from any of 885 mapped masts — 0
 export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
 
 ];
