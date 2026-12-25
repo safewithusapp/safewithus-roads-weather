@@ -1279,7 +1279,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [23.7733, 90.3816, 4.8],
   [23.7735, 90.3671, 4.8],
   [23.7751, 90.3742, 4.8],
-  [23.7752, 90.3812, 2.4],
+  [23.7752, 90.381, 2.4],
   [23.7753, 90.3899, 5.5],
   [23.7758, 90.3932, 5.5],
   [23.7768, 90.3807, 4.8],
@@ -1329,7 +1329,7 @@ export const LOW_CLEARANCE: ReadonlyArray<readonly [number, number, number]> = [
   [25.0938, 89.3333, 5],
 ];
 
-// 🏥 Hospitals (with an emergency department or not stated) — 2162
+// 🏥 Hospitals (with an emergency department or not stated) — 2163
 export const HOSPITALS: ReadonlyArray<LatLon> = [
   [20.6318, 92.3209],
   [20.8757, 92.2974],
@@ -2215,6 +2215,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [23.759, 90.3902],
   [23.759, 90.4183],
   [23.7592, 90.3901],
+  [23.7606, 90.4417],
   [23.7607, 90.3893],
   [23.7608, 90.3633],
   [23.7611, 89.7807],
@@ -5656,7 +5657,7 @@ export const SAND_AREAS: ReadonlyArray<LatLon> = [
   [26.7787, 88.4407],
 ];
 
-// 🌉 Bridge entrances on main roads — 3200
+// 🌉 Bridge entrances on main roads — 3218
 export const BRIDGES: ReadonlyArray<LatLon> = [
   [20.7803, 92.3217],
   [20.7842, 92.3184],
@@ -7941,6 +7942,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [24.6444, 91.5993],
   [24.6446, 89.1164],
   [24.6448, 91.9168],
+  [24.6469, 92.1646],
   [24.647, 91.9872],
   [24.6488, 91.6984],
   [24.6503, 89.9661],
@@ -7980,6 +7982,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [24.6922, 90.6356],
   [24.6936, 90.4117],
   [24.696, 91.9319],
+  [24.6962, 90.7999],
   [24.6979, 89.9533],
   [24.6981, 90.2619],
   [24.6983, 89.4024],
@@ -7993,6 +7996,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [24.7167, 90.9512],
   [24.7172, 91.9284],
   [24.7172, 91.9847],
+  [24.7178, 92.1961],
   [24.719, 90.4109],
   [24.7191, 91.0014],
   [24.7194, 90.9314],
@@ -8030,6 +8034,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [24.7573, 89.9324],
   [24.7578, 90.6461],
   [24.7586, 89.3969],
+  [24.7603, 92.2206],
   [24.7605, 88.962],
   [24.7605, 90.4411],
   [24.7616, 88.298],
@@ -8074,6 +8079,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [24.8017, 92.0348],
   [24.8022, 90.7978],
   [24.8034, 91.9137],
+  [24.8041, 92.2397],
   [24.8044, 88.9572],
   [24.8064, 90.7496],
   [24.8065, 89.4057],
@@ -8450,6 +8456,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [25.1004, 89.9032],
   [25.1005, 91.3672],
   [25.1011, 89.0884],
+  [25.1023, 89.9874],
   [25.1031, 91.971],
   [25.1057, 90.1502],
   [25.1065, 90.4569],
@@ -8470,31 +8477,41 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [25.1291, 90.6635],
   [25.1319, 90.6774],
   [25.1338, 89.7743],
+  [25.1378, 90.0528],
   [25.1383, 88.9026],
   [25.1383, 92.1204],
   [25.1406, 89.3765],
   [25.141, 90.2507],
   [25.1415, 89.9685],
   [25.1416, 90.6603],
+  [25.142, 90.8641],
+  [25.1432, 90.8783],
   [25.1443, 90.4723],
   [25.145, 90.0539],
   [25.1477, 88.8588],
   [25.1484, 90.8502],
   [25.1486, 90.6982],
+  [25.1494, 90.6851],
   [25.1496, 90.3002],
   [25.1501, 90.8924],
   [25.1503, 92.1127],
   [25.1508, 91.7389],
+  [25.1512, 90.2798],
   [25.1513, 89.3896],
   [25.1514, 90.7341],
   [25.1516, 88.8433],
+  [25.1519, 90.903],
   [25.1523, 92.1085],
   [25.1525, 90.8319],
+  [25.1526, 90.91],
   [25.1545, 90.7394],
   [25.1554, 90.2549],
   [25.1563, 90.7876],
+  [25.1564, 90.9268],
   [25.1565, 90.9668],
   [25.1568, 90.747],
+  [25.1571, 90.9372],
+  [25.1571, 90.9585],
   [25.1582, 90.7552],
   [25.1583, 90.9414],
   [25.1586, 90.5062],
@@ -8531,6 +8548,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [25.1775, 90.5888],
   [25.1788, 89.8059],
   [25.1791, 90.6156],
+  [25.1842, 90.2838],
   [25.1857, 89.825],
   [25.1862, 89.9536],
   [25.1892, 90.2376],
@@ -8542,6 +8560,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [25.2034, 89.0529],
   [25.2035, 90.0036],
   [25.2062, 89.7698],
+  [25.2074, 89.9945],
   [25.2098, 89.3796],
   [25.2102, 89.3794],
   [25.2133, 90.1158],
@@ -8860,7 +8879,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [26.6436, 88.4019],
 ];
 
-// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 145
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 146
 export const ROADWORKS: ReadonlyArray<LatLon> = [
   [21.7847, 92.6],
   [21.8198, 92.6017],
@@ -8963,6 +8982,7 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [23.8936, 90.3551],
   [23.8964, 90.3392],
   [23.9041, 89.9396],
+  [23.9085, 89.9325],
   [23.9365, 91.1156],
   [23.9481, 91.1088],
   [23.9576, 90.2715],
@@ -9009,7 +9029,7 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [26.1256, 88.2857],
 ];
 
-// 📶 Remote road stretches where the phone may lose coverage — away from towns, fuel/rest stops and from any of 276 mapped masts — 5
+// 📶 Remote road stretches where the phone may lose coverage — away from towns, fuel/rest stops and from any of 278 mapped masts — 5
 export const NO_SIGNAL_ROADS: ReadonlyArray<LatLon> = [
   [23.2113, 88.7646],
   [23.2144, 88.7466],
