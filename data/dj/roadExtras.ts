@@ -371,7 +371,7 @@ export const UNPAVED_ROADS: ReadonlyArray<LatLon> = [
   [11.4907, 43.0916],
   [11.5002, 43.0967],
   [11.5019, 43.1013],
-  [11.5056, 43.1115],
+  [11.5056, 43.1114],
   [11.5107, 43.1164],
   [11.5151, 43.0912],
   [11.5836, 43.0892],
@@ -854,14 +854,13 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [12.1448, 42.4893],
 ];
 
-// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 14
+// 🚧 Roads under construction (OSM base — drivers' reports are the live source) — 13
 export const ROADWORKS: ReadonlyArray<LatLon> = [
   [11.5312, 43.0892],
   [11.5335, 43.1108],
   [11.5343, 43.091],
   [11.5353, 43.0855],
   [11.5556, 43.0463],
-  [11.5637, 43.0824],
   [11.5675, 43.1233],
   [11.5681, 43.0831],
   [11.5687, 43.1299],
