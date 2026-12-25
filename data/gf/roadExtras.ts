@@ -24,7 +24,7 @@ export const HAZARDS: ReadonlyArray<readonly [number, number, string]> = [
   [5.0117, -52.4774, "pedestrians"],
 ];
 
-// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 17
+// 🚶 Pedestrian crossings on motorway / trunk / primary roads — 19
 export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [4.8218, -52.3425],
   [4.8333, -52.3395],
@@ -42,6 +42,8 @@ export const FAST_ROAD_CROSSINGS: ReadonlyArray<LatLon> = [
   [5.014, -52.4736],
   [5.0156, -52.4758],
   [5.4793, -53.2061],
+  [5.4947, -54.0206],
+  [5.495, -54.021],
   [5.5009, -54.0288],
 ];
 

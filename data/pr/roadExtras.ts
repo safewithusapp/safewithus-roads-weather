@@ -529,6 +529,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [18.1837, -65.8882],
   [18.1845, -66.8558],
   [18.1847, -65.8723],
+  [18.185, -65.8723],
   [18.1853, -66.3058],
   [18.1867, -67.1515],
   [18.1879, -67.1429],
@@ -1073,7 +1074,6 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [18.4402, -67.1261],
   [18.4408, -66.0533],
   [18.4409, -66.7405],
-  [18.4413, -66.0641],
   [18.4413, -66.064],
   [18.4415, -67.1404],
   [18.4418, -66.3558],
@@ -2159,8 +2159,8 @@ export const ROADWORKS: ReadonlyArray<LatLon> = [
   [18.4048, -65.9924],
   [18.4053, -65.9916],
   [18.4217, -66.0586],
-  [18.4311, -66.0455],
-  [18.4314, -66.045],
+  [18.4311, -66.0454],
+  [18.4317, -66.0447],
 ];
 
 // 📶 Remote road stretches where the phone may lose coverage — away from towns, fuel/rest stops and from any of 684 mapped masts — 0
