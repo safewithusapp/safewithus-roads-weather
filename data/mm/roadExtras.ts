@@ -12288,7 +12288,7 @@ export const EV_CHARGERS: ReadonlyArray<LatLon> = [
   [22.0481, 96.0199],
 ];
 
-// 🛂 Border crossings and control posts — 120
+// 🛂 Border crossings and control posts — 121
 export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
   [9.948, 98.5949],
   [9.9779, 98.5532],
@@ -12408,6 +12408,7 @@ export const BORDER_CROSSINGS: ReadonlyArray<LatLon> = [
   [24.7527, 97.5593],
   [24.8876, 97.7738],
   [25.3564, 98.1376],
+  [25.5965, 98.3802],
   [26.0153, 98.608],
   [26.0156, 98.6076],
 ];
@@ -12551,7 +12552,7 @@ export const SAND_AREAS: ReadonlyArray<LatLon> = [
   [26.1182, 96.7124],
 ];
 
-// 🌉 Bridge entrances on main roads — 3575
+// 🌉 Bridge entrances on main roads — 3576
 export const BRIDGES: ReadonlyArray<LatLon> = [
   [10.1283, 98.5617],
   [10.2324, 98.6079],
@@ -14341,7 +14342,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [20.4269, 99.6074],
   [20.4281, 92.9321],
   [20.4285, 98.6533],
-  [20.4303, 99.7824],
+  [20.4304, 99.7824],
   [20.4322, 92.8825],
   [20.4332, 99.9061],
   [20.4349, 97.1523],
@@ -15034,6 +15035,7 @@ export const BRIDGES: ReadonlyArray<LatLon> = [
   [21.8047, 94.9789],
   [21.8081, 95.9755],
   [21.8095, 95.1794],
+  [21.8104, 95.2011],
   [21.8123, 95.9525],
   [21.8187, 95.4129],
   [21.8246, 95.9846],

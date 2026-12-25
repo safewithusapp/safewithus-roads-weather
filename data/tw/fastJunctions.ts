@@ -7,7 +7,7 @@
 import type { LatLon } from '../../../geo';
 
 export const FAST_JUNCTIONS: ReadonlyArray<LatLon> = [
-  [22.4414, 120.4976],
+  [22.4413, 120.4976],
   [22.6786, 120.2976],
   [22.9702, 120.3126],
   [23.0611, 120.2726],
