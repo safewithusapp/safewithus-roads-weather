@@ -67,7 +67,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
 // ⛽ Fuel stations — 5
 export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [-8.5228, 179.1953],
-  [-8.5179, 179.1997],
+  [-8.5179, 179.1996],
   [-8.5174, 179.1994],
   [-8.5137, 179.2001],
   [-8.5124, 179.1992],
