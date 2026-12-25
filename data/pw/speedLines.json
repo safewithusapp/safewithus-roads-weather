@@ -1,0 +1,3 @@
+{"v":1,"about":"Speed-limit lines (OSM maxspeed) on main roads in PW. Row = [km/h (0 = no number on the map), lat*1e5, lon*1e5, dLat, dLon, ...]. Data (c) OpenStreetMap contributors, ODbL.","rows":[
+
+]}
