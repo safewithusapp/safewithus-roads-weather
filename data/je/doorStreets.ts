@@ -10,5 +10,4 @@
 export const DOOR_CELLS_PER_DEG = 1000;
 
 export const DOOR_CELLS: ReadonlyArray<readonly [number, number, number]> = [
-
 ];
