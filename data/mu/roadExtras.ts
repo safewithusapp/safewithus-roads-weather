@@ -4,7 +4,7 @@
 // Data © OpenStreetMap contributors, ODbL — https://www.openstreetmap.org/copyright
 import type { LatLon } from '../../../geo';
 
-// 📸 Speed cameras [lat, lon, km/h limit or 0] — 55
+// 📸 Speed cameras [lat, lon, km/h limit or 0] — 56
 export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [-20.4833, 57.6204, 60],
   [-20.4282, 57.6425, 60],
@@ -36,6 +36,7 @@ export const SPEED_CAMERAS: ReadonlyArray<readonly [number, number, number]> = [
   [-20.2475, 57.4209, 60],
   [-20.238, 57.5771, 60],
   [-20.2354, 57.5723, 60],
+  [-20.2337, 57.7454, 60],
   [-20.2151, 57.6997, 60],
   [-20.2126, 57.4783, 80],
   [-20.202, 57.672, 60],
@@ -299,7 +300,7 @@ export const HOSPITALS: ReadonlyArray<LatLon> = [
   [-19.7226, 63.3777],
 ];
 
-// ⛽ Fuel stations — 154
+// ⛽ Fuel stations — 155
 export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [-20.5141, 57.5125],
   [-20.5121, 57.509],
@@ -372,6 +373,7 @@ export const FUEL_STATIONS: ReadonlyArray<LatLon> = [
   [-20.2466, 57.5971],
   [-20.2452, 57.4781],
   [-20.244, 57.6448],
+  [-20.2439, 57.7502],
   [-20.2429, 57.4979],
   [-20.2416, 57.4899],
   [-20.2393, 57.7875],
