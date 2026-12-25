@@ -1,7 +1,7 @@
 {
   "cc": "CV",
-  "score": 0.982,
-  "agreement": 0.982,
+  "score": 0.9819,
+  "agreement": 0.9819,
   "pairRate": 0.9953,
   "candidateKm": 657,
   "sharedKm": 498,
@@ -9,7 +9,7 @@
   "enough": true,
   "enabled": false,
   "candidateSamples": 6570,
-  "conflictSamples": 118,
+  "conflictSamples": 119,
   "pairFound": 211,
   "sharedM": 497500
 }
