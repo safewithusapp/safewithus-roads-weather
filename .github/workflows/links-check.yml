@@ -1,0 +1,60 @@
+name: 🩺 فحص الروابط اليومي
+
+# ============================================================================
+# مرة كل يوم: هل صفحة التطبيق في App Store وصفحة سياسة الخصوصية يفتحون؟
+# لو واحد طاح ← تذكرة وحدة، وما تتكرر وهي مفتوحة.
+# 🔐 ولا مفتاح ولا سر: عنوانين عامين يفتحهم أي أحد.
+#
+# 🏷️ يعرف تذكرته من الوسم links-down، مو من العنوان: المستودع عام، وأي أحد
+# يقدر يفتح تذكرة بنفس العنوان ويسكّت التنبيه — بس ما يقدر يحط وسم.
+# ============================================================================
+
+on:
+  schedule:
+    - cron: "41 4 * * *" # كل يوم ~7:41 ص بتوقيت الرياض
+  workflow_dispatch:
+  pull_request: # 🧪 يجرّب نفسه لو تغيّر هذا الملف (بلا تذاكر)
+    paths:
+      - ".github/workflows/links-check.yml"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  ping:
+    name: 🩺 الروابط العامة تفتح؟
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: 🔗 افحص كل رابط
+        id: check
+        run: |
+          BAD=""
+          check() {
+            code=$(curl -sSL -o /dev/null -w '%{http_code}' --retry 2 --max-time 20 "$2" || echo 000)
+            echo "$1 → $code"
+            case "$code" in 2*|3*) ;; *) BAD="$BAD\n- ❌ $1 ($code): $2" ;; esac
+          }
+          check "🍏 صفحة App Store" "https://apps.apple.com/app/id6771755758"
+          check "📜 سياسة الخصوصية" "https://sites.google.com/view/safewithusapp-privacy"
+          {
+            echo "bad<<EOF"
+            printf "%b\n" "$BAD"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: 🧪 في طلب الدمج الفحص لازم يكون أخضر
+        if: github.event_name == 'pull_request' && steps.check.outputs.bad != ''
+        run: exit 1
+
+      - name: 📣 تذكرة وحدة لو شي طاح
+        if: github.event_name != 'pull_request' && steps.check.outputs.bad != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BAD: ${{ steps.check.outputs.bad }}
+        run: |
+          OPEN=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label links-down --json number --jq 'length')
+          if [ "$OPEN" != "0" ]; then echo "التذكرة مفتوحة من قبل."; exit 0; fi
+          gh label create links-down --repo "$GITHUB_REPOSITORY" --color B60205 --description "🩺 رابط عام ما يفتح" 2>/dev/null || true
+          gh issue create --repo "$GITHUB_REPOSITORY" --label links-down --title "🩺 رابط عام ما يشتغل" --body "$(printf '## 🩺 رابط ما يفتح\n\n%s\n\n🔁 الروبوت يعيد الفحص كل يوم. لو رجع يشتغل، سكّر هذا التنبيه.\n' "$BAD")"
