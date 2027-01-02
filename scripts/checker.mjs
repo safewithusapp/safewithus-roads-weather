@@ -17,7 +17,9 @@ const HEALTH = "cache/health.json";
 const DROP = 0.5;      // 🚨 نقص أكثر من النص = إنذار أحمر
 const WOBBLE = 0.2;    // 🟡 نقص بين ٢٠٪ والنص = ملاحظة
 const SMALL = 5;       // 🟡 طبقة فيها أقل من ٥ صفوف: نقصها ملاحظة مو إنذار
-const NOT_COORDS = new Set(["COMMON_LIMITS"]); // طبقات صفوفها أرقام، مو خرائط
+// طبقات صفوفها أرقام، مو خرائط. DOOR_CELLS = أرقام خلايا [latIdx, lonIdxStart, count]
+// (الخلية = 1/DOOR_CELLS_PER_DEG°)، مو خط عرض وطول — وملفاتها القديمة ما فيها سطر @not-coordinates.
+const NOT_COORDS = new Set(["COMMON_LIMITS", "DOOR_CELLS"]);
 const today = new Date().toISOString().slice(0, 10);
 
 /** يعدّ صفوف كل ثابت مُصدَّر في ملف TypeScript بدون تنفيذه */
